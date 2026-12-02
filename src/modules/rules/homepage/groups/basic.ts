@@ -9,6 +9,12 @@ export const homepageBasicItems: Item[] = [
     },
     {
         type: 'switch',
+        id: 'homepage-hide-all-video-cards',
+        name: '隐藏 全部推送卡片',
+        defaultEnable: false,
+    },
+    {
+        type: 'switch',
         id: 'homepage-hide-recommend-swipe',
         name: '隐藏 大图活动轮播',
         defaultEnable: true,

@@ -85,6 +85,13 @@ html[homepage-hide-banner] {
     }
 }
 
+// 隐藏 全部推送卡片
+html[homepage-hide-all-video-cards] {
+    .bili-feed4 > main {
+        display: none !important;
+    }
+}
+
 // 隐藏 大图活动轮播
 // https://greasyfork.org/zh-CN/scripts/479861/discussions/306649
 html[homepage-hide-recommend-swipe] {

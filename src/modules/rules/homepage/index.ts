@@ -10,7 +10,7 @@ export const homepageGroups: Group[] = [
         items: homepageBasicItems,
     },
     {
-        name: '页面布局',
+        name: '首页页面布局',
         items: homepageLayoutItems,
     },
     {

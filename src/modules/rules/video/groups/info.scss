@@ -5,12 +5,11 @@ html[video-page-unfold-video-info-title] {
         margin-bottom: 12px;
     }
     .video-info-container {
-        .video-info-title-inner-overflow .video-title {
+        .video-title,
+        .video-title-href {
             margin-right: unset !important;
             text-wrap: wrap !important;
-        }
-        .video-info-title-inner .video-title .video-title-href {
-            text-wrap: wrap !important;
+            flex-shrink: 1 !important;
         }
         .show-more {
             display: none !important;

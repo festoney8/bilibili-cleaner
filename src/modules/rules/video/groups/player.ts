@@ -1,6 +1,119 @@
+// vi: set tabstop=4:expandtab:shiftwidth=4
 import { Item } from '@/types/item'
+let loginPopupObserver: MutationObserver | undefined
 
 export const videoPlayerItems: Item[] = [
+    {
+        type: 'switch',
+        id: 'video-page-auto-close-login-popup',
+        name: '自动关闭 登录弹窗并续播',
+        description: ['自动关闭播放过程中出现的登录弹窗', '恢复因登录弹窗而暂停的视频'],
+        defaultEnable: false,
+
+        enableFnRunAt: 'document-end',
+
+        enableFn: () => {
+            // Prevent duplicate observers
+            if (loginPopupObserver) {
+                return
+            }
+
+            const isEnabled = () => document.documentElement.hasAttribute('video-page-auto-close-login-popup')
+
+            let lastPausedVideo: HTMLVideoElement | null = null
+            let lastPauseTime = -Infinity
+
+            const closeLoginPopup = () => {
+                if (!isEnabled()) {
+                    return
+                }
+
+                // Find the login popup's close button
+                const closeButton = document.querySelector<HTMLElement>('.bili-mini-content-wp .bili-mini-close-icon')
+
+                // Ignore missing or hidden popups
+                if (!closeButton || !closeButton.getClientRects().length) {
+                    return
+                }
+
+                // Find the video inside the player
+                const video = document.querySelector<HTMLVideoElement>('.bpx-player-container video')
+
+                // Only handle recent playback interruptions
+                if (
+                    !video ||
+                    !video.paused ||
+                    video.ended ||
+                    video !== lastPausedVideo ||
+                    performance.now() - lastPauseTime > 1000
+                ) {
+                    return
+                }
+
+                // Avoid processing the same pause repeatedly
+                lastPausedVideo = null
+
+                // Close the login popup
+                closeButton.click()
+
+                console.log('[Cleaner] Login popup closed')
+
+                // Allow the popup to finish closing
+                window.setTimeout(() => {
+                    if (isEnabled() && video.isConnected && video.paused && !video.ended) {
+                        video.play().catch((error) => {
+                            console.warn('[Cleaner] Failed to resume video:', error)
+                        })
+                    }
+                }, 300)
+            }
+
+            // Debounce checks triggered by DOM changes
+            let checkTimer: number | undefined
+
+            const scheduleCheck = () => {
+                if (!isEnabled() || checkTimer !== undefined) {
+                    return
+                }
+
+                checkTimer = window.setTimeout(() => {
+                    checkTimer = undefined
+                    closeLoginPopup()
+                }, 100)
+            }
+
+            // Record when the video becomes paused
+            document.addEventListener(
+                'pause',
+                (event) => {
+                    if (
+                        isEnabled() &&
+                        event.target instanceof HTMLVideoElement &&
+                        event.target.closest('.bpx-player-container') &&
+                        !event.target.ended
+                    ) {
+                        lastPausedVideo = event.target
+                        lastPauseTime = performance.now()
+
+                        scheduleCheck()
+                    }
+                },
+                true,
+            )
+
+            // Monitor dynamically created login popups
+            loginPopupObserver = new MutationObserver(scheduleCheck)
+
+            loginPopupObserver.observe(document.body, {
+                childList: true,
+                subtree: true,
+                attributes: true,
+                attributeFilter: ['class', 'style', 'hidden'],
+            })
+
+            scheduleCheck()
+        },
+    },
     {
         type: 'switch',
         id: 'video-page-hide-bpx-player-bili-guide-all',

@@ -1,3 +1,4 @@
+// vi: set shiftwidth=4:tabstop=4:expandtab
 import { Item } from '@/types/item'
 import {
     isPageBangumi,
@@ -15,7 +16,59 @@ import {
 } from '@/utils/pageType'
 import URLHandlerInstance from '@/utils/urlHandler'
 
+function closeLoginPopupOnOutsideClick(event: MouseEvent) {
+    // Check whether the feature is enabled
+    if (!document.documentElement.hasAttribute('common-close-login-popup-on-outside-click')) {
+        return
+    }
+
+    // Ignore programmatically generated clicks
+    if (!event.isTrusted) {
+        return
+    }
+
+    // Find the login popup
+    const popup = document.querySelector<HTMLElement>('.bili-mini-content-wp')
+
+    // Return if the popup does not exist or is hidden
+    if (!popup || !popup.getClientRects().length || getComputedStyle(popup).visibility === 'hidden') {
+        return
+    }
+
+    // Return if the user clicked inside the popup
+    if (event.composedPath().includes(popup)) {
+        return
+    }
+
+    // Find the original close button
+    const closeButton = popup.querySelector<HTMLElement>('.bili-mini-close-icon')
+
+    if (!closeButton) {
+        return
+    }
+
+    // Prevent accidental interaction with the background
+    event.preventDefault()
+    event.stopPropagation()
+
+    // Close the popup
+    closeButton.click()
+}
+
 export const commonBasicItems: Item[] = [
+    {
+        type: 'switch',
+        id: 'common-close-login-popup-on-outside-click',
+        name: '点击弹窗外部 关闭登录弹窗',
+        description: ['点击登录弹窗以外的任意区域即可关闭弹窗'],
+        defaultEnable: false,
+
+        enableFnRunAt: 'document-end',
+
+        enableFn: () => {
+            document.addEventListener('click', closeLoginPopupOnOutsideClick, true)
+        },
+    },
     {
         type: 'switch',
         id: 'border-radius',

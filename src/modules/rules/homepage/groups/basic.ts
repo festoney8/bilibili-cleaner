@@ -1,3 +1,4 @@
+// vi: set shiftwidth=4:tabstop=4:expandtab
 import { Item } from '@/types/item'
 
 export const homepageBasicItems: Item[] = [
@@ -30,29 +31,29 @@ export const homepageBasicItems: Item[] = [
 
             // Create the search form
             container.innerHTML = `
-		    <h1 class="search-center-title">
-		    <span class="bili-logo">bilibili</span>
-		    <span class="center-title-text">Search</span>
-		    </h1>
-		    <form
-		    action="https://search.bilibili.com/all"
-			    method="GET"
-		    class="cleaner-search-form"
-		    >
-		    <input
-		    type="search"
-		    name="keyword"
-		    placeholder="搜索你感兴趣的内容"
-		    autocomplete="off"
-		    aria-label="搜索视频"
-		    required
-		    />
+            <h1 class="search-center-title">
+            <span class="bili-logo">bilibili</span>
+            <span class="center-title-text">Search</span>
+            </h1>
+            <form
+            action="https://search.bilibili.com/all"
+                method="GET"
+            class="cleaner-search-form"
+            >
+            <input
+            type="search"
+            name="keyword"
+            placeholder="搜索你感兴趣的内容"
+            autocomplete="off"
+            aria-label="搜索视频"
+            required
+            />
 
-		    <button type="submit">
-		    搜索
-		    </button>
-		    </form>
-		    `
+            <button type="submit">
+            搜索
+            </button>
+            </form>
+            `
 
             // Insert the form into the webpage
             document.body.appendChild(container)
@@ -79,6 +80,12 @@ export const homepageBasicItems: Item[] = [
         id: 'homepage-hide-sticky-subarea',
         name: '隐藏 滚动页面时 顶部吸附分区栏',
         defaultEnable: true,
+    },
+    {
+        type: 'switch',
+        id: 'hide-login-benefits-floatwindow',
+        name: '隐藏 登录权益浮窗',
+        defaultEnable: false,
     },
     {
         type: 'switch',

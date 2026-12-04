@@ -1,3 +1,4 @@
+// vi: set shiftwidth=4:tabstop=4:expandtab
 // 隐藏 横幅banner
 html[homepage-hide-banner] {
     #i_cecream,
@@ -260,6 +261,13 @@ html[homepage-hide-sticky-subarea] {
         .header-channel {
             display: none !important;
         }
+    }
+}
+
+// 隐藏 登录权益浮窗
+html[hide-login-benefits-floatwindow] {
+    .login-tip {
+        display: none !important;
     }
 }
 

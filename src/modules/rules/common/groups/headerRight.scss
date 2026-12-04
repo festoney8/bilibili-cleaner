@@ -10,6 +10,13 @@ html[common-hide-nav-avatar] {
     }
 }
 
+// 隐藏 导航栏登录浮窗
+html[common-hide-navigation-bar-login-popup] {
+    .v-popover:has(.login-panel-popover) {
+        display: none !important;
+    }
+}
+
 // 隐藏 大会员
 html[common-hide-nav-vip] {
     .right-entry .vip-wrap {

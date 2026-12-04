@@ -9,6 +9,12 @@ export const commonHeaderRightItems: Item[] = [
     },
     {
         type: 'switch',
+        id: 'common-hide-navigation-bar-login-popup',
+        name: '隐藏 导航栏登录浮窗',
+        defaultEnable: false,
+    },
+    {
+        type: 'switch',
         id: 'common-hide-nav-vip',
         name: '隐藏 大会员',
         defaultEnable: true,

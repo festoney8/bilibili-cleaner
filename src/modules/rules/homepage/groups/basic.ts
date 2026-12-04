@@ -11,7 +11,52 @@ export const homepageBasicItems: Item[] = [
         type: 'switch',
         id: 'homepage-hide-all-video-cards',
         name: '隐藏 全部推送卡片',
+        description: ['隐藏所有首页推荐视频，并显示搜索框'],
         defaultEnable: false,
+
+        enableFnRunAt: 'document-end',
+
+        enableFn: () => {
+            // Prevent duplicate elements
+            if (document.getElementById('cleaner-search-home')) {
+                return
+            }
+
+            // Create the outer container
+            const container = document.createElement('div')
+
+            container.id = 'cleaner-search-home'
+            container.className = 'search-center'
+
+            // Create the search form
+            container.innerHTML = `
+		    <h1 class="search-center-title">
+		    <span class="bili-logo">bilibili</span>
+		    <span class="center-title-text">Search</span>
+		    </h1>
+		    <form
+		    action="https://search.bilibili.com/all"
+			    method="GET"
+		    class="cleaner-search-form"
+		    >
+		    <input
+		    type="search"
+		    name="keyword"
+		    placeholder="搜索你感兴趣的内容"
+		    autocomplete="off"
+		    aria-label="搜索视频"
+		    required
+		    />
+
+		    <button type="submit">
+		    搜索
+		    </button>
+		    </form>
+		    `
+
+            // Insert the form into the webpage
+            document.body.appendChild(container)
+        },
     },
     {
         type: 'switch',

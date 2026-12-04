@@ -85,10 +85,86 @@ html[homepage-hide-banner] {
     }
 }
 
-// 隐藏 全部推送卡片
+// 隐藏 全部推送卡片 显示 搜索栏
 html[homepage-hide-all-video-cards] {
     .bili-feed4 > main {
         display: none !important;
+    }
+
+    // Position the search container
+    #cleaner-search-home.search-center {
+        display: block;
+        position: fixed;
+        top: 40%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: min(640px, 90vw);
+        z-index: 10;
+
+        // Search Logo
+        .search-center-title {
+            display: flex;
+            justify-content: center;
+            align-items: baseline;
+            gap: 16px;
+            margin: 0 0 32px;
+            color: #00aeec;
+
+            .bili-logo {
+                font-family: Georgia, sans-serif;
+                font-size: 64px;
+                font-weight: 700;
+                font-style: italic;
+                letter-spacing: -3px;
+            }
+
+            .center-title-text {
+                font-family: Arial, sans-serif;
+                font-size: 40px;
+                font-weight: 400;
+            }
+        }
+
+        // Search form
+        .cleaner-search-form {
+            display: flex;
+            align-items: center;
+            height: 48px;
+            border: 1px solid #c9ccd0;
+            border-radius: 8px;
+            background-color: #fff;
+            overflow: hidden;
+
+            &:focus-within {
+                border-color: #00aeec;
+            }
+
+            input {
+                flex: 1;
+                min-width: 0;
+                height: 100%;
+                padding: 0 16px;
+                font-size: 16px;
+                color: #18191c;
+                border: none;
+                outline: none;
+                background: transparent;
+            }
+
+            button {
+                height: 100%;
+                padding: 0 24px;
+                font-size: 16px;
+                color: white;
+                background-color: #00aeec;
+                border: none;
+                cursor: pointer;
+
+                &:hover {
+                    background-color: #00a1d6;
+                }
+            }
+        }
     }
 }
 

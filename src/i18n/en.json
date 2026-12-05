@@ -1,4 +1,9 @@
 {
+    "导入或导出设置": "Import or export settings",
+    "选择 JSON 文件": "Browse for JSON file…",
+    "导出 JSON 文件": "Export JSON file",
+    "导入 JSON 文件以合并设置并刷新页面": "Import a JSON file to merge settings and reload this page",
+    "无法导入此设置文件": "Could not import this settings file",
     "语言": "Language",
     "编辑": "Edit",
     "请输入内容...": "Enter text…",

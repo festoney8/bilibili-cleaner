@@ -18,6 +18,7 @@ import css from './style.css?style'
 import { waitForBody } from './utils/init'
 import { logger } from '@src/utils/logger'
 import { isPageLive } from './utils/pageType'
+import { settingsOpen } from './utils/settings'
 import { migrate } from './utils/storage'
 
 // 首页重定向，避免过滤视频失效
@@ -128,6 +129,9 @@ const menu = () => {
             })
             register('⚡ 快捷按钮开关', () => {
                 sideBtnStore.toggle()
+            })
+            register('导入或导出设置', () => {
+                settingsOpen.value = true
             })
             register('💬 问题反馈', () => {
                 window.open(

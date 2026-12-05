@@ -1,15 +1,21 @@
 const href = location.href
 const host = location.host
-const pathname = location.pathname
+// 海外用户会被bilibili跳转到 www.bilibili.com/en 或www.bilibili.com/zh-Hans,
+// 将这些内容加入适配
+const pathname =
+    location.pathname.replace(/^\/(?:en|zh-Hans)(?=\/|$)/, '') || '/'
 
 const currPage = (): string => {
+    // Homepage
     if (
-        href.startsWith('https://www.bilibili.com') &&
-        ['/index.html', '/'].includes(pathname)
+        host === 'www.bilibili.com' &&
+        ['/', '/index.html'].includes(pathname)
     ) {
         return 'homepage'
     }
-    if (href.includes('bilibili.com/video/')) {
+
+    // Video page
+    if (host === 'www.bilibili.com' && pathname.startsWith('/video/')) {
         return 'video'
     }
     if (href.includes('bilibili.com/v/popular/')) {

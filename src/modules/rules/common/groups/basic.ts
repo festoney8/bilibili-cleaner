@@ -259,6 +259,119 @@ export const commonBasicItems: Item[] = [
     },
     {
         type: 'switch',
+        id: 'common-remove-url-language-prefix',
+        name: 'URL语言前缀净化 (实验性)',
+        description: [
+            '移除 URL 中的 en 或 zh-Hans 语言前缀',
+            '支持首页、普通视频页及搜索页面',
+            '仅在页面加载完成后执行',
+            '同一标签页内，每个路径仅尝试一次，避免循环刷新',
+            '关闭开关后可重新尝试净化，已修改的 URL 不会自动恢复',
+            '实验性功能，可能影响网站路由',
+            '注意：与番剧或影视页面之间前进、后退时，可能出现错误跳转或 404',
+            '经常浏览番剧或影视页面的用户不建议启用',
+        ],
+        defaultEnable: false,
+        enableFnRunAt: 'document-end',
+
+        enableFn: () => {
+            const cleanLanguagePrefix = () => {
+                // 检查开关是否启用
+                if (
+                    !document.documentElement.hasAttribute(
+                        'common-remove-url-language-prefix',
+                    )
+                ) {
+                    return
+                }
+
+                const url = new URL(location.href)
+
+                // 仅处理主站和搜索页面
+                if (
+                    url.hostname !== 'www.bilibili.com' &&
+                    url.hostname !== 'search.bilibili.com'
+                ) {
+                    return
+                }
+
+                // 移除语言前缀
+                const cleanPath =
+                    url.pathname.replace(/^\/(?:en|zh-Hans)(?=\/|$)/, '') ||
+                    '/'
+
+                // URL 无语言前缀
+                if (cleanPath === url.pathname) {
+                    return
+                }
+
+                // 不修改番剧和影视页面的 URL
+                if (cleanPath.startsWith('/bangumi/')) {
+                    return
+                }
+
+                // 判断是否为首页或普通视频页
+                const isMainPage =
+                    url.hostname === 'www.bilibili.com' &&
+                    (cleanPath === '/' || cleanPath.startsWith('/video/'))
+
+                // 判断是否为搜索页面
+                const isSearchPage =
+                    url.hostname === 'search.bilibili.com' &&
+                    (cleanPath === '/' || /^\/all\/?$/.test(cleanPath))
+
+                // 跳过其他页面
+                if (!isMainPage && !isSearchPage) {
+                    return
+                }
+
+                // 防止循环刷新
+                const key =
+                    'cleaner-language-attempt:' + cleanPath.replace(/\/$/, '')
+
+                try {
+                    if (sessionStorage.getItem(key)) {
+                        return
+                    }
+
+                    sessionStorage.setItem(key, '1')
+
+                    url.pathname = cleanPath
+
+                    // 修改地址栏，保留浏览器历史状态
+                    History.prototype.replaceState.call(
+                        history,
+                        history.state,
+                        '',
+                        url.toString(),
+                    )
+                } catch (error) {
+                    console.warn(
+                        '[Cleaner] Language prefix removal failed:',
+                        error,
+                    )
+                }
+            }
+
+            // 等待页面加载完成
+            if (document.readyState === 'complete') {
+                cleanLanguagePrefix()
+            } else {
+                window.addEventListener('load', cleanLanguagePrefix, {
+                    once: true,
+                })
+            }
+        },
+
+        disableFn: () => {
+            // 清除尝试记录，允许下次启用时重新净化
+            Object.keys(sessionStorage)
+                .filter((key) => key.startsWith('cleaner-language-attempt:'))
+                .forEach((key) => sessionStorage.removeItem(key))
+        },
+    },
+    {
+        type: 'switch',
         id: 'hide-footer',
         name: '隐藏 页底footer',
         defaultEnable: true,

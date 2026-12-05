@@ -3,6 +3,90 @@ import { GM_getValue } from '$'
 import { matchAvidBvid, matchBvid } from '@src/utils/tool'
 import URLHandlerInstance from '@src/utils/urlHandler'
 
+const originalBvids = new Map<string, string>()
+const bv2av = (url: string): string => {
+    const XOR_CODE = 23442827791579n
+    const MASK_CODE = 2251799813685247n
+    const BASE = 58n
+    const data =
+        'FcwAPNKTMug3GV5Lj7EJnHpWsx4tb' + '8haYeviqBz6rkCy12mUSDQX9RdoZf'
+    const dec = (bvid: string): number => {
+        const bvidArr = Array.from<string>(bvid)
+        ;[bvidArr[3], bvidArr[9]] = [bvidArr[9], bvidArr[3]]
+        ;[bvidArr[4], bvidArr[7]] = [bvidArr[7], bvidArr[4]]
+        bvidArr.splice(0, 3)
+        const tmp = bvidArr.reduce(
+            (pre, bvidChar) => pre * BASE + BigInt(data.indexOf(bvidChar)),
+            0n,
+        )
+        return Number((tmp & MASK_CODE) ^ XOR_CODE)
+    }
+
+    // Oversea users may encounter
+    // www.bilibili.com/{en,zh-Hans}/video/BVxxxxxx
+    // Adapt the code to that situation.
+    try {
+        const urlObj = new URL(url)
+
+        if (urlObj.hostname !== 'www.bilibili.com') {
+            return url
+        }
+
+        const match = urlObj.pathname.match(
+            /^\/(?:(?:en|zh-Hans)\/)?video\/(BV[1-9A-HJ-NP-Za-km-z]{10})\/?$/,
+        )
+
+        if (!match) {
+            return url
+        }
+
+        const bvid = match[1]
+        const aid = dec(bvid)
+
+        // Remember the original BV number
+        originalBvids.set(`av${aid}`, bvid)
+
+        urlObj.pathname = urlObj.pathname.replace(bvid, `av${aid}`)
+
+        return urlObj.toString()
+    } catch {
+        return url
+    }
+}
+
+const restoreBvid = () => {
+    try {
+        const urlObj = new URL(location.href)
+
+        if (urlObj.hostname !== 'www.bilibili.com') {
+            return
+        }
+
+        const match = urlObj.pathname.match(
+            /^\/(?:(?:en|zh-Hans)\/)?video\/(av\d+)\/?$/,
+        )
+
+        if (!match) {
+            return
+        }
+
+        const avid = match[1]
+        const bvid = originalBvids.get(avid)
+
+        if (!bvid) {
+            return
+        }
+
+        // Restore the original BV number
+        urlObj.pathname = urlObj.pathname.replace(avid, bvid)
+
+        // Update the address bar without reloading
+        history.replaceState(history.state, '', urlObj.toString())
+    } catch (error) {
+        console.warn('[Cleaner] Failed to restore BV:', error)
+    }
+}
+
 export const videoBasicItems: Item[] = [
     {
         type: 'switch',
@@ -13,63 +97,33 @@ export const videoBasicItems: Item[] = [
         type: 'switch',
         id: 'video-page-bv2av',
         name: 'BV号转AV号',
+        description: [
+            '启用时将BV号转换为AV号',
+            '禁用时恢复原始BV号，无需刷新页面',
+        ],
         noStyle: true,
-        enableFn: async () => {
-            /**
-             * algo by bilibili-API-collect
-             * @see https://www.zhihu.com/question/381784377/answer/1099438784
-             * @see https://github.com/SocialSisterYi/bilibili-API-collect/issues/740
-             * @see https://socialsisteryi.github.io/bilibili-API-collect/docs/misc/bvid_desc.html
-             * @param url 网址
-             * @returns 输出纯数字av号
-             */
-            const bv2av = (url: string): string => {
-                const XOR_CODE = 23442827791579n
-                const MASK_CODE = 2251799813685247n
-                const BASE = 58n
-                const data =
-                    'FcwAPNKTMug3GV5Lj7EJnHpWsx4tb' +
-                    '8haYeviqBz6rkCy12mUSDQX9RdoZf'
-                const dec = (bvid: string): number => {
-                    const bvidArr = Array.from<string>(bvid)
-                    ;[bvidArr[3], bvidArr[9]] = [bvidArr[9], bvidArr[3]]
-                    ;[bvidArr[4], bvidArr[7]] = [bvidArr[7], bvidArr[4]]
-                    bvidArr.splice(0, 3)
-                    const tmp = bvidArr.reduce(
-                        (pre, bvidChar) =>
-                            pre * BASE + BigInt(data.indexOf(bvidChar)),
-                        0n,
-                    )
-                    return Number((tmp & MASK_CODE) ^ XOR_CODE)
-                }
 
-                try {
-                    if (url.includes('bilibili.com/video/BV')) {
-                        const bvid = matchBvid(url)
-                        if (bvid) {
-                            // 保留query string中分P参数, anchor中reply定位
-                            const urlObj = new URL(url)
-                            const params = new URLSearchParams(urlObj.search)
-                            let partNum = ''
-                            if (params.has('p')) {
-                                partNum += `?p=${params.get('p')}`
-                            }
-                            const aid = dec(bvid)
-                            const baseUrl =
-                                'https://www.bilibili.com/video/av' + aid
-                            if (partNum || urlObj.hash) {
-                                return `${baseUrl}/${partNum}${urlObj.hash}`
-                            }
-                            return baseUrl
-                        }
-                    }
-                    return url
-                } catch {
-                    return url
-                }
+        enableFn: () => {
+            // Avoid duplicate registration
+            if (!URLHandlerInstance.cleanFnArr.includes(bv2av)) {
+                URLHandlerInstance.cleanFnArr.push(bv2av)
             }
-            URLHandlerInstance.cleanFnArr.push(bv2av)
+
             URLHandlerInstance.clean()
+        },
+
+        disableFn: () => {
+            // Remove BV-to-AV conversion from the URL handler
+            const functions = URLHandlerInstance.cleanFnArr
+
+            const index = functions.indexOf(bv2av)
+
+            if (index !== -1) {
+                functions.splice(index, 1)
+            }
+
+            // Restore the original BV number
+            restoreBvid()
         },
     },
     {

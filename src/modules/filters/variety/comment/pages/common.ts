@@ -122,7 +122,9 @@ const GM_KEYS = {
 }
 
 // 一二级评论信息提取
+// Extract information from top-level comments and replies.
 // 测试视频：
+// Test video:
 // https://b23.tv/av810872
 // https://b23.tv/av1855797296
 // https://b23.tv/av1706101190
@@ -132,6 +134,7 @@ const GM_KEYS = {
 const emojiPattern = emojiRegex()
 
 // 获取被回复用户的用户名（回复 @XXX : xxxxxxxxx）
+// Get the username after the reply prefix.
 const getReplyUserName = (comment: HTMLElement): string | undefined => {
     const replyUserName = (
         comment as any
@@ -144,6 +147,7 @@ const getReplyUserName = (comment: HTMLElement): string | undefined => {
 }
 
 // 获取评论中 @ 的用户名列表（不含被回复用户）
+// Get mentioned usernames, excluding the user being replied to.
 const getAtUserNames = (comment: HTMLElement): string[] => {
     const replyUserName = getReplyUserName(comment)
     const atUserNames =
@@ -163,6 +167,7 @@ const getAtUserNames = (comment: HTMLElement): string[] => {
 }
 
 // 获取不含被回复前缀、不含 @用户名 内容的纯净评论 message
+// Get the comment text without the reply prefix or user mentions.
 const atUserNameRegExp = /@[\p{L}\p{M}\p{N}_-]{2,30}(?![\p{L}\p{M}\p{N}_-])/gu
 const getPureCommentMessage = (comment: HTMLElement): string => {
     const replyUserName = getReplyUserName(comment)
@@ -171,6 +176,7 @@ const getPureCommentMessage = (comment: HTMLElement): string => {
         (comment as any).__data?.content?.message ?? ''
     ).trim() as string
     // 去除回复前缀
+    // Remove the reply prefix.
     if (replyUserName) {
         try {
             const re = new RegExp(
@@ -185,6 +191,7 @@ const getPureCommentMessage = (comment: HTMLElement): string => {
         }
     }
     // 去除多个 @XXXX 内容
+    // Remove multiple user mentions.
     if (atUserNames.length > 0) {
         try {
             const names = atUserNames.map(escapeRegExp).join('|')
@@ -195,6 +202,7 @@ const getPureCommentMessage = (comment: HTMLElement): string => {
         }
     }
     // 去除超链接失效的 @XXXX 内容
+    // Remove mentions with invalid links.
     if (message.includes('@')) {
         message = message.replace(atUserNameRegExp, ' ')
     }
@@ -202,6 +210,7 @@ const getPureCommentMessage = (comment: HTMLElement): string => {
 }
 
 // 记录当前评论区已被过滤的二级评论及其连坐层级
+// Track filtered replies in the current thread and their reply-chain depth.
 const commentRpidLevelMap = new Map<string, number>()
 
 const selectorFns = {
@@ -261,6 +270,7 @@ const selectorFns = {
         return false
     },
     // 自己发布 or @自己 的评论
+    // Comments posted by or mentioning the current user.
     isMe: (comment: HTMLElement): SelectorResult => {
         const me = (comment as any).__user?.uname
         if (!me) {
@@ -275,10 +285,12 @@ const selectorFns = {
         return false
     },
     // 点赞数
+    // Like count.
     like: (comment: HTMLElement): SelectorResult => {
         return (comment as any).__data?.like
     },
     // 仅一级评论使用
+    // Used only for top-level comments.
     rcount: (comment: HTMLElement): SelectorResult => {
         return (comment as any).__data?.rcount
     },
@@ -289,6 +301,7 @@ const selectorFns = {
         return !!(comment as any).__data?.reply_control?.is_note_v2
     },
     // 仅二级评论使用
+    // Used only for replies.
     rpid: (comment: HTMLElement): SelectorResult => {
         return (comment as any).__data?.rpid_str
     },
@@ -339,6 +352,7 @@ const updateCommentRpidLevelMap = (
 }
 
 // 一二级评论是否检测
+// Whether to check top-level comments and replies.
 let isRootWhite = false
 let isSubWhite = false
 
@@ -346,6 +360,7 @@ class CommentFilterCommon implements IMainFilter {
     target: HTMLElement | undefined
 
     // 黑名单
+    // Blocklist.
     commentUsernameFilter = new CommentUsernameFilter()
     commentUsernameKeywordFilter = new CommentUsernameKeywordFilter()
     commentContentFilter = new CommentContentFilter()
@@ -360,6 +375,7 @@ class CommentFilterCommon implements IMainFilter {
     commentChainFilter = new CommentChainFilter()
     commentChainLevel = 1
     // 白名单
+    // Allowlist.
     commentIsUpFilter = new CommentIsUpFilter()
     commentIsPinFilter = new CommentIsPinFilter()
     commentIsNoteFilter = new CommentIsNoteFilter()
@@ -370,6 +386,7 @@ class CommentFilterCommon implements IMainFilter {
 
     init() {
         // 黑名单
+        // Blocklist.
         this.commentUsernameFilter.setParam(
             GM_getValue(GM_KEYS.black.username.valueKey, []),
         )
@@ -391,6 +408,7 @@ class CommentFilterCommon implements IMainFilter {
                 '领券|gaoneng\\.bilibili\\.com/',
         ])
         // 白名单
+        // Allowlist.
         const likeWhiteThreshold = GM_getValue(GM_KEYS.white.like.valueKey, -1)
         if (
             typeof likeWhiteThreshold === 'number' &&
@@ -414,7 +432,9 @@ class CommentFilterCommon implements IMainFilter {
 
     /**
      * 检测一级评论
+     * Check top-level comments.
      * @param mode full全量，incr增量
+     * Full or incremental scan mode.
      * @returns
      */
     async checkRoot(mode?: 'full' | 'incr') {
@@ -555,7 +575,9 @@ class CommentFilterCommon implements IMainFilter {
 
     /**
      * 检测二级评论
+     * Check replies.
      * @param mode full全量，incr增量
+     * Full or incremental scan mode.
      * @returns
      */
     async checkSub(mode?: 'full' | 'incr') {
@@ -678,6 +700,8 @@ class CommentFilterCommon implements IMainFilter {
         )
 
         // 更新rpid map，开始多轮链式过滤检查
+        // Update the reply ID map and start multiple passes of reply-chain
+        // filtering.
         updateCommentRpidLevelMap(subComments, subBlackIdxSet, true)
         let chainBlackIdxSet = new Set<number>()
         if (this.commentChainFilter.isEnable && this.commentChainLevel > 0) {
@@ -728,7 +752,10 @@ class CommentFilterCommon implements IMainFilter {
 
     /**
      * 监听一级/二级评论container
+     * Observe the top-level and reply containers.
      * 使用同一Observer监视所有二级评论上级节点，所有变化只触发一次回调
+     * Observe all reply containers with the same observer so changes trigger
+     * one callback.
      */
     observe() {
         ShadowInstance.addShadowObserver(
@@ -1193,6 +1220,7 @@ export const commentFilterCommonGroups: Group[] = [
 ]
 
 // 右键菜单handler
+// Context menu handler.
 export const commentFilterCommonHandler: ContextMenuTargetHandler = (
     target: HTMLElement,
 ): FilterContextMenu[] => {
@@ -1216,7 +1244,8 @@ export const commentFilterCommonHandler: ContextMenuTargetHandler = (
         const username = target.textContent?.trim()
         if (username && mainFilter.commentUsernameFilter.isEnable) {
             menus.push({
-                name: `屏蔽用户：${username}`,
+                name: '屏蔽用户：',
+                subject: username,
                 fn: async () => {
                     try {
                         mainFilter.commentUsernameFilter.addParam(username)

@@ -1,4 +1,5 @@
 // 精简 分享按钮弹出菜单
+// Simplify the Share menu
 html[video-page-simple-video-share-popover] {
     #share-container-id {
         [class^='Share_boxBottom'] {
@@ -17,6 +18,7 @@ html[video-page-simple-video-share-popover] {
 }
 
 // 隐藏 分享按钮弹出菜单
+// Hide share menu
 html[video-page-hide-video-share-popover] {
     #share-container-id [class^='Share_share'] {
         display: none !important;
@@ -24,6 +26,7 @@ html[video-page-hide-video-share-popover] {
 }
 
 // 隐藏 一起看 ★
+// Hide watch Together ★
 html[bangumi-page-hide-watch-together] {
     .toolbar span:has(> #watch_together_tab) {
         display: none !important;
@@ -31,6 +34,7 @@ html[bangumi-page-hide-watch-together] {
 }
 
 // 隐藏 工具栏(赞币转) ★
+// Hide like, coin and share toolbar ★
 html[bangumi-page-hide-toolbar] {
     .player-left-components .toolbar {
         display: none !important;
@@ -38,6 +42,7 @@ html[bangumi-page-hide-toolbar] {
 }
 
 // 隐藏 作品介绍 ★
+// Hide series description ★
 html[bangumi-page-hide-media-info] {
     [class^='mediainfo_mediaInfo'] {
         display: none !important;
@@ -45,6 +50,7 @@ html[bangumi-page-hide-media-info] {
 }
 
 // 精简 作品介绍 ★
+// Simplify series description ★
 html[bangumi-page-simple-media-info] {
     [class^='mediainfo_btnHome'],
     [class^='upinfo_upInfoCard'] {
@@ -66,6 +72,7 @@ html[bangumi-page-simple-media-info] {
 }
 
 // 隐藏 承包榜 ★
+// Hide sponsor leaderboard ★
 html[bangumi-page-hide-sponsor-module] {
     #sponsor_module {
         display: none !important;

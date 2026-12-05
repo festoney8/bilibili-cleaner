@@ -1,4 +1,5 @@
 // 隐藏 头像饰品
+// Hide avatar decorations
 html[live-page-head-info-avatar-pendant] {
     #head-info-vm :is(.blive-avatar-pendant, .blive-avatar-icons) {
         display: none !important;
@@ -6,6 +7,7 @@ html[live-page-head-info-avatar-pendant] {
 }
 
 // 隐藏 关注主播/加粉丝团
+// Hide follow streamer / Join fan club
 html[live-page-head-info-vm-upper-row-follow-ctnr] {
     #head-info-vm .header-left .follow-ctnr {
         display: none !important;
@@ -13,6 +15,7 @@ html[live-page-head-info-vm-upper-row-follow-ctnr] {
 }
 
 // 隐藏 榜单/活动
+// Hide rankings and events
 html[live-page-head-info-vm-upper-row-activity] {
     #head-info-vm .header-center * {
         display: none !important;
@@ -20,12 +23,14 @@ html[live-page-head-info-vm-upper-row-activity] {
 }
 
 // 隐藏 信息栏
+// Hide information bar
 html[live-page-head-info-vm] {
     #head-info-vm {
         display: none !important;
     }
 
     // 补齐圆角
+    // Complete the rounded corners.
     body.pure_room_root:not(.player-full-win)
         .fullscreen-container-paddingbox {
         border-top-left-radius: 16px;

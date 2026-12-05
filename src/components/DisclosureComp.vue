@@ -13,7 +13,7 @@
                     },
                 ]"
             >
-                <span>{{ title || 'Disclosure Title' }}</span>
+                <span>{{ t(title) || 'Disclosure Title' }}</span>
                 <ChevronUpIcon
                     :class="{
                         'rotate-180 transition-transform': open,
@@ -35,17 +35,21 @@
 </template>
 
 <script setup lang="ts">
+import { t } from '@src/i18n'
 import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/vue'
 import { ChevronUpIcon } from '@heroicons/vue/20/solid'
 
 defineProps<{
     // 小标题
+    // Section heading.
     title: string
 
     // 是否折叠
+    // Whether the section is collapsed.
     isFold?: boolean
 
     // 是否为特殊组
+    // Whether this is a special group.
     isSpecial?: boolean
 }>()
 </script>

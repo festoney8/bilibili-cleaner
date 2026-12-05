@@ -1,4 +1,5 @@
 // 隐藏 同时在看人数
+// Hide live viewer count
 html[video-page-hide-bpx-player-video-info-online] {
     .bpx-player-video-info-online,
     .bpx-player-video-info-divide {
@@ -7,6 +8,7 @@ html[video-page-hide-bpx-player-video-info-online] {
 }
 
 // 隐藏 弹幕开关
+// Hide danmaku toggle
 html[video-page-hide-bpx-player-dm-switch] {
     .bpx-player-dm-switch {
         display: none !important;
@@ -14,6 +16,7 @@ html[video-page-hide-bpx-player-dm-switch] {
 }
 
 // 隐藏 弹幕显示设置
+// Hide danmaku display settings
 html[video-page-hide-bpx-player-dm-setting] {
     .bpx-player-dm-setting {
         display: none !important;
@@ -21,6 +24,7 @@ html[video-page-hide-bpx-player-dm-setting] {
 }
 
 // 隐藏 弹幕样式
+// Hide danmaku styles
 html[video-page-hide-bpx-player-video-btn-dm] {
     .bpx-player-video-btn-dm {
         display: none !important;
@@ -28,6 +32,7 @@ html[video-page-hide-bpx-player-video-btn-dm] {
 }
 
 // 隐藏 占位文字
+// Hide placeholder text
 html[video-page-hide-bpx-player-dm-input] {
     .bpx-player-dm-input::placeholder {
         color: transparent !important;
@@ -35,6 +40,7 @@ html[video-page-hide-bpx-player-dm-input] {
 }
 
 // 隐藏 弹幕礼仪
+// Hide danmaku etiquette
 html[video-page-hide-bpx-player-dm-hint] {
     .bpx-player-dm-hint {
         display: none !important;
@@ -42,6 +48,7 @@ html[video-page-hide-bpx-player-dm-hint] {
 }
 
 // 隐藏 发送按钮
+// Hide Send button
 html[video-page-hide-bpx-player-dm-btn-send] {
     .bpx-player-dm-btn-send {
         display: none !important;
@@ -49,6 +56,7 @@ html[video-page-hide-bpx-player-dm-btn-send] {
 }
 
 // 隐藏 智能弹幕/广告弹幕
+// Hide smart and promotional danmaku
 html[video-page-hide-bpx-player-postpanel] {
     .bpx-player-postpanel-sug,
     .bpx-player-postpanel-carousel,
@@ -58,6 +66,7 @@ html[video-page-hide-bpx-player-postpanel] {
 }
 
 // 非全屏时 关闭弹幕栏
+// Hide danmaku bar outside full screen
 html[video-page-hide-bpx-player-sending-area] {
     .bpx-player-sending-area {
         display: none !important;
@@ -83,6 +92,7 @@ html[video-page-hide-bpx-player-sending-area] {
     }
 
     // 活动播放器直接去黑边
+    // Remove black borders from the event player.
     .page-main-content:has(.festival-video-player) .video-player-box {
         height: fit-content !important;
     }
@@ -95,6 +105,7 @@ html[video-page-hide-bpx-player-sending-area] {
 }
 
 // 全屏时 关闭弹幕输入框
+// Hide danmaku input in full screen
 html[video-page-hide-bpx-player-video-inputbar] {
     .bpx-player-container[data-screen='full']
         .bpx-player-control-bottom-center
@@ -112,6 +123,8 @@ html[video-page-hide-bpx-player-video-inputbar] {
     }
 
     // 弹幕开关按钮贴紧左侧, 有章节列表时增大列表宽度
+    // Align the danmaku switch to the left and widen the chapter list when
+    // present.
     .bpx-player-container[data-screen='full'] .bpx-player-control-bottom-left,
     .bpx-player-container[data-screen='web'] .bpx-player-control-bottom-left {
         min-width: unset !important;
@@ -123,6 +136,7 @@ html[video-page-hide-bpx-player-video-inputbar] {
 }
 
 // 全屏时 显示同时再看人数
+// Show the current viewer count in full screen.
 html[video-page-show-fullscreen-bpx-player-video-info-online] {
     .bpx-player-container[data-screen='full'],
     .bpx-player-container[data-screen='web'] {

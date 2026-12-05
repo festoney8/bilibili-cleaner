@@ -1,4 +1,5 @@
 // 隐藏 回到旧版
+// Hide switch to old design
 html[hide-dynamic-page-sidebar-old-version] {
     .bili-dyn-sidebar .bili-dyn-sidebar__btn:first-child {
         visibility: hidden !important;
@@ -9,6 +10,7 @@ html[hide-dynamic-page-sidebar-old-version] {
 }
 
 // 隐藏 回顶部
+// Hide back to top
 html[hide-dynamic-page-sidebar-back-to-top] {
     .bili-dyn-sidebar .bili-dyn-sidebar__btn:last-child {
         visibility: hidden !important;

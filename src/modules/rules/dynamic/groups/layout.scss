@@ -1,4 +1,5 @@
 // 调节 动态列表 中栏宽度
+// Adjust the width of the feed's center column.
 html[dynamic-list-width] {
     #app:has(.bili-dyn-home--member) {
         min-width: fit-content !important;
@@ -9,6 +10,7 @@ html[dynamic-list-width] {
 }
 
 // 调节 动态详情 中栏宽度
+// Adjust the width of the post detail column.
 html[dynamic-detail-width] {
     // www.bilibili.com/opus/123456789
     #app:has(.opus-detail) {

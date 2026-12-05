@@ -1,4 +1,5 @@
 // 隐藏 大表情弹框
+// Hide large emoji pop-up
 html[video-page-hide-emoji-popover] {
     bili-emoji-popover {
         display: none !important;
@@ -6,6 +7,7 @@ html[video-page-hide-emoji-popover] {
 }
 
 // 隐藏 视频评论区 (播放页/番剧页)
+// Hide video and series comment sections
 html[video-page-hide-comment] {
     #commentapp bili-comments,
     #comment-module {
@@ -14,6 +16,7 @@ html[video-page-hide-comment] {
 }
 
 // 隐藏 动态评论区 (动态页/空间页)
+// Hide feed and profile post comments
 html[dynamic-page-hide-all-comment] {
     .bili-comment-container,
     .comment-wrap bili-comments {

@@ -1,10 +1,12 @@
 // 隐藏 横幅banner
+// Hide header banner
 html[homepage-hide-banner] {
     #i_cecream,
     #app {
         .bili-header {
             .bili-header__bar {
                 position: fixed; // 兼容顶栏隐藏，position 不得使用 important
+                // Avoid !important on position so the header can be hidden.
                 transition: unset !important;
                 background: var(--bg1, white) !important;
                 box-shadow: 0 2px 4px rgb(128 128 128 / 0.15) !important;
@@ -44,6 +46,7 @@ html[homepage-hide-banner] {
             }
 
             // 新版顶栏补丁
+            // Adjust the new navigation bar.
             &.bili-header--slide-down .bili-header__bar {
                 animation: unset !important;
             }
@@ -56,6 +59,7 @@ html[homepage-hide-banner] {
             }
 
             // 新版顶栏统一 Logo
+            // Use a consistent logo in the new navigation bar.
             .left-entry .home-page-entry svg.trigger-icon {
                 width: 60px !important;
                 height: auto !important;
@@ -63,6 +67,7 @@ html[homepage-hide-banner] {
                 background-color: var(--brand_blue) !important;
 
                 // 隐藏原始 path 并加 mask 伪装
+                // Hide the original path and use a mask to reproduce the logo.
                 mask: url('@images/bilibili-logo.svg?inline') center / contain
                     no-repeat;
                 path {
@@ -91,6 +96,7 @@ html[homepage-hide-banner] {
 }
 
 // 隐藏 全部推送卡片 显示 搜索栏
+// Hide all recommendation cards and show the search box.
 html[homepage-hide-all-video-cards] {
     .bili-feed4 > main {
         display: none !important;
@@ -176,6 +182,7 @@ html[homepage-hide-all-video-cards] {
 }
 
 // 隐藏 大图活动轮播
+// Hide featured event carousel
 // https://greasyfork.org/zh-CN/scripts/479861/discussions/306649
 html[homepage-hide-recommend-swipe] {
     .recommended-swipe {
@@ -185,11 +192,13 @@ html[homepage-hide-recommend-swipe] {
     }
     .recommended-container_floor-aside .container {
         // 布局调整
+        // Adjust layout.
         > *:nth-of-type(n + 5) {
             margin-top: 0 !important;
         }
 
         // 完全展示10个推荐项
+        // Show all ten recommended items.
         .feed-card:nth-of-type(n + 9),
         .feed-card:nth-of-type(n + 12) {
             display: initial;
@@ -202,6 +211,7 @@ html[homepage-hide-recommend-swipe] {
 }
 
 // 隐藏 分区栏
+// Hide category bar
 html[homepage-hide-subarea] {
     .bili-header {
         margin-bottom: 20px !important;
@@ -211,6 +221,7 @@ html[homepage-hide-subarea] {
     }
 
     // 适配 Bilibili-Gate
+    // Support Bilibili-Gate.
     body:has(.bilibili-gate-root) {
         .bili-header {
             margin-bottom: 15px !important;
@@ -222,6 +233,7 @@ html[homepage-hide-subarea] {
 }
 
 // 隐藏 滚动页面时 顶部吸附顶栏
+// Hide sticky navigation when scrolling
 html[homepage-hide-sticky-header] {
     .bili-header {
         .bili-header__bar {
@@ -253,6 +265,7 @@ html[homepage-hide-sticky-header] {
     }
 
     // 只隐藏吸附header时的吸附分区栏
+    // Hide the sticky category bar only when hiding the sticky header.
     #i_cecream,
     #app {
         .header-channel {
@@ -261,12 +274,14 @@ html[homepage-hide-sticky-header] {
     }
 
     // Bilibili-Gate 顶栏
+    // Bilibili-Gate navigation bar.
     .bilibili-gate-root [data-role='tab-bar-wrapper'] {
         top: 0 !important;
     }
 }
 
 // 隐藏 滚动页面时 顶部吸附分区栏
+// Hide sticky category bar when scrolling
 html[homepage-hide-sticky-subarea] {
     #i_cecream,
     #app {
@@ -277,6 +292,7 @@ html[homepage-hide-sticky-subarea] {
 }
 
 // 隐藏 顶部adblock提示
+// Hide ad blocker notice at the top
 html[homepage-hide-adblock-tips] {
     .adblock-tips {
         display: none !important;
@@ -284,6 +300,7 @@ html[homepage-hide-adblock-tips] {
 }
 
 // 恢复 原始动态按钮
+// Restore original feed button
 html[homepage-revert-channel-dynamic-icon] {
     .bili-header__channel .channel-icons .icon-bg__dynamic {
         svg,

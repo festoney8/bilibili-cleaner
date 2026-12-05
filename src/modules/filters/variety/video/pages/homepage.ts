@@ -1,3 +1,4 @@
+import { showNotice } from '@src/stores/notice'
 import { coreCheck } from '@src/modules/filters/core/core'
 import config from '@src/config'
 import { Group } from '@src/types/collection'
@@ -81,6 +82,7 @@ const GM_KEYS = {
 }
 
 // 视频信息提取函数
+// Functions that extract video information.
 const selectorFns = {
     duration: (video: HTMLElement): SelectorResult => {
         const duration = video
@@ -141,6 +143,7 @@ class VideoFilterHomepage implements IMainFilter {
     target: HTMLElement | undefined
 
     // 黑名单
+    // Blocklist.
     videoBvidFilter = new VideoBvidFilter()
     videoDurationFilter = new VideoDurationFilter()
     videoViewsFilter = new VideoViewsFilter()
@@ -150,12 +153,14 @@ class VideoFilterHomepage implements IMainFilter {
     videoUploaderKeywordFilter = new VideoUploaderKeywordFilter()
 
     // 白名单
+    // Allowlist.
     videoUploaderWhiteFilter = new VideoUploaderWhiteFilter()
     videoTitleWhiteFilter = new VideoTitleWhiteFilter()
     videoIsFollowWhiteFilter = new VideoIsFollowWhiteFilter()
 
     init() {
         // 黑名单
+        // Blocklist.
         this.videoBvidFilter.setParam(
             GM_getValue(GM_KEYS.black.bvid.valueKey, []),
         )
@@ -178,6 +183,7 @@ class VideoFilterHomepage implements IMainFilter {
             GM_getValue(GM_KEYS.black.uploaderKeyword.valueKey, []),
         )
         // 白名单
+        // Allowlist.
         this.videoUploaderWhiteFilter.setParam(
             GM_getValue(GM_KEYS.white.uploader.valueKey, []),
         )
@@ -205,6 +211,7 @@ class VideoFilterHomepage implements IMainFilter {
         const timer = performance.now()
 
         // 顶部推荐位 + rcmd视频流
+        // Top recommendation slots and the recommended video feed.
         let selector =
             ':scope > :is(.feed-card, .bili-video-card.is-rcmd, ' +
             '.bili-feed-card)'
@@ -240,6 +247,7 @@ class VideoFilterHomepage implements IMainFilter {
         }
 
         // 构建黑白检测任务
+        // Build blocklist and allowlist checks.
         const blackPairs: SubFilterPair[] = []
         this.videoDurationFilter.isEnable &&
             blackPairs.push([this.videoDurationFilter, selectorFns.duration])
@@ -276,6 +284,7 @@ class VideoFilterHomepage implements IMainFilter {
             forceBlackPairs.push([this.videoBvidFilter, selectorFns.bvid])
 
         // 检测
+        // Run checks.
         const blackIdxSet = await coreCheck(
             videos,
             true,
@@ -332,6 +341,7 @@ export const videoFilterHomepageEntry = async () => {
     mainFilter.observe()
 
     // 首页后缀问题提示
+    // Warn about the home page URL suffix.
     const checkHomepageSuffix = () => {
         if (
             location.pathname.startsWith('/index.html') &&
@@ -343,7 +353,7 @@ export const videoFilterHomepageEntry = async () => {
                 mainFilter.videoUploaderKeywordFilter.isEnable ||
                 mainFilter.videoPubdateFilter.isEnable)
         ) {
-            alert(
+            showNotice(
                 '[bilibili-cleaner] 视频过滤在当前首页不生效\n' +
                     '当前网址包含 index.html 后缀\n' +
                     '请使用无后缀首页 https://www.bilibili.com/',
@@ -685,6 +695,7 @@ export const videoFilterHomepageGroups: Group[] = [
 ]
 
 // 右键菜单handler
+// Context menu handler.
 export const videoFilterHomepageHandler: ContextMenuTargetHandler = (
     target: HTMLElement,
 ): FilterContextMenu[] => {
@@ -694,6 +705,7 @@ export const videoFilterHomepageHandler: ContextMenuTargetHandler = (
 
     const menus: FilterContextMenu[] = []
     // UP主
+    // Video creator.
     if (target.closest('.bili-video-card__info--owner')) {
         const uploader = target
             .closest('.bili-video-card__info--owner')
@@ -707,7 +719,8 @@ export const videoFilterHomepageHandler: ContextMenuTargetHandler = (
         if (uploader) {
             if (mainFilter.videoUploaderFilter.isEnable) {
                 menus.push({
-                    name: `屏蔽UP主：${uploader}`,
+                    name: '屏蔽UP主：',
+                    subject: uploader,
                     fn: async () => {
                         try {
                             mainFilter.videoUploaderFilter.addParam(uploader)
@@ -786,7 +799,8 @@ export const videoFilterHomepageHandler: ContextMenuTargetHandler = (
             const bvid = matchBvid(url)
             if (bvid) {
                 menus.push({
-                    name: `屏蔽视频 ${bvid}`,
+                    name: '屏蔽视频 ',
+                    subject: bvid,
                     fn: async () => {
                         try {
                             mainFilter.videoBvidFilter.addParam(bvid)

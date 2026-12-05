@@ -1,4 +1,5 @@
 // 配色方案
+// Color scheme.
 :root[common-theme-dark-page='common'],
 :root[common-theme-dark-page='live'] {
     --Ga0: #101011;
@@ -457,10 +458,12 @@
 }
 
 // 通用
+// General.
 html[common-theme-dark-page='common'] {
     @include base;
 
     // banner亮度
+    // Banner brightness.
     .bili-header__banner {
         filter: brightness(90%);
     }
@@ -472,14 +475,17 @@ html[common-theme-dark-page='common'] {
 }
 
 // 动态页
+// Feed page.
 html[common-theme-dark-page='dynamic'] {
     // 改色
+    // Adjust colors.
     --bg1: var(--Ga12) !important;
     --bg2: var(--Ga12) !important;
 
     @include base;
 
     // 壁纸
+    // Wallpaper.
     #app {
         > .bg,
         > .bgc {
@@ -492,6 +498,7 @@ html[common-theme-dark-page='dynamic'] {
     }
 
     // 中栏UP列表文字颜色
+    // Text color in the center-column creator list.
     .bili-dyn-up-list__item {
         .bili-dyn-up-list__item__name {
             color: var(--text1, var(--Ga10)) !important;
@@ -506,10 +513,12 @@ html[common-theme-dark-page='dynamic'] {
 }
 
 // 直播页
+// Live page.
 html[common-theme-dark-page='live'] {
     @include base;
 
     // 顶栏
+    // Navigation bar.
     .link-navbar-ctnr,
     .link-navbar-wrap {
         background-color: var(--Ga0, #101011) !important;
@@ -526,12 +535,14 @@ html[common-theme-dark-page='live'] {
     }
 
     // 左侧按钮
+    // Left-side button.
     #observerTarget .switch-btn img {
         filter: invert(1);
     }
 }
 
 // 消息页
+// Messages page.
 html[common-theme-dark-page='message'] {
     color-scheme: dark;
     ::selection {
@@ -546,6 +557,7 @@ html[common-theme-dark-page='message'] {
     }
 
     // 去除阴影
+    // Remove the shadow.
     .message-box-shadow,
     .im-box-shadow {
         box-shadow: unset !important;
@@ -553,6 +565,7 @@ html[common-theme-dark-page='message'] {
 }
 
 // 空间页
+// Profile page.
 html[common-theme-dark-page='space'] {
     @include base;
     .header {

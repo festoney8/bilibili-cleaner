@@ -8,6 +8,7 @@ class URLHandler {
     private origPushState = unsafeWindow.history.pushState
 
     // URL清理函数
+    // URL cleanup function.
     cleanFnArr: ((url: string) => string)[] = []
 
     private constructor() {
@@ -34,6 +35,7 @@ class URLHandler {
             try {
                 if (typeof url === 'string') {
                     // 修补url
+                    // Repair the URL.
                     if (
                         !url.startsWith(location.origin) &&
                         !url.startsWith(location.hostname)

@@ -1,4 +1,5 @@
 // 左边界距离
+// Left margin.
 html[common-header-bar-padding-left] {
     .bili-header .bili-header__bar,
     .mini-header__content,
@@ -8,6 +9,7 @@ html[common-header-bar-padding-left] {
 }
 
 // 搜索框宽度
+// Search box width.
 html[common-header-bar-search-width] {
     .bili-header .center-search-container .center-search__bar,
     .bili-header-m .nav-search-box,
@@ -22,6 +24,7 @@ html[common-header-bar-search-width] {
 }
 
 // 搜索框与左侧距离
+// Distance between the left edge and the search box.
 html[common-header-bar-search-margin-left] {
     .center-search__bar {
         margin-left: var(--common-header-bar-search-margin-left) !important;
@@ -29,6 +32,7 @@ html[common-header-bar-search-margin-left] {
 }
 
 // 右边界距离
+// Right margin.
 html[common-header-bar-padding-right] {
     .bili-header .bili-header__bar,
     .mini-header__content,

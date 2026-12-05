@@ -1,4 +1,5 @@
 // 隐藏 反馈按钮
+// Hide feedback button
 html[live-page-head-web-player-icon-feedback] {
     .web-player-icon-feedback {
         display: none !important;
@@ -6,6 +7,7 @@ html[live-page-head-web-player-icon-feedback] {
 }
 
 // 隐藏 购物小橙车提示
+// Hide shopping cart prompts
 html[live-page-head-web-player-shop-popover-vm] {
     #shop-popover-vm {
         display: none !important;
@@ -13,6 +15,7 @@ html[live-page-head-web-player-shop-popover-vm] {
 }
 
 // 隐藏 播放器内sticker
+// Hide player stickers
 html[live-page-web-player-interactive-sticker] {
     #interactive-sticker-vm {
         display: none !important;
@@ -20,6 +23,7 @@ html[live-page-web-player-interactive-sticker] {
 }
 
 // 隐藏 直播PK特效
+// Hide live battle effects
 html[live-page-head-web-player-awesome-pk-vm] {
     #pk-vm,
     #awesome-pk-vm,
@@ -29,23 +33,27 @@ html[live-page-head-web-player-awesome-pk-vm] {
 }
 
 // 隐藏 直播水印
+// Hide stream watermark
 html[live-page-web-player-watermark] {
     .web-player-icon-roomStatus {
         display: none !important;
     }
 
     // 播放器上用途不明的条纹
+    // Stripes of unknown purpose on the player.
     .blur-edges-ctnr {
         display: none !important;
     }
 
     // 部分播放器马赛克
+    // Mosaic overlay in some players.
     .web-player-module-area-mask {
         backdrop-filter: none !important;
     }
 }
 
 // 隐藏 播放器背景图
+// Hide player background image
 html[live-page-hide-web-player-background] {
     #fullscreen-container {
         --first-frame-bg: unset !important;
@@ -56,6 +64,7 @@ html[live-page-hide-web-player-background] {
 }
 
 // 隐藏 滚动礼物通告
+// Hide scrolling gift announcements
 html[live-page-head-web-player-announcement-wrapper] {
     #live-player .announcement-wrapper {
         display: none !important;
@@ -63,6 +72,7 @@ html[live-page-head-web-player-announcement-wrapper] {
 }
 
 // 隐藏 幻星互动游戏
+// Hide fantasy Star interactive game
 html[live-page-head-web-player-game-id] {
     #game-id {
         display: none !important;
@@ -70,6 +80,7 @@ html[live-page-head-web-player-game-id] {
 }
 
 // 隐藏 直播卡顿打分
+// Hide stream lag survey
 html[live-page-head-web-player-research-container] {
     .research-container {
         display: none !important;
@@ -77,6 +88,7 @@ html[live-page-head-web-player-research-container] {
 }
 
 // 隐藏 天选时刻
+// Hide lucky Draw
 html[live-page-head-web-player-live-lottery] {
     #anchor-guest-box-id {
         display: none !important;
@@ -92,6 +104,7 @@ html[live-page-head-web-player-live-lottery] {
 }
 
 // 隐藏 播放器顶部变动计数弹幕
+// Hide live counters at the top of the player
 html[live-page-combo-danmaku] {
     .danmaku-item-container > div.combo {
         display: none !important;
@@ -102,6 +115,7 @@ html[live-page-combo-danmaku] {
 }
 
 // 隐藏 弹幕中的小表情
+// Hide small emoji in danmaku
 html[live-page-clean-all-danmaku-small-emoji] {
     .danmaku-item-container {
         .bili-dm-emoji,
@@ -112,6 +126,7 @@ html[live-page-clean-all-danmaku-small-emoji] {
 }
 
 // 隐藏 弹幕中的大表情
+// Hide large emoji in danmaku
 html[live-page-clean-all-danmaku-big-emoji] {
     .danmaku-item-container .bili-danmaku-x-dm img[style*='width:45px'] {
         display: none !important;
@@ -119,6 +134,7 @@ html[live-page-clean-all-danmaku-big-emoji] {
 }
 
 // 隐藏 礼物栏
+// Hide gift bar
 html[live-page-gift-control-vm] {
     #gift-control-vm {
         display: none !important;
@@ -141,6 +157,7 @@ html[live-page-gift-control-vm] {
 }
 
 // 隐藏 礼物栏 显示天选
+// Hide gift bar except Lucky Draw
 html[live-page-gift-control-vm-show-lottery] {
     body:not(.pure_room_root, .player-full-win) {
         #gift-control-vm:not(:has(.anchor-lottery-entry, .gift-lottery)) {
@@ -175,6 +192,7 @@ html[live-page-gift-control-vm-show-lottery] {
 }
 
 // 全屏时 隐藏弹幕发送框
+// Hide danmaku input in full screen
 html[live-page-fullscreen-danmaku-vm] {
     #fullscreen-danmaku-vm {
         display: none !important;

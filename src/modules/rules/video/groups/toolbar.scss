@@ -1,4 +1,5 @@
 // 精简 分享按钮弹出菜单
+// Simplify the Share menu
 html[video-page-simple-video-share-popover] {
     .video-share-popover .video-share-dropdown {
         .dropdown-bottom {
@@ -17,6 +18,7 @@ html[video-page-simple-video-share-popover] {
 }
 
 // 隐藏 分享按钮弹出菜单
+// Hide share menu
 html[video-page-hide-video-share-popover] {
     .video-share-popover {
         display: none !important;
@@ -24,6 +26,7 @@ html[video-page-hide-video-share-popover] {
 }
 
 // 隐藏 成为老粉按钮
+// Hide become a longtime fan button
 html[video-page-hide-triple-oldfan-entry] {
     .triple-oldfan-entry {
         display: none !important;
@@ -31,6 +34,7 @@ html[video-page-hide-triple-oldfan-entry] {
 }
 
 // 隐藏 官方AI总结
+// Hide official AI summary
 html[video-page-hide-below-info-video-ai-assistant] {
     .video-toolbar-right .video-ai-assistant {
         display: none !important;
@@ -38,6 +42,7 @@ html[video-page-hide-below-info-video-ai-assistant] {
 }
 
 // 隐藏 举报按钮
+// Hide report button
 html[video-page-hide-below-info-video-complaint] {
     .video-toolbar-right .video-complaint {
         display: none !important;
@@ -45,6 +50,7 @@ html[video-page-hide-below-info-video-complaint] {
 }
 
 // 隐藏 记笔记
+// Hide take notes
 html[video-page-hide-below-info-video-note] {
     .video-toolbar-right .video-note {
         display: none !important;
@@ -52,6 +58,7 @@ html[video-page-hide-below-info-video-note] {
 }
 
 // 隐藏 折叠菜单
+// Hide overflow menu
 html[video-page-hide-below-info-video-report-menu] {
     .video-toolbar-right .video-tool-more {
         display: none !important;
@@ -59,6 +66,7 @@ html[video-page-hide-below-info-video-report-menu] {
 }
 
 // 展开 视频简介
+// Expand video description
 html[video-page-unfold-below-info-desc] {
     #v_desc,
     .video-desc-container {
@@ -73,18 +81,21 @@ html[video-page-unfold-below-info-desc] {
 }
 
 // 隐藏 视频简介
+// Hide video description
 html[video-page-hide-below-info-desc] {
     #v_desc {
         display: none !important;
     }
 
     // 收藏夹和稍后再看
+    // Favorites and Watch Later.
     .video-desc-container {
         display: none !important;
     }
 }
 
 // 隐藏 tag列表
+// Hide the tag list.
 html[video-page-hide-below-info-tag] {
     #v_tag,
     .video-tag-container {
@@ -95,6 +106,7 @@ html[video-page-hide-below-info-tag] {
 }
 
 // 隐藏 活动宣传
+// Hide event promotions
 html[video-page-hide-below-activity-vote] {
     .video-resource-list,
     #activity_vote,
@@ -104,6 +116,7 @@ html[video-page-hide-below-activity-vote] {
 }
 
 // 隐藏 广告banner
+// Hide ad banners
 html[video-page-hide-below-bannerAd] {
     #bannerAd,
     .left-container .left-banner {

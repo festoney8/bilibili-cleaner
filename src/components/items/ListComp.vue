@@ -1,6 +1,6 @@
 <template>
     <div class="flex items-center justify-between py-1">
-        <div class="text-black">{{ name }}</div>
+        <div class="text-black">{{ t(name) }}</div>
         <Listbox v-model="selectedOption">
             <div class="relative w-2/5">
                 <ListboxButton
@@ -12,7 +12,7 @@
                     ]"
                 >
                     <span class="block truncate text-gray-800">{{
-                        selectedOption.name
+                        t(selectedOption.name)
                     }}</span>
                     <span
                         :class="[
@@ -63,7 +63,7 @@
                                             : 'font-normal',
                                         'block truncate',
                                     ]"
-                                    >{{ option.name }}</span
+                                    >{{ t(option.name) }}</span
                                 >
                                 <span
                                     v-if="selected"
@@ -92,6 +92,7 @@
 </template>
 
 <script setup lang="ts">
+import { t } from '@src/i18n'
 import { IListItem } from '@src/types/item'
 import { GM_getValue, GM_setValue } from '$'
 import {

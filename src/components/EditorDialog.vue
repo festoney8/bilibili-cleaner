@@ -26,13 +26,14 @@
                 ]"
                 style="scrollbar-width: thin; scrollbar-color: #999 #00000000"
                 spellcheck="false"
-                placeholder="请输入内容..."
+                :placeholder="t('请输入内容...')"
             ></textarea>
         </div>
     </PanelComp>
 </template>
 
 <script setup lang="ts">
+import { t } from '@src/i18n'
 import { IEditorItem } from '@src/types/item'
 import { logger } from '@src/utils/logger'
 import { GM_getValue, GM_setValue } from '$'

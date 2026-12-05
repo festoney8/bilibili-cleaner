@@ -1,6 +1,8 @@
-import { GM_registerMenuCommand } from '$'
+import { language, t } from './i18n'
+import { showNotice } from './stores/notice'
+import { GM_registerMenuCommand, GM_unregisterMenuCommand } from '$'
 import { createPinia } from 'pinia'
-import { createApp } from 'vue'
+import { createApp, watch } from 'vue'
 import App from './App.vue'
 import { loadModules } from './modules'
 import { toggleDarkMode } from './modules/rules/common/groups/theme'
@@ -19,6 +21,7 @@ import { isPageLive } from './utils/pageType'
 import { migrate } from './utils/storage'
 
 // 首页重定向，避免过滤视频失效
+// Redirect the home page so video filtering works.
 const redirect = () => {
     if (
         location.host === 'www.bilibili.com' &&
@@ -30,6 +33,7 @@ const redirect = () => {
 
 const main = () => {
     // 创建插件面板用shadowDOM节点
+    // Create the shadow DOM host for the extension panels.
     const wrap = document.createElement('div')
     wrap.id = 'bili-cleaner'
     const root = wrap.attachShadow({ mode: 'open' })
@@ -37,6 +41,7 @@ const main = () => {
     waitForBody().then(() => document.body.appendChild(wrap))
 
     // 创建插件面板
+    // Create the extension panel.
     const app = createApp(App as any)
     app.config.errorHandler = (err, vm, info) => {
         logger.error('Vue:', err)
@@ -68,67 +73,83 @@ const menu = () => {
     const articleStore = useArticleFilterPanelStore()
     const sideBtnStore = useSideBtnStore()
 
-    GM_registerMenuCommand('✅ 页面净化优化', () => {
-        ruleStore.toggle()
-    })
-    if (videoStore.isPageValid()) {
-        GM_registerMenuCommand('✅ 视频过滤设置', () => {
-            videoStore.toggle()
-        })
-    } else {
-        GM_registerMenuCommand('🚫 视频过滤设置', () => {
-            alert('[bilibili-cleaner] 本页面不支持视频过滤')
-        })
-    }
+    watch(
+        language,
+        (_value, _previous, onCleanup) => {
+            const ids: (string | number)[] = []
+            const register = (label: string, action: () => void) => {
+                ids.push(GM_registerMenuCommand(t(label), action))
+            }
+            onCleanup(() => ids.forEach((id) => GM_unregisterMenuCommand(id)))
+            register('✅ 页面净化优化', () => {
+                ruleStore.toggle()
+            })
+            if (videoStore.isPageValid()) {
+                register('✅ 视频过滤设置', () => {
+                    videoStore.toggle()
+                })
+            } else {
+                register('🚫 视频过滤设置', () => {
+                    showNotice('[bilibili-cleaner] 本页面不支持视频过滤')
+                })
+            }
 
-    if (commentStore.isPageValid()) {
-        GM_registerMenuCommand('✅ 评论过滤设置', () => {
-            commentStore.toggle()
-        })
-    } else {
-        GM_registerMenuCommand('🚫 评论过滤设置', () => {
-            alert('[bilibili-cleaner] 本页面不支持评论过滤')
-        })
-    }
-    if (dynamicStore.isPageValid()) {
-        GM_registerMenuCommand('✅ 动态过滤设置', () => {
-            dynamicStore.toggle()
-        })
-    } else {
-        GM_registerMenuCommand('🚫 动态过滤设置', () => {
-            alert('[bilibili-cleaner] 本页面不支持动态过滤')
-        })
-    }
+            if (commentStore.isPageValid()) {
+                register('✅ 评论过滤设置', () => {
+                    commentStore.toggle()
+                })
+            } else {
+                register('🚫 评论过滤设置', () => {
+                    showNotice('[bilibili-cleaner] 本页面不支持评论过滤')
+                })
+            }
+            if (dynamicStore.isPageValid()) {
+                register('✅ 动态过滤设置', () => {
+                    dynamicStore.toggle()
+                })
+            } else {
+                register('🚫 动态过滤设置', () => {
+                    showNotice('[bilibili-cleaner] 本页面不支持动态过滤')
+                })
+            }
 
-    if (articleStore.isPageValid()) {
-        GM_registerMenuCommand('✅ 专栏过滤设置', () => {
-            articleStore.toggle()
-        })
-    } else {
-        GM_registerMenuCommand('🚫 专栏过滤设置', () => {
-            alert('[bilibili-cleaner] 本页面不支持专栏过滤')
-        })
-    }
+            if (articleStore.isPageValid()) {
+                register('✅ 专栏过滤设置', () => {
+                    articleStore.toggle()
+                })
+            } else {
+                register('🚫 专栏过滤设置', () => {
+                    showNotice('[bilibili-cleaner] 本页面不支持专栏过滤')
+                })
+            }
 
-    GM_registerMenuCommand('⚡ 夜间模式开关', () => {
-        toggleDarkMode()
-    })
-    GM_registerMenuCommand('⚡ 快捷按钮开关', () => {
-        sideBtnStore.toggle()
-    })
-    GM_registerMenuCommand('💬 问题反馈', () => {
-        window.open('https://github.com/festoney8/bilibili-cleaner', '_blank')
-    })
+            register('⚡ 夜间模式开关', () => {
+                toggleDarkMode()
+            })
+            register('⚡ 快捷按钮开关', () => {
+                sideBtnStore.toggle()
+            })
+            register('💬 问题反馈', () => {
+                window.open(
+                    'https://github.com/festoney8/bilibili-cleaner',
+                    '_blank',
+                )
+            })
+        },
+        { immediate: true },
+    )
 }
 
 logger.info(`mode: ${import.meta.env.MODE}, url: ${location.href}`)
 
 // 存储升级逻辑
+// Upgrade stored data.
 await migrate().catch((err) => {
     logger.error('Storage key migration failed', err)
 })
 
 // 加载模块、主逻辑、菜单
+// Load modules, run the main entry point and register menus.
 for (const fn of [redirect, loadModules, main, menu]) {
     try {
         fn()

@@ -1,4 +1,5 @@
 // 隐藏 下载桌面端弹窗
+// Hide desktop app download pop-up
 html[homepage-hide-desktop-download-tip] {
     .desktop-download-tip {
         display: none !important;
@@ -6,6 +7,7 @@ html[homepage-hide-desktop-download-tip] {
 }
 
 // 隐藏 下滑浏览推荐提示
+// Hide scroll down for recommendations prompt
 html[homepage-hide-trial-feed-wrap] {
     .trial-feed-wrap {
         display: none !important;
@@ -13,6 +15,7 @@ html[homepage-hide-trial-feed-wrap] {
 }
 
 // 隐藏 换一换
+// Hide shuffle recommendations
 html[homepage-hide-feed-roll-btn] {
     .feed-roll-btn {
         display: none !important;
@@ -20,6 +23,7 @@ html[homepage-hide-feed-roll-btn] {
 }
 
 // 隐藏 稍后再看
+// Hide watch Later
 html[homepage-hide-watchlater-pip-button] {
     .watchlater-pip-button {
         display: none !important;
@@ -27,6 +31,7 @@ html[homepage-hide-watchlater-pip-button] {
 }
 
 // 隐藏 广告
+// Hide ads
 html[homepage-hide-adcard-button] {
     .adcard,
     .fixed-card .btn-ad,
@@ -37,6 +42,7 @@ html[homepage-hide-adcard-button] {
 }
 
 // 隐藏 刷新按钮文字提示
+// Hide the refresh button label.
 html[homepage-hide-flexible-roll-btn-text] {
     .palette-button-wrap .flexible-roll-btn .btn-text {
         display: none !important;
@@ -44,6 +50,7 @@ html[homepage-hide-flexible-roll-btn-text] {
 }
 
 // 隐藏 刷新按钮
+// Hide refresh button
 html[homepage-hide-flexible-roll-btn] {
     .palette-button-wrap .flexible-roll-btn {
         display: none !important;
@@ -51,6 +58,7 @@ html[homepage-hide-flexible-roll-btn] {
 }
 
 // 隐藏 客服和反馈
+// Hide support and feedback
 html[homepage-hide-feedback] {
     .palette-button-wrap .storage-box {
         display: none !important;
@@ -58,6 +66,7 @@ html[homepage-hide-feedback] {
 }
 
 // 隐藏 回顶部
+// Hide back to top
 html[homepage-hide-top-btn] {
     .palette-button-wrap .to-top-btn {
         display: none !important;

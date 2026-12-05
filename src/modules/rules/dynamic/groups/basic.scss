@@ -1,21 +1,25 @@
 // 顶栏 不再吸附顶部
+// Unpin the navigation bar
 html[hide-dynamic-page-fixed-header] {
     .fixed-header .bili-header__bar {
         position: relative !important;
     }
 
     // 高权限覆盖
+    // High-priority override.
     aside.right section.sticky {
         top: 15px !important;
     }
 
     // 新版顶栏
+    // New navigation bar.
     .bili-header.bili-header--fixed .bili-header__bar {
         position: relative !important;
     }
 }
 
 // 交换 左栏与右栏位置
+// Swap left and right columns
 html[exchange-dynamic-page-left-right-aside] {
     aside.left {
         order: 3;

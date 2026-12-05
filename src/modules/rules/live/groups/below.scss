@@ -1,4 +1,5 @@
 // 隐藏 活动海报
+// Hide event poster
 html[live-page-flip-view] {
     .flip-view {
         display: none !important;
@@ -6,6 +7,7 @@ html[live-page-flip-view] {
 }
 
 // 隐藏 直播间推荐/直播间介绍
+// Hide room recommendations and introduction
 html[live-page-room-info-ctnr] {
     #sections-vm .room-info-ctnr {
         display: none !important;
@@ -13,6 +15,7 @@ html[live-page-room-info-ctnr] {
 }
 
 // 隐藏 主播动态
+// Hide streamer's posts
 html[live-page-room-feed] {
     #sections-vm .room-feed {
         display: none !important;
@@ -20,6 +23,7 @@ html[live-page-room-feed] {
 }
 
 // 隐藏 主播公告
+// Hide streamer's announcements
 html[live-page-announcement-cntr] {
     #sections-vm .room-detail-box {
         display: none !important;
@@ -27,6 +31,7 @@ html[live-page-announcement-cntr] {
 }
 
 // 隐藏 直播下方全部内容
+// Hide everything below the live stream
 html[live-page-sections-vm] {
     #sections-vm {
         display: none !important;

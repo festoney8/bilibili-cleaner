@@ -45,10 +45,12 @@ const GM_KEYS = {
             valueKey: 'global-content-keyword-filter-value',
         },
         // 动态视频
+        // Video post.
         dynVideo: {
             statusKey: 'dyn-dyn-video-filter-status',
         },
         // 直播回放
+        // Stream replay.
         playback: {
             statusKey: 'dyn-playback-filter-status',
         },
@@ -66,7 +68,9 @@ const GM_KEYS = {
 }
 
 // 动态信息提取
+// Extract feed post information.
 let isAllDyn = true // 是否为全部动态
+// Whether all feed posts are selected.
 const selectorFns = {
     uploader: (dyn: HTMLElement): SelectorResult => {
         if (!isAllDyn) {
@@ -119,6 +123,7 @@ class DynamicFilterDynamic implements IMainFilter {
     target: HTMLElement | undefined
 
     // 黑名单
+    // Blocklist.
     dynUploaderFilter = new DynUploaderFilter()
     dynDurationFilter = new DynDurationFilter()
     dynVideoTitleFilter = new DynVideoTitleFilter()
@@ -126,11 +131,13 @@ class DynamicFilterDynamic implements IMainFilter {
     dynDynVideoFilter = new DynDynVideoFilter()
     dynPlaybackFilter = new DynPlaybackFilter()
     // 白名单
+    // Allowlist.
     dynVideoTitleWhiteFilter = new DynVideoTitleWhiteFilter()
     dynContentWhiteFilter = new DynContentWhiteFilter()
 
     init() {
         // 黑名单
+        // Blocklist.
         this.dynUploaderFilter.setParam(
             GM_getValue(GM_KEYS.black.uploader.valueKey, []),
         )
@@ -144,6 +151,7 @@ class DynamicFilterDynamic implements IMainFilter {
             GM_getValue(GM_KEYS.black.content.valueKey, []),
         )
         // 白名单
+        // Allowlist.
         this.dynVideoTitleWhiteFilter.setParam(
             GM_getValue(GM_KEYS.white.title.valueKey, []),
         )
@@ -170,9 +178,11 @@ class DynamicFilterDynamic implements IMainFilter {
         const timer = performance.now()
 
         // 是否选中全部动态
+        // Whether the All posts option is selected.
         isAllDyn = !!this.target.querySelector('.bili-dyn-list-tabs')
 
         // 提取元素
+        // Extract elements.
         let selector = `.bili-dyn-list__item`
         if (mode === 'incr') {
             selector += `:not([${config.filterVisitSign}])`
@@ -205,7 +215,10 @@ class DynamicFilterDynamic implements IMainFilter {
         }
 
         // 筛掉未渲染节点 #318
+        // Skip nodes that have not rendered yet (#318).
         // 动态列表过长时部分节点内部未渲染就被检测标记导致漏筛
+        // In a long feed, items marked before their children render may escape
+        // filtering.
         const filteredDyns = dyns.filter(
             (dyn) =>
                 !!dyn.querySelector(
@@ -214,6 +227,7 @@ class DynamicFilterDynamic implements IMainFilter {
         )
 
         // 构建黑白检测任务
+        // Build blocklist and allowlist checks.
         const blackPairs: SubFilterPair[] = []
         this.dynUploaderFilter.isEnable &&
             blackPairs.push([this.dynUploaderFilter, selectorFns.uploader])
@@ -234,6 +248,7 @@ class DynamicFilterDynamic implements IMainFilter {
             whitePairs.push([this.dynContentWhiteFilter, selectorFns.content])
 
         // 检测
+        // Run checks.
         const blackIdxSet = await coreCheck(
             filteredDyns,
             true,
@@ -538,6 +553,7 @@ export const dynamicFilterDynamicGroups: Group[] = [
 ]
 
 // 右键菜单handler
+// Context menu handler.
 export const dynamicFilterDynamicHandler: ContextMenuTargetHandler = (
     target: HTMLElement,
 ): FilterContextMenu[] => {
@@ -549,7 +565,8 @@ export const dynamicFilterDynamicHandler: ContextMenuTargetHandler = (
         const uploader = target.textContent?.trim()
         if (uploader && mainFilter.dynUploaderFilter.isEnable) {
             menus.push({
-                name: `隐藏用户动态：${uploader}`,
+                name: '隐藏用户动态：',
+                subject: uploader,
                 fn: async () => {
                     try {
                         mainFilter.dynUploaderFilter.addParam(uploader)

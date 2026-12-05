@@ -7,19 +7,22 @@
         ]"
         :style="{ left: pos.left + 'px', top: pos.top + 'px' }"
     >
+        <LanguageSelect />
         <div v-for="(menu, index) in menuList" :key="index">
             <div
                 @click="menu.fn()?.catch(() => {})"
                 class="px-2.5 py-1 hover:bg-[#00aeec] hover:text-white"
             >
                 <span class="mr-0.5">◎</span>
-                {{ menu.name }}
+                {{ t(menu.name) }}{{ menu.subject }}
             </div>
             <hr class="border-gray-300" v-if="index < menuList.length - 1" />
         </div>
     </div>
 </template>
 <script setup lang="ts">
+import LanguageSelect from '@src/components/LanguageSelect.vue'
+import { t } from '@src/i18n'
 import { filterContextMenuHandlers } from '@src/modules/filters'
 import { FilterContextMenu } from '@src/types/filter'
 import { logger } from '@src/utils/logger'

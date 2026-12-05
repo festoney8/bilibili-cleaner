@@ -97,7 +97,11 @@ class ArticleFilterSearch implements IMainFilter {
         this.articleTitleKeywordWhiteFilter.setParam(titleKeywordWhitelist)
     }
 
-    /** 仅过滤 div.media-list 的子元素，不扫描全页面 */
+    /**
+     * 仅过滤 div.media-list 的子元素，不扫描全页面
+     * Filter only the children of div.media-list to avoid scanning the entire
+     * page.
+     */
     private async checkFilter() {
         if (!this.target) {
             return
@@ -207,7 +211,10 @@ class ArticleFilterSearch implements IMainFilter {
         })
     }
 
-    /** 兼容 IMainFilter 接口 */
+    /**
+     * 兼容 IMainFilter 接口
+     * Implement the IMainFilter interface.
+     */
     check(_mode?: 'full' | 'incr') {
         this.checkFilter()
     }
@@ -410,7 +417,8 @@ export const articleFilterHandler: ContextMenuTargetHandler = (
         if (author) {
             if (mainFilter.articleAuthorFilter.isEnable) {
                 menus.push({
-                    name: `屏蔽专栏作者：${author}`,
+                    name: '屏蔽专栏作者：',
+                    subject: author,
                     fn: async () => {
                         try {
                             mainFilter.articleAuthorFilter.addParam(author)

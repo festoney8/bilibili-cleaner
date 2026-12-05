@@ -30,6 +30,7 @@ jobs:
               run: ls -lah dist/
 
             # 上传产物
+            # Upload build artifacts.
             - name: upload-artifact
               uses: actions/upload-artifact@v6
               with:

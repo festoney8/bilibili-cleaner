@@ -4,12 +4,14 @@ import { logger } from '@src/utils/logger'
 /**
  * @version 4.4.0
  * 存储迁移逻辑，必须在 main 函数之前执行
+ * Run storage migrations before main.
  */
 export const migrate = async () => {
     if (GM_getValue('__MIGRATED__') === '4.4.0') {
         return
     }
     // 移除prefix
+    // Remove the prefix.
     const prefix = 'BILICLEANER_'
     const keys = GM_listValues().filter((key) => key.startsWith(prefix))
     for (const key of keys) {
@@ -18,10 +20,12 @@ export const migrate = async () => {
         GM_setValue(newKey, value)
     }
     // 移除旧key
+    // Remove the old key.
     keys.forEach((key) => GM_deleteValue(key))
     logger.info(`Migrate ${keys.length} storage keys`)
 
     // 部分value改名
+    // Rename some stored values.
     const renameMap: Record<string, Record<string, string>> = {
         'channel-layout': {
             'channel-layout-disable': '0',
@@ -68,6 +72,7 @@ export const migrate = async () => {
     logger.info(`Convert storage values complete`)
 
     // 标记迁移完成
+    // Mark the migration complete.
     GM_setValue('__MIGRATED__', '4.4.0')
     logger.info(`Migrate storage complete`)
 }

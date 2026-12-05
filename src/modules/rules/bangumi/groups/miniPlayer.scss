@@ -1,4 +1,5 @@
 // 隐藏底边进度
+// Hide bottom progress bar
 html[video-page-hide-bpx-player-mini-mode-process] {
     .bpx-player-container[data-screen='mini']:not(:hover)
         .bpx-player-mini-progress {
@@ -7,6 +8,7 @@ html[video-page-hide-bpx-player-mini-mode-process] {
 }
 
 // 隐藏弹幕
+// Hide danmaku
 html[video-page-hide-bpx-player-mini-mode-danmaku] {
     .bpx-player-container[data-screen='mini'] .bpx-player-row-dm-wrap {
         visibility: hidden !important;
@@ -14,6 +16,7 @@ html[video-page-hide-bpx-player-mini-mode-danmaku] {
 }
 
 // 播放结束时隐藏小窗
+// Hide mini player when playback ends
 html[video-page-hide-bpx-player-mini-when-ending] {
     .bpx-player-container[data-screen='mini']:has(
             .bpx-player-ending-wrap[data-select='1']
@@ -24,6 +27,7 @@ html[video-page-hide-bpx-player-mini-when-ending] {
 }
 
 // 滚轮调节大小
+// Resize with mouse wheel
 html[video-page-bpx-player-mini-mode-wheel-adjust] {
     .bpx-player-container[data-screen='mini'] {
         height: calc(225px * var(--mini-player-zoom, 1)) !important;
@@ -44,6 +48,7 @@ html[video-page-bpx-player-mini-mode-wheel-adjust] {
 }
 
 // 记录小窗位置
+// Remember mini player position
 html[video-page-bpx-player-mini-mode-position-record] {
     .bpx-player-container[data-screen='mini'] {
         transform: translateX(var(--mini-player-translate-x))

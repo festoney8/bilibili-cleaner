@@ -70,7 +70,10 @@ const loadListItem = (item: IListItem) => {
     }
 }
 
-/** 载入规则列表 */
+/**
+ * 载入规则列表
+ * Load the rule list.
+ */
 const loadRules = () => {
     for (const rule of rules) {
         if (rule.checkFn()) {
@@ -104,7 +107,10 @@ const loadRules = () => {
     }
 }
 
-/** 载入过滤器 */
+/**
+ * 载入过滤器
+ * Load filters.
+ */
 const loadFilters = () => {
     const filters = [
         ...videoFilters,
@@ -141,7 +147,10 @@ const loadFilters = () => {
     }
 }
 
-/** 快捷键 Alt + B，快速禁用全部 CSS 样式 */
+/**
+ * 快捷键 Alt + B，快速禁用全部 CSS 样式
+ * Alt+B quickly disables all extension CSS.
+ */
 const loadRulesHotKey = () => {
     try {
         useMagicKeys({

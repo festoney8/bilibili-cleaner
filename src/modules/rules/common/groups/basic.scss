@@ -1,4 +1,5 @@
 // 隐藏 登录权益浮窗
+// Hide login benefits pop-up
 html[hide-login-benefits-floatwindow] {
     .login-tip {
         display: none !important;
@@ -6,6 +7,7 @@ html[hide-login-benefits-floatwindow] {
 }
 
 // 圆角化 动态页
+// Rounded corners on feed pages.
 html[border-radius-dynamic] {
     #nav-searchform,
     .nav-search-content,
@@ -45,6 +47,7 @@ html[border-radius-dynamic] {
 }
 
 // 圆角化 直播页
+// Rounded corners on live pages.
 html[border-radius-live] {
     .live-player-ctnr.minimal,
     .card-box .card-list .card-item,
@@ -88,6 +91,7 @@ html[border-radius-live] {
 }
 
 // 圆角化 搜索页
+// Rounded corners on search pages.
 html[border-radius-search] {
     #nav-searchform,
     .nav-search-content,
@@ -106,6 +110,7 @@ html[border-radius-search] {
 }
 
 // 圆角化 播放页
+// Rounded corners on watch pages.
 html[border-radius-video] {
     #nav-searchform,
     .nav-search-content,
@@ -158,6 +163,7 @@ html[border-radius-video] {
 }
 
 // 圆角化 番剧页
+// Rounded corners on series pages.
 html[border-radius-bangumi] {
     a[class^='mediainfo_mediaCover'],
     a[class^='mediainfo_btnHome'],
@@ -206,6 +212,7 @@ html[border-radius-bangumi] {
 }
 
 // 圆角化 首页
+// Rounded corners on Home.
 html[border-radius-homepage] {
     #nav-searchform,
     .nav-search-content,
@@ -246,6 +253,7 @@ html[border-radius-homepage] {
 }
 
 // 圆角化 热门页
+// Rounded corners on popular pages.
 html[border-radius-popular] {
     #nav-searchform,
     .nav-search-content,
@@ -265,6 +273,7 @@ html[border-radius-popular] {
 }
 
 // 圆角化 热门页
+// Rounded corners on popular pages.
 html[border-radius-space] {
     #nav-searchform,
     .home-aside-section > *,
@@ -282,6 +291,7 @@ html[border-radius-space] {
 }
 
 // 圆角化 新版分区页
+// Rounded corners on new category pages.
 html[border-radius-channel] {
     #nav-searchform,
     .nav-search-content,
@@ -309,8 +319,11 @@ html[border-radius-channel] {
 }
 
 // 美化页面滚动条
+// Style page scrollbars
 html[beauty-scrollbar] {
     // Chrome 121+支持sidebar新属性，但难看，继续用webkit
+    // Chrome 121+ supports the new scrollbar properties. Keep the WebKit
+    // styling for its appearance.
     // https://developer.chrome.com/docs/css-ui/scrollbar-styling
     ::-webkit-scrollbar {
         width: 8px !important;
@@ -336,6 +349,7 @@ html[beauty-scrollbar] {
 }
 
 // 美化页面滚动条 Firefox
+// Style the page scrollbar in Firefox.
 @supports (-moz-appearance: none) {
     html[beauty-scrollbar] {
         &,
@@ -346,6 +360,7 @@ html[beauty-scrollbar] {
 }
 
 // 隐藏 视频卡片 稍后再看按钮
+// Hide watch Later button on video cards
 html[hide-watchlater-button] {
     .bili-watch-later {
         display: none !important;
@@ -355,6 +370,7 @@ html[hide-watchlater-button] {
     }
 
     // 播放页
+    // Watch page.
     .right-container .watch-later-video {
         display: none !important;
     }
@@ -363,6 +379,7 @@ html[hide-watchlater-button] {
     }
 
     // 热门排行榜页
+    // Popular rankings page.
     .rank-container .rank-item .van-watchlater,
     .history-list .video-card .van-watchlater,
     .history-list .video-card .watch-later,
@@ -374,6 +391,7 @@ html[hide-watchlater-button] {
     }
 
     // 空间页
+    // Profile page.
     .i-watchlater,
     .bili-card-watch-later {
         display: none !important;
@@ -381,6 +399,7 @@ html[hide-watchlater-button] {
 }
 
 // 隐藏 页底footer
+// Hide page footer
 html[hide-footer] {
     .footer.bili-footer,
     .international-footer,
@@ -393,6 +412,7 @@ html[hide-footer] {
 }
 
 // 统一全站字体
+// Use the same font site-wide
 html[common-unify-font-live] {
     body,
     .gift-item,

@@ -34,9 +34,11 @@ export const liveHeaderCenterItems: Item[] = [
                 if (inputEl && btnEl) {
                     clearInterval(id)
                     // 清空数据
+                    // Clear data.
                     inputEl.placeholder = ''
                     inputEl.title = ''
                     // 回车事件
+                    // Enter key event.
                     inputEl.addEventListener(
                         'keydown',
                         (e) => {
@@ -53,6 +55,8 @@ export const liveHeaderCenterItems: Item[] = [
                         true,
                     )
                     // 无输入时单击搜索跳转纯净直播间搜索页
+                    // With an empty search box, open the clean live search
+                    // page.
                     btnEl.addEventListener(
                         'click',
                         (e) => {
@@ -70,6 +74,8 @@ export const liveHeaderCenterItems: Item[] = [
                     )
                     // monkey patch title
                     // placeholder 用纯 CSS 隐藏，B 站不使用 setAttribute 修改 title
+                    // Hide the placeholder with CSS because Bilibili does not
+                    // set the title using setAttribute.
                     const desc = Object.getOwnPropertyDescriptor(
                         HTMLElement.prototype,
                         'title',

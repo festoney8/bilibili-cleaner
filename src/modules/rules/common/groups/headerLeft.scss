@@ -1,15 +1,18 @@
 // 隐藏 主站Logo
+// Hide main site logo
 html[common-hide-nav-homepage-logo] {
     .left-entry .left-entry__title > svg {
         display: none !important;
     }
 
     // 番剧页占位
+    // Placeholder for series pages.
     [class^='BiliHeaderV3_miniHeaderLogo'] {
         display: none !important;
     }
 
     // 首页版本
+    // Home page version.
     .zhuzhan-icon {
         display: none !important;
     }
@@ -30,6 +33,7 @@ html[common-hide-nav-homepage-logo] {
     }
 
     // 新版顶栏
+    // New navigation bar.
     .left-entry-main .left-entry__item:nth-child(1) {
         .left-entry__item-trigger {
             .trigger-icon,
@@ -41,14 +45,17 @@ html[common-hide-nav-homepage-logo] {
 }
 
 // 消除 .slide-down 出现时的顶栏间距变动 #284
+// Prevent changes to header spacing when .slide-down appears (#284).
 @mixin slide-down-logo-mr($mr) {
     html[common-hide-nav-homepage-logo] {
         // 隐藏logo时
+        // When hiding the logo.
         .bili-header__bar.slide-down .left-entry .left-entry__title {
             margin-right: $mr;
         }
 
         // 同时隐藏logo和首页时
+        // When both the logo and Home are hidden.
         &[common-hide-nav-homepage] {
             .bili-header__bar .left-entry > li:first-child {
                 display: none;
@@ -67,6 +74,7 @@ html[common-hide-nav-homepage-logo] {
 }
 
 // 隐藏 首页
+// Hide home
 html[common-hide-nav-homepage] {
     .left-entry {
         .mini-header__title {
@@ -78,16 +86,19 @@ html[common-hide-nav-homepage] {
     }
 
     // 首页版本
+    // Home page version.
     .left-entry .zhuzhan-icon + span {
         display: none !important;
     }
 
     // 番剧页占位
+    // Placeholder for series pages.
     [class^='BiliHeaderV3_leftEntryTitle'] > div {
         display: none !important;
     }
 
     // 新版顶栏
+    // New navigation bar.
     .left-entry-main .left-entry__item:nth-child(1) {
         .left-entry__item-trigger {
             > .trigger-text,
@@ -96,16 +107,19 @@ html[common-hide-nav-homepage] {
             }
 
             margin-right: -16px !important; // 避免和隐藏banner功能冲突
+            // Avoid conflicts with the hide-banner setting.
         }
     }
 
     // 新版直播首页
+    // New live home page.
     .link-navbar #main-ctnr .nav-titles .nav-title:nth-child(1) {
         display: none !important;
     }
 }
 
 // 隐藏 番剧
+// Hide series
 html[common-hide-nav-anime] {
     .left-entry,
     [class^='BiliHeaderV3_leftEntry__'] {
@@ -116,17 +130,20 @@ html[common-hide-nav-anime] {
     }
 
     // 新版顶栏
+    // New navigation bar.
     .left-entry-main .left-entry__item:nth-child(2) {
         display: none !important;
     }
 
     // 新版直播首页
+    // New live home page.
     .link-navbar #main-ctnr .nav-titles .nav-title:nth-child(2) {
         display: none !important;
     }
 }
 
 // 隐藏 直播
+// Hide live
 html[common-hide-nav-live] {
     .left-entry,
     [class^='BiliHeaderV3_leftEntry__'] {
@@ -137,17 +154,20 @@ html[common-hide-nav-live] {
     }
 
     // 新版顶栏
+    // New navigation bar.
     .left-entry-main .left-entry__item:nth-child(3) {
         display: none !important;
     }
 
     // 新版直播首页
+    // New live home page.
     .link-navbar #main-ctnr .nav-titles .nav-title:nth-child(3) {
         display: none !important;
     }
 }
 
 // 隐藏 游戏中心
+// Hide game Center
 html[common-hide-nav-game] {
     .left-entry,
     [class^='BiliHeaderV3_leftEntry__'] {
@@ -161,17 +181,20 @@ html[common-hide-nav-game] {
     }
 
     // 新版顶栏
+    // New navigation bar.
     .left-entry-main .left-entry__item:nth-child(4) {
         display: none !important;
     }
 
     // 新版直播首页
+    // New live home page.
     .link-navbar #main-ctnr .nav-titles .nav-title:nth-child(4) {
         display: none !important;
     }
 }
 
 // 隐藏 会员购
+// Hide merchandise
 html[common-hide-nav-vipshop] {
     .left-entry,
     [class^='BiliHeaderV3_leftEntry__'] {
@@ -182,17 +205,20 @@ html[common-hide-nav-vipshop] {
     }
 
     // 新版顶栏
+    // New navigation bar.
     .left-entry-main .left-entry__item:nth-child(5) {
         display: none !important;
     }
 
     // 新版直播首页
+    // New live home page.
     .link-navbar #main-ctnr .nav-titles .nav-title:nth-child(5) {
         display: none !important;
     }
 }
 
 // 隐藏 漫画
+// Hide comics
 html[common-hide-nav-manga] {
     .left-entry,
     [class^='BiliHeaderV3_leftEntry__'] {
@@ -203,17 +229,20 @@ html[common-hide-nav-manga] {
     }
 
     // 新版顶栏
+    // New navigation bar.
     .left-entry-main .left-entry__item:nth-child(6) {
         display: none !important;
     }
 
     // 新版直播首页
+    // New live home page.
     .link-navbar #main-ctnr .nav-titles .nav-title:nth-child(6) {
         display: none !important;
     }
 }
 
 // 隐藏 赛事
+// Hide tournaments
 html[common-hide-nav-match] {
     .left-entry,
     [class^='BiliHeaderV3_leftEntry__'] {
@@ -225,17 +254,20 @@ html[common-hide-nav-match] {
     }
 
     // 新版顶栏
+    // New navigation bar.
     .left-entry-main .left-entry__item:nth-child(7) {
         display: none !important;
     }
 
     // 新版直播首页
+    // New live home page.
     .link-navbar #main-ctnr .nav-titles .nav-title:nth-child(7) {
         display: none !important;
     }
 }
 
 // 隐藏 百大评选
+// Hide top 100 creators awards
 // html[common-hide-nav-bdu] {
 //     .left-entry li:has([href*='UP100.html']) {
 //         display: none !important;
@@ -243,6 +275,7 @@ html[common-hide-nav-match] {
 // }
 
 // 隐藏 BML
+// Hide BML
 // html[common-hide-nav-bml] {
 //     .left-entry li:has(a[href*='bml.bilibili.com']) {
 //         display: none !important;
@@ -250,6 +283,7 @@ html[common-hide-nav-match] {
 // }
 
 // 隐藏 下载客户端
+// Hide download app
 html[common-hide-nav-download-app] {
     #i_cecream .left-entry,
     #app .left-entry,
@@ -261,6 +295,7 @@ html[common-hide-nav-download-app] {
     }
 
     // 新版顶栏
+    // New navigation bar.
     .left-entry-main
         .left-entry__item:has(
             > a[href='//app.bilibili.com/'],
@@ -271,6 +306,7 @@ html[common-hide-nav-download-app] {
 }
 
 // 隐藏 所有官方活动/活动直播
+// Hide all official events and event streams
 html[common-hide-nav-blackboard] {
     .left-entry {
         .v-popover-wrap.left-loc-entry,
@@ -286,12 +322,14 @@ html[common-hide-nav-blackboard] {
     }
 
     // 新版顶栏
+    // New navigation bar.
     .left-entry-main .left-entry__item.left-loc-entry {
         display: none !important;
     }
 }
 
 // 隐藏 首页弹出框
+// Hide home popover
 html[common-hide-nav-channel-panel-popover] {
     .left-entry {
         .bili-header-channel-panel,
@@ -301,6 +339,7 @@ html[common-hide-nav-channel-panel-popover] {
     }
 
     // 新版顶栏
+    // New navigation bar.
     .left-entry-main .left-entry__item:nth-child(1) {
         .v-popover {
             display: none !important;
@@ -312,6 +351,7 @@ html[common-hide-nav-channel-panel-popover] {
 }
 
 // 隐藏 番剧弹出框
+// Hide series popover
 html[common-hide-nav-anime-popover] {
     .left-entry li > a[href='//www.bilibili.com/anime/'] + div,
     .left-entry li > a[href='https://www.bilibili.com/anime/'] + div {
@@ -319,12 +359,14 @@ html[common-hide-nav-anime-popover] {
     }
 
     // 新版顶栏
+    // New navigation bar.
     .left-entry-main .left-entry__item:nth-child(2) .v-popover {
         display: none !important;
     }
 }
 
 // 隐藏 直播弹出框
+// Hide live popover
 html[common-hide-nav-live-popover] {
     .left-entry li > a[href^='//live.bilibili.com'] + div,
     .left-entry li > a[href='https://live.bilibili.com'] + div {
@@ -332,12 +374,14 @@ html[common-hide-nav-live-popover] {
     }
 
     // 新版顶栏
+    // New navigation bar.
     .left-entry-main .left-entry__item:nth-child(3) .v-popover {
         display: none !important;
     }
 }
 
 // 隐藏 游戏中心弹出框
+// Hide game Center popover
 html[common-hide-nav-game-popover] {
     .left-entry {
         li,
@@ -350,12 +394,14 @@ html[common-hide-nav-game-popover] {
     }
 
     // 新版顶栏
+    // New navigation bar.
     .left-entry-main .left-entry__item:nth-child(4) .v-popover {
         display: none !important;
     }
 }
 
 // 隐藏 漫画弹出框
+// Hide comics popover
 html[common-hide-nav-manga-popover] {
     .left-entry li > a[href^='//manga.bilibili.com'] + div,
     .left-entry li > a[href^='https://manga.bilibili.com'] + div {
@@ -363,6 +409,7 @@ html[common-hide-nav-manga-popover] {
     }
 
     // 新版顶栏
+    // New navigation bar.
     .left-entry-main .left-entry__item:nth-child(6) .v-popover {
         display: none !important;
     }

@@ -70,13 +70,16 @@ const GM_KEYS = {
 }
 
 // 视频列表信息提取
+// Extract information from the video list.
 const getVideoData = (video: HTMLElement): any => {
     let videoData
     if (!video.classList.contains('rank-item')) {
         // 热门视频、每周必看
+        // Trending videos and Weekly Picks.
         return (video as any).__vue__?.videoData
     }
     // 排行榜页
+    // Rankings page.
     const rank = video.getAttribute('data-rank')
     if (rank && parseInt(rank) > 0) {
         videoData = (video.closest('.rank-list-wrap') as any)?.__vue__?.list?.[
@@ -110,6 +113,7 @@ const selectorFns = {
         return undefined
     },
     // true竖屏, false横屏
+    // True for portrait, false for landscape.
     dimension: (video: HTMLElement): SelectorResult => {
         const dimension = getVideoData(video)?.dimension
         if (
@@ -127,6 +131,7 @@ class VideoFilterPopular implements IMainFilter {
     target: HTMLElement | undefined
 
     // 黑名单
+    // Blocklist.
     videoBvidFilter = new VideoBvidFilter()
     videoDurationFilter = new VideoDurationFilter()
     videoTitleFilter = new VideoTitleFilter()
@@ -135,11 +140,13 @@ class VideoFilterPopular implements IMainFilter {
     videoQualityFilter = new VideoQualityFilter()
     videoDimensionFilter = new VideoDimensionFilter()
     // 白名单
+    // Allowlist.
     videoUploaderWhiteFilter = new VideoUploaderWhiteFilter()
     videoTitleWhiteFilter = new VideoTitleWhiteFilter()
 
     init() {
         // 黑名单
+        // Blocklist.
         this.videoBvidFilter.setParam(
             GM_getValue(GM_KEYS.black.bvid.valueKey, []),
         )
@@ -159,6 +166,7 @@ class VideoFilterPopular implements IMainFilter {
             GM_getValue(GM_KEYS.black.quality.valueKey, 0),
         )
         // 白名单
+        // Allowlist.
         this.videoUploaderWhiteFilter.setParam(
             GM_getValue(GM_KEYS.white.uploader.valueKey, []),
         )
@@ -186,6 +194,7 @@ class VideoFilterPopular implements IMainFilter {
         const timer = performance.now()
 
         // 提取元素
+        // Extract elements.
         const selector =
             '.card-list .video-card, .video-list .video-card, ' +
             '.rank-list:not(.pgc-list) .rank-item'
@@ -216,6 +225,7 @@ class VideoFilterPopular implements IMainFilter {
         }
 
         // 构建黑白检测任务
+        // Build blocklist and allowlist checks.
         const blackPairs: SubFilterPair[] = []
         this.videoDurationFilter.isEnable &&
             blackPairs.push([this.videoDurationFilter, selectorFns.duration])
@@ -247,6 +257,7 @@ class VideoFilterPopular implements IMainFilter {
             forceBlackPairs.push([this.videoBvidFilter, selectorFns.bvid])
 
         // 检测
+        // Run checks.
         const blackIdxSet = await coreCheck(
             videos,
             true,
@@ -290,6 +301,7 @@ class VideoFilterPopular implements IMainFilter {
 
             new MutationObserver(() => {
                 this.checkFull() // 始终全量
+                // Always perform a full scan.
             }).observe(this.target, { childList: true, subtree: true })
         })
     }
@@ -594,6 +606,7 @@ export const videoFilterPopularGroups: Group[] = [
 ]
 
 // 右键菜单handler
+// Context menu handler.
 export const videoFilterPopularHandler: ContextMenuTargetHandler = (
     target: HTMLElement,
 ): FilterContextMenu[] => {
@@ -603,12 +616,14 @@ export const videoFilterPopularHandler: ContextMenuTargetHandler = (
 
     const menus: FilterContextMenu[] = []
     // UP主
+    // Video creator.
     if (target.closest('.up-name')) {
         const uploader = target.textContent?.trim()
         if (uploader) {
             if (mainFilter.videoUploaderFilter.isEnable) {
                 menus.push({
-                    name: `屏蔽UP主：${uploader}`,
+                    name: '屏蔽UP主：',
+                    subject: uploader,
                     fn: async () => {
                         try {
                             mainFilter.videoUploaderFilter.addParam(uploader)
@@ -681,7 +696,8 @@ export const videoFilterPopularHandler: ContextMenuTargetHandler = (
             const bvid = matchBvid(url)
             if (bvid) {
                 menus.push({
-                    name: `屏蔽视频 ${bvid}`,
+                    name: '屏蔽视频 ',
+                    subject: bvid,
                     fn: async () => {
                         try {
                             mainFilter.videoBvidFilter.addParam(bvid)

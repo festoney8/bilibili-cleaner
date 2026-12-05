@@ -5,12 +5,16 @@ import { wideScreenManager } from '@src/utils/widePlayer'
 import { useEventListener } from '@vueuse/core'
 
 // 禁用滚动调音量
+// Disable wheel-based volume control.
 let preventVolumeTune = false
 // 网页全屏时劫持小窗切换
+// Intercept mini player transitions in theater full screen.
 const origGetBoundingClientRect = Element.prototype.getBoundingClientRect
 let cleanUp = () => {}
 
 // 当前是否是网页全屏模式（包含全屏滚动时的小窗模式）
+// Whether theater full screen is active, including its mini player while
+// scrolling.
 const isWebScreen = (): boolean => {
     if (unsafeWindow.player?.getManifest()?.screenKind === 2) {
         return true
@@ -19,17 +23,20 @@ const isWebScreen = (): boolean => {
 }
 
 // 当前是否是mini模式
+// Whether the player is currently in mini mode.
 const isMiniScreen = (): boolean => {
     return unsafeWindow.player?.getManifest()?.screenKind === 3
 }
 
 // 网页全屏或全屏时阻止滚动音量调节
+// Prevent wheel-based volume control in theater or true full screen.
 for (const eventName of ['mousewheel', 'DOMMouseScroll', 'wheel']) {
     useEventListener(
         window,
         eventName,
         (e: WheelEvent) => {
             // 选集区域允许滚动
+            // Allow scrolling inside the episode area.
             const target = e.target as HTMLElement
             if (
                 target instanceof Element &&
@@ -46,18 +53,23 @@ for (const eventName of ['mousewheel', 'DOMMouseScroll', 'wheel']) {
 }
 
 // 全屏可滚动 = 网页全屏功能 + html/body元素申请全屏
+// Scrollable full screen combines theater mode with a fullscreen request on
+// html or body.
 const toggleFullScreen = () => {
     const fullScreenStatus = (): 'ele' | 'f11' | 'not' => {
         if (document.fullscreenElement) {
             return 'ele' // 由元素申请的全屏
+            // Full screen requested by an element.
         }
         if (
             window.innerWidth === screen.width &&
             window.innerHeight === screen.height
         ) {
             return 'f11' // 用户F11的全屏
+            // Browser full screen entered with F11.
         }
         return 'not' // 非全屏
+        // Outside full screen.
     }
 
     switch (fullScreenStatus()) {
@@ -81,6 +93,7 @@ const toggleFullScreen = () => {
 }
 
 // 拦截全屏按钮单击
+// Intercept clicks on the full-screen button.
 const handleFullScreenClick = (e: MouseEvent) => {
     const target = e.target as HTMLElement
     if (
@@ -94,6 +107,7 @@ const handleFullScreenClick = (e: MouseEvent) => {
 }
 
 // 拦截双击全屏
+// Intercept double-clicks for full screen.
 const handleFullScreenDblClick = (e: MouseEvent) => {
     const target = e.target as HTMLElement
     if (
@@ -110,6 +124,7 @@ const handleFullScreenDblClick = (e: MouseEvent) => {
 }
 
 // 拦截 F 键全屏
+// Intercept F to handle full screen.
 const handleKeyFPress = (e: KeyboardEvent) => {
     if (
         e.key.toLocaleLowerCase() !== 'f' ||
@@ -135,9 +150,11 @@ export const videoPlayerLayoutItems: Item[] = [
         enableFn: () => {
             unsafeWindow.isWide = true
             wideScreenManager.lock() // 锁定宽屏模式
+            // Lock widescreen mode.
             const listener = () => {
                 window.scrollTo(0, 64)
                 // 监听宽屏按钮出现
+                // Wait for the widescreen button to appear.
                 waitForEle(
                     document.body,
                     '.bpx-player-ctrl-wide',
@@ -148,6 +165,7 @@ export const videoPlayerLayoutItems: Item[] = [
                     if (wideBtn) {
                         wideBtn.click()
                         wideScreenManager.unlock() // 解锁，允许修改宽屏模式
+                        // Unlock widescreen mode so it can change.
                     }
                 })
             }
@@ -172,6 +190,8 @@ export const videoPlayerLayoutItems: Item[] = [
                         .then(() => {
                             clearInterval(id)
                             // 播放器占满屏幕时隐藏临时样式
+                            // Hide temporary styles once the player fills the
+                            // screen.
                             const id2 = setInterval(() => {
                                 const container =
                                     document.querySelector<HTMLElement>(
@@ -215,6 +235,8 @@ export const videoPlayerLayoutItems: Item[] = [
                 }
             }, 100)
             // 修复方向键默认不调音量问题，在用户按上下方向键时聚焦一下player，对自动连播生效
+            // Focus the player on Up/Down so volume control still works after
+            // autoplay advances.
             document.addEventListener(
                 'keydown',
                 (e) => {
@@ -301,7 +323,10 @@ export const videoPlayerLayoutItems: Item[] = [
         ],
         enableFn: () => {
             // 劫持 getBoundingClientRect
+            // Override getBoundingClientRect.
             // 网页全屏滚动时，对小窗触发元素强行返回 top=999999
+            // While scrolling in theater full screen, report top=999999 for
+            // the element that triggers the mini player.
             Element.prototype.getBoundingClientRect = function () {
                 if (
                     !document.fullscreenElement &&
@@ -322,14 +347,19 @@ export const videoPlayerLayoutItems: Item[] = [
             }
 
             // 网页全屏时接管小窗切换
+            // Take over mini player switching in theater full screen.
             cleanUp = useEventListener(window, 'scroll', () => {
                 if (!document.fullscreenElement && isWebScreen()) {
                     const currIsMiniScreen = isMiniScreen()
                     // 向下滚动离开第一屏，mini模式
+                    // Switch to the mini player when scrolling below the first
+                    // viewport.
                     if (!currIsMiniScreen && scrollY >= innerHeight * 1.05) {
                         playerGoTo('mini')
                     }
                     // 向上滚动进入第一屏，恢复网页全屏
+                    // Restore theater full screen when scrolling back into the
+                    // first viewport.
                     else if (
                         currIsMiniScreen &&
                         scrollY < innerHeight * 1.05

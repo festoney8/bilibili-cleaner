@@ -1,4 +1,5 @@
 // 展开 多行视频标题
+// Expand multiline video titles
 html[video-page-unfold-video-info-title] {
     .video-info-container:has(.show-more) {
         height: fit-content !important;
@@ -18,6 +19,7 @@ html[video-page-unfold-video-info-title] {
 }
 
 // 隐藏 弹幕数
+// Hide danmaku count
 html[video-page-hide-video-info-danmaku-count] {
     .video-info-detail,
     .video-info-meta {
@@ -28,6 +30,7 @@ html[video-page-hide-video-info-danmaku-count] {
 }
 
 // 隐藏 发布日期
+// Hide publication date
 html[video-page-hide-video-info-pubdate] {
     .video-info-detail,
     .video-info-meta {
@@ -38,6 +41,7 @@ html[video-page-hide-video-info-pubdate] {
 }
 
 // 隐藏 版权声明
+// Hide copyright notice
 html[video-page-hide-video-info-copyright] {
     .video-info-detail,
     .video-info-meta {
@@ -48,6 +52,7 @@ html[video-page-hide-video-info-copyright] {
 }
 
 // 隐藏 视频荣誉(排行榜/每周必看)
+// Hide video honors such as rankings and Weekly Picks.
 html[video-page-hide-video-info-honor] {
     .video-info-detail,
     .video-info-meta {
@@ -60,6 +65,7 @@ html[video-page-hide-video-info-honor] {
 }
 
 // 隐藏 温馨提示(饮酒/危险/AI生成)
+// Hide notices about alcohol, danger or AI-generated content.
 html[video-page-hide-video-info-argue] {
     .video-info-detail,
     .video-info-meta {

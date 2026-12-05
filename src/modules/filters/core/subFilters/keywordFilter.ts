@@ -16,11 +16,16 @@ export class KeywordFilter implements ISubFilter {
         this.isEnable = false
     }
 
-    /** 将关键词或正则列表合并为正则 */
+    /**
+     * 将关键词或正则列表合并为正则
+     * Combine keywords and regex patterns into a single expression.
+     */
     private buildRegExp(): void {
         this.mergedRegExp = []
         const validNormalParts = [] // 普通字串、普通正则
+        // Plain strings and regular expressions without backreferences.
         const validBackrefParts = [] // 包含反向引用的正则
+        // Regular expressions containing backreferences.
         for (let word of this.keywordSet) {
             word = toHalfWidth(word).trim()
             if (word === '' || word === '//' || word === '/') {

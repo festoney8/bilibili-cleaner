@@ -75,6 +75,7 @@ const GM_KEYS = {
 }
 
 // 视频列表信息提取
+// Extract information from the video list.
 const selectorFns = {
     duration: (video: HTMLElement): SelectorResult => {
         const duration = video.querySelector(
@@ -101,12 +102,14 @@ const selectorFns = {
 }
 
 // 是否检测相关视频缓存数据
+// Whether to check cached related videos.
 let enableRelatedCheck = false
 
 class VideoFilterVideo implements IMainFilter {
     target: HTMLElement | undefined
 
     // 黑名单
+    // Blocklist.
     videoBvidFilter = new VideoBvidFilter()
     videoDurationFilter = new VideoDurationFilter()
     videoTitleFilter = new VideoTitleFilter()
@@ -114,11 +117,13 @@ class VideoFilterVideo implements IMainFilter {
     videoUploaderKeywordFilter = new VideoUploaderKeywordFilter()
 
     // 白名单
+    // Allowlist.
     videoUploaderWhiteFilter = new VideoUploaderWhiteFilter()
     videoTitleWhiteFilter = new VideoTitleWhiteFilter()
 
     init() {
         // 黑名单
+        // Blocklist.
         this.videoBvidFilter.setParam(
             GM_getValue(GM_KEYS.black.bvid.valueKey, []),
         )
@@ -135,6 +140,7 @@ class VideoFilterVideo implements IMainFilter {
             GM_getValue(GM_KEYS.black.uploaderKeyword.valueKey, []),
         )
         // 白名单
+        // Allowlist.
         this.videoUploaderWhiteFilter.setParam(
             GM_getValue(GM_KEYS.white.uploader.valueKey, []),
         )
@@ -160,6 +166,7 @@ class VideoFilterVideo implements IMainFilter {
         const timer = performance.now()
 
         // 提取元素
+        // Extract elements.
         const selector = `.next-play :is(
             .video-page-card-small, .video-page-operator-card-small
         ), .rec-list :is(
@@ -191,6 +198,7 @@ class VideoFilterVideo implements IMainFilter {
         }
 
         // 构建黑白检测任务
+        // Build blocklist and allowlist checks.
         const blackPairs: SubFilterPair[] = []
         this.videoDurationFilter.isEnable &&
             blackPairs.push([this.videoDurationFilter, selectorFns.duration])
@@ -218,6 +226,7 @@ class VideoFilterVideo implements IMainFilter {
             forceBlackPairs.push([this.videoBvidFilter, selectorFns.bvid])
 
         // 检测
+        // Run checks.
         const blackIdxSet = await coreCheck(
             videos,
             true,
@@ -228,7 +237,9 @@ class VideoFilterVideo implements IMainFilter {
         )
 
         // 缓存数据检测，更新__INITIAL_STATE__.related
+        // Check cached data and update __INITIAL_STATE__.related.
         // __INITIAL_STATE__.related 与右侧视频列表绑定
+        // The right-hand video list is bound to __INITIAL_STATE__.related.
         if (enableRelatedCheck && blackIdxSet.size) {
             const blackBvids = new Set<string>()
             for (const video of videos) {
@@ -293,6 +304,7 @@ class VideoFilterVideo implements IMainFilter {
 
             new MutationObserver(() => {
                 this.checkFull() // 播放页始终全量check
+                // Always fully rescan the watch page.
             }).observe(this.target, { childList: true, subtree: true })
         })
     }
@@ -571,6 +583,7 @@ export const videoFilterVideoGroups: Group[] = [
 ]
 
 // 右键菜单handler
+// Context menu handler.
 export const videoFilterVideoHandler: ContextMenuTargetHandler = (
     target: HTMLElement,
 ): FilterContextMenu[] => {
@@ -580,6 +593,7 @@ export const videoFilterVideoHandler: ContextMenuTargetHandler = (
 
     const menus: FilterContextMenu[] = []
     // UP主
+    // Video creator.
     if (
         target.closest(
             '.right-container, .recommend-list-container, .up-panel-container',
@@ -605,7 +619,8 @@ export const videoFilterVideoHandler: ContextMenuTargetHandler = (
         if (uploader) {
             if (mainFilter.videoUploaderFilter.isEnable) {
                 menus.push({
-                    name: `屏蔽UP主：${uploader}`,
+                    name: '屏蔽UP主：',
+                    subject: uploader,
                     fn: async () => {
                         try {
                             mainFilter.videoUploaderFilter.addParam(uploader)
@@ -679,7 +694,8 @@ export const videoFilterVideoHandler: ContextMenuTargetHandler = (
             const bvid = matchBvid(url)
             if (bvid) {
                 menus.push({
-                    name: `屏蔽视频 ${bvid}`,
+                    name: '屏蔽视频 ',
+                    subject: bvid,
                     fn: async () => {
                         try {
                             mainFilter.videoBvidFilter.addParam(bvid)

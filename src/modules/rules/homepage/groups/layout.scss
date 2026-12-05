@@ -1,4 +1,5 @@
 // 使用 2 列布局
+// Use a two-column layout.
 html[homepage-layout='2'] {
     #i_cecream,
     #app {
@@ -9,6 +10,7 @@ html[homepage-layout='2'] {
 }
 
 // 使用 3 列布局
+// Use a three-column layout.
 html[homepage-layout='3'] {
     #i_cecream,
     #app {
@@ -19,6 +21,7 @@ html[homepage-layout='3'] {
 }
 
 // 使用 4 列布局
+// Use a four-column layout.
 html[homepage-layout='4'] {
     #i_cecream,
     #app {
@@ -29,6 +32,7 @@ html[homepage-layout='4'] {
 }
 
 // 使用 5 列布局
+// Use a five-column layout.
 html[homepage-layout='5'] {
     #i_cecream,
     #app {
@@ -39,6 +43,7 @@ html[homepage-layout='5'] {
 }
 
 // 使用 6 列布局
+// Use a six-column layout.
 html[homepage-layout='6'] {
     #i_cecream,
     #app {
@@ -49,6 +54,7 @@ html[homepage-layout='6'] {
 }
 
 // 修改 页面两侧边距
+// Adjust horizontal page margins.
 html[homepage-layout-padding] {
     .bili-feed4-layout,
     .bili-feed4 .bili-header .bili-header__channel {

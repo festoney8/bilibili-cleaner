@@ -1,4 +1,5 @@
 // 隐藏 搜索按钮
+// Hide search button
 html[live-page-header-search-btn] {
     #nav-searchform {
         .search-bar input {
@@ -17,6 +18,7 @@ html[live-page-header-search-btn] {
 }
 
 // 隐藏 推荐搜索
+// Hide suggested searches
 html[live-page-nav-search-rcmd] {
     #nav-searchform input::placeholder {
         visibility: hidden;
@@ -25,6 +27,7 @@ html[live-page-nav-search-rcmd] {
 }
 
 // 隐藏 搜索历史
+// Hide search history
 html[live-page-nav-search-history] {
     #nav-searchform .history {
         display: none !important;
@@ -32,6 +35,7 @@ html[live-page-nav-search-history] {
 }
 
 // 隐藏 bilibili热搜
+// Hide trending searches
 html[live-page-nav-search-trending] {
     .search-pannel {
         padding: 13px 0 4px !important;
@@ -48,6 +52,7 @@ html[live-page-nav-search-trending] {
 }
 
 // 隐藏 搜索框
+// Hide search box
 html[live-page-header-search-block] {
     #nav-searchform {
         display: none !important;

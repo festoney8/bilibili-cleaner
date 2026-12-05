@@ -1,6 +1,10 @@
-/* 测试视频 https://www.bilibili.com/video/av487000361/ */
+/*
+ * 测试视频 https://www.bilibili.com/video/av487000361/
+ * Test video: https://www.bilibili.com/video/av487000361/
+ */
 
 // 弹幕字体
+// Danmaku font family
 html[video-page-danmaku-font-family] {
     .bili-danmaku-x-dm {
         --fontFamily: var(--video-page-danmaku-font-family) !important;
@@ -8,6 +12,7 @@ html[video-page-danmaku-font-family] {
 }
 
 // 弹幕字重
+// Danmaku font weight
 html[video-page-danmaku-font-weight] {
     .bili-danmaku-x-dm {
         --fontWeight: var(--video-page-danmaku-font-weight) !important;

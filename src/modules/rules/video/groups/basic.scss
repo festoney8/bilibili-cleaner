@@ -1,10 +1,12 @@
 // 顶栏 滚动页面后 不再吸附顶部
+// Unpin the navigation bar when scrolling
 html[video-page-hide-fixed-header] {
     .fixed-header .bili-header__bar {
         position: relative !important;
     }
 
     // 新版顶栏
+    // New navigation bar.
     .bili-header.bili-header--fixed .bili-header__bar {
         position: relative !important;
     }

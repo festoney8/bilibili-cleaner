@@ -10,6 +10,7 @@ export const bangumiBasicItems: Item[] = [
         noStyle: true,
         enableFn: async () => {
             // 监听shareBtn出现
+            // Wait for the Share button to appear.
             let counter = 0
             const id = setInterval(() => {
                 counter++
@@ -17,6 +18,7 @@ export const bangumiBasicItems: Item[] = [
                 if (shareBtn) {
                     clearInterval(id)
                     // 新增click事件覆盖剪贴板
+                    // Add a click handler to replace the clipboard contents.
                     shareBtn.addEventListener('click', () => {
                         const mainTitle = document.querySelector(
                             "[class^='mediainfo_mediaTitle']",

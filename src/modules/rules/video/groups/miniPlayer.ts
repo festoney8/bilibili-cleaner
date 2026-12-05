@@ -51,6 +51,8 @@ export const videoMiniPlayerItems: Item[] = [
                         return
                     }
                     // 判断鼠标位置，消除大播放器内下拉页面影响小窗大小的bug
+                    // Check pointer position so scrolling inside the large
+                    // player cannot resize the mini player.
                     let flag = false
                     player.addEventListener('mouseenter', () => {
                         if (player.getAttribute('data-screen') === 'mini') {
@@ -61,6 +63,7 @@ export const videoMiniPlayerItems: Item[] = [
                         flag = false
                     })
                     // 监听滚轮
+                    // Listen for mouse wheel events.
                     player.addEventListener('wheel', (e) => {
                         if (flag) {
                             e.stopPropagation()
@@ -115,6 +118,7 @@ export const videoMiniPlayerItems: Item[] = [
             ).then((player) => {
                 if (player) {
                     // 监听mini播放器移动
+                    // Watch for the mini player moving.
                     player.addEventListener('mouseup', () => {
                         if (player.getAttribute('data-screen') === 'mini') {
                             const rect = player.getBoundingClientRect()

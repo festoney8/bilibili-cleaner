@@ -1,4 +1,5 @@
 // 隐藏 大会员按钮 ★
+// Hide premium membership button ★
 html[bangumi-page-hide-right-container-section-height] {
     .plp-r [class^='vipPaybar_'],
     .plp-r [class^='paybar_'] {
@@ -7,6 +8,7 @@ html[bangumi-page-hide-right-container-section-height] {
 }
 
 // 自动展开 弹幕列表
+// Expand danmaku list automatically
 html[video-page-unfold-right-container-danmaku] {
     #danmukuBox .bui-collapse-wrap:not(.bui-collapse-wrap-folded) {
         max-height: fit-content !important;
@@ -26,6 +28,7 @@ html[video-page-unfold-right-container-danmaku] {
 }
 
 // 隐藏 弹幕列表
+// Hide danmaku list
 html[video-page-hide-right-container-danmaku] {
     #danmukuBox {
         display: none !important;
@@ -33,6 +36,7 @@ html[video-page-hide-right-container-danmaku] {
 }
 
 // 隐藏 视频列表 会员/限免标记 ★
+// Hide premium and limited-time free badges in episode list ★
 html[bangumi-page-hide-eplist-badge] {
     [class^='eplist_ep_list_wrapper']
         [class^='imageListItem_badge']:not([style*='#00C0FF']) {
@@ -45,6 +49,7 @@ html[bangumi-page-hide-eplist-badge] {
 }
 
 // 隐藏 相关作品推荐 ★
+// Hide related series ★
 html[bangumi-page-hide-recommend] {
     .plp-r [class^='recommend_wrap'] {
         display: none !important;

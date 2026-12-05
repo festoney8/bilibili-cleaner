@@ -73,6 +73,7 @@ const GM_KEYS = {
 }
 
 // 相似度筛选所需字段
+// Fields used to filter by similarity.
 interface RelativityItem {
     title: string
     description: string
@@ -82,12 +83,14 @@ interface RelativityItem {
 }
 
 // 提取相似度筛选所需字段
+// Extract the fields needed to score similarity.
 const toRelativityItem = (data: any): RelativityItem | undefined => {
     if (typeof data?.bvid !== 'string' || !data.bvid) {
         return undefined
     }
     return {
         // 标题去除搜索高亮em标签
+        // Remove search-highlight em tags from the title.
         title:
             typeof data.title === 'string'
                 ? data.title.replace(/<[^>]+>/g, '')
@@ -101,12 +104,16 @@ const toRelativityItem = (data: any): RelativityItem | undefined => {
 }
 
 // 用map按bvid缓存视频搜索API返回的原始数据
+// Cache raw search API results by BV ID in a map.
 const relativityMap = new Map<string, RelativityItem>()
 
 // 相关性过滤开关状态, 关闭时钩子不解析响应
+// Whether relevance filtering is enabled; skip parsing responses when
+// disabled.
 let relativityHookEnabled = false
 
 // 拦截搜索API响应, 每次翻页更新map
+// Read search API responses and update the map on every page change.
 let relativityHookRegistered = false
 const registerRelativityFetchHook = () => {
     if (relativityHookRegistered) {
@@ -161,6 +168,8 @@ const registerRelativityFetchHook = () => {
 }
 
 // 首屏数据不经过翻页API, 从pinia中取result_type为video的部分
+// The first page bypasses the pagination API. Read entries with result_type
+// video from Pinia.
 const getFirstPageVideoItem = (bvid: string): any | undefined => {
     const result = (unsafeWindow as any).__pinia?.searchResponse
         ?.searchAllResponse?.result
@@ -177,6 +186,8 @@ const getFirstPageVideoItem = (bvid: string): any | undefined => {
 }
 
 // 卡片元素自身的vue实例兜底, 字段结构与API不同: 作者为对象取name, tag与hit_columns为空
+// Fall back to the card's Vue instance: the author is an object with a name;
+// tags and hit_columns are empty.
 const getCardVideoItem = (video: HTMLElement): RelativityItem | undefined => {
     const info = (video.querySelector('.bili-video-card') as any)?.__VUE__?.[0]
         ?.props?.info
@@ -194,6 +205,7 @@ const getCardVideoItem = (video: HTMLElement): RelativityItem | undefined => {
 }
 
 // 视频列表信息提取
+// Extract information from the video list.
 const selectorFns = {
     duration: (video: HTMLElement): SelectorResult => {
         const duration = video
@@ -217,8 +229,11 @@ const selectorFns = {
         return (href && matchBvid(href)) ?? undefined
     },
     // 相关度百分数
+    // Relevance percentage.
     // hit_columns 非空为100(搜索命中)
+    // A nonempty hit_columns gets 100 for an exact search hit.
     // hit_columns 为空按 bigram 覆盖率二次筛查(0~100)
+    // If hit_columns is empty, rescore using bigram coverage (0–100).
     relativity: (video: HTMLElement): SelectorResult => {
         if (video.closest('.user-list')) {
             return undefined
@@ -231,6 +246,8 @@ const selectorFns = {
             return undefined
         }
         // 依次取缓存的各页API数据, pinia首屏数据, 卡片自身vue数据
+        // Try the cached API page, then initial Pinia data, then the card's
+        // own Vue data.
         const data =
             relativityMap.get(bvid) ??
             toRelativityItem(getFirstPageVideoItem(bvid)) ??
@@ -268,6 +285,7 @@ class VideoFilterSearch implements IMainFilter {
     target: HTMLElement | undefined
 
     // 黑名单
+    // Blocklist.
     videoBvidFilter = new VideoBvidFilter()
     videoDurationFilter = new VideoDurationFilter()
     videoTitleFilter = new VideoTitleFilter()
@@ -276,11 +294,13 @@ class VideoFilterSearch implements IMainFilter {
     videoRelativityFilter = new VideoRelativityFilter()
 
     // 白名单
+    // Allowlist.
     videoUploaderWhiteFilter = new VideoUploaderWhiteFilter()
     videoTitleWhiteFilter = new VideoTitleWhiteFilter()
 
     init() {
         // 黑名单
+        // Blocklist.
         this.videoBvidFilter.setParam(
             GM_getValue(GM_KEYS.black.bvid.valueKey, []),
         )
@@ -300,6 +320,7 @@ class VideoFilterSearch implements IMainFilter {
             GM_getValue(GM_KEYS.black.relativity.valueKey, 15),
         )
         // 白名单
+        // Allowlist.
         this.videoUploaderWhiteFilter.setParam(
             GM_getValue(GM_KEYS.white.uploader.valueKey, []),
         )
@@ -326,6 +347,7 @@ class VideoFilterSearch implements IMainFilter {
         const timer = performance.now()
 
         // 提取元素
+        // Extract elements.
         const selector =
             ':where(.video.search-all-list, .search-page-video) ' +
             '.video-list > div'
@@ -359,6 +381,7 @@ class VideoFilterSearch implements IMainFilter {
         }
 
         // 构建黑白检测任务
+        // Build blocklist and allowlist checks.
         const blackPairs: SubFilterPair[] = []
         this.videoDurationFilter.isEnable &&
             blackPairs.push([this.videoDurationFilter, selectorFns.duration])
@@ -391,6 +414,7 @@ class VideoFilterSearch implements IMainFilter {
             forceBlackPairs.push([this.videoBvidFilter, selectorFns.bvid])
 
         // 检测
+        // Run checks.
         const blackIdxSet = await coreCheck(
             videos,
             true,
@@ -408,6 +432,7 @@ class VideoFilterSearch implements IMainFilter {
     }
 
     // 类似上面的check方法
+    // Similar to the check method above.
     async checkUserCards(mode?: 'full' | 'incr') {
         if (!this.target) {
             return
@@ -415,6 +440,8 @@ class VideoFilterSearch implements IMainFilter {
 
         const timer = performance.now()
         // 此元素应该至多一个，命名看上去是多个
+        // Despite the plural name, there should be at most one matching
+        // element.
         const userList =
             this.target.querySelector<HTMLDivElement>('.user-list')
         if (!userList) {
@@ -478,10 +505,12 @@ class VideoFilterSearch implements IMainFilter {
 
     checkFull() {
         // 用户卡片检测（搜索页的 div.user-list）
+        // Check user cards in div.user-list on the search page.
         this.checkUserCards('full').catch((err) => {
             logger.error('VideoFilterSearch checkUserList error', err)
         })
         // 搜索页视频列表检测
+        // Check the video list on the search page.
         this.check('full').catch((err) => {
             logger.error('VideoFilterSearch check full error', err)
         })
@@ -512,6 +541,7 @@ class VideoFilterSearch implements IMainFilter {
 
             new MutationObserver(() => {
                 this.checkFull() // 搜索页始终全量check
+                // Always fully rescan the search page.
             }).observe(this.target, { childList: true, subtree: true })
         })
     }
@@ -813,6 +843,7 @@ export const videoFilterSearchGroups: Group[] = [
 ]
 
 // 右键菜单handler
+// Context menu handler.
 export const videoFilterSearchHandler: ContextMenuTargetHandler = (
     target: HTMLElement,
 ): FilterContextMenu[] => {
@@ -822,6 +853,7 @@ export const videoFilterSearchHandler: ContextMenuTargetHandler = (
 
     const menus: FilterContextMenu[] = []
     // UP主
+    // Video creator.
     if (target.closest('.bili-video-card__info--owner')) {
         const uploader = target
             .closest('.bili-video-card__info--owner')
@@ -835,7 +867,8 @@ export const videoFilterSearchHandler: ContextMenuTargetHandler = (
         if (uploader) {
             if (mainFilter.videoUploaderFilter.isEnable) {
                 menus.push({
-                    name: `屏蔽UP主：${uploader}`,
+                    name: '屏蔽UP主：',
+                    subject: uploader,
                     fn: async () => {
                         try {
                             mainFilter.videoUploaderFilter.addParam(uploader)
@@ -901,6 +934,7 @@ export const videoFilterSearchHandler: ContextMenuTargetHandler = (
     }
 
     // 搜索页同名用户卡片
+    // User cards matching the search term.
     if (target.closest('div.user-list .info-card')) {
         const userList = target.closest('div.user-list')
         const userAnchor =
@@ -912,7 +946,8 @@ export const videoFilterSearchHandler: ContextMenuTargetHandler = (
         if (uploader) {
             if (mainFilter.videoUploaderFilter.isEnable) {
                 menus.push({
-                    name: `屏蔽UP主：${uploader}`,
+                    name: '屏蔽UP主：',
+                    subject: uploader,
                     fn: async () => {
                         try {
                             mainFilter.videoUploaderFilter.addParam(uploader)
@@ -987,7 +1022,8 @@ export const videoFilterSearchHandler: ContextMenuTargetHandler = (
             const bvid = matchBvid(url)
             if (bvid) {
                 menus.push({
-                    name: `屏蔽视频 ${bvid}`,
+                    name: '屏蔽视频 ',
+                    subject: bvid,
                     fn: async () => {
                         try {
                             mainFilter.videoBvidFilter.addParam(bvid)

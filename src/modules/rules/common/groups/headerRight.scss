@@ -1,10 +1,12 @@
 // 隐藏 头像
+// Hide avatar
 html[common-hide-nav-avatar] {
     .right-entry li.header-avatar-wrap {
         display: none !important;
     }
 
     // 新版顶栏
+    // New navigation bar.
     .right-entry__main .header-avatar-wrap,
     .right-entry__main .header-avatar-unlogin-wrap {
         display: none !important;
@@ -12,6 +14,7 @@ html[common-hide-nav-avatar] {
 }
 
 // 隐藏 导航栏登录浮窗
+// Hide navigation login popover
 html[common-hide-navigation-bar-login-popup] {
     .v-popover:has(.login-panel-popover) {
         display: none !important;
@@ -19,18 +22,21 @@ html[common-hide-navigation-bar-login-popup] {
 }
 
 // 隐藏 大会员
+// Hide premium membership
 html[common-hide-nav-vip] {
     .right-entry .vip-wrap {
         display: none !important;
     }
 
     // 新版顶栏
+    // New navigation bar.
     .right-entry__main .vip-entry {
         display: none !important;
     }
 }
 
 // 隐藏 消息
+// Hide messages
 html[common-hide-nav-message] {
     .right-entry > :nth-child(3),
     .right-entry li.right-entry--message {
@@ -38,6 +44,7 @@ html[common-hide-nav-message] {
     }
 
     // 新版顶栏
+    // New navigation bar.
     .right-entry__main .message-entry,
     .right-entry__main > .right-entry__item:has(> [data-idx='message']) {
         display: none !important;
@@ -45,6 +52,7 @@ html[common-hide-nav-message] {
 }
 
 // 隐藏 消息小红点
+// Hide unread message dot
 html[common-hide-nav-message-red-num] {
     .right-entry > :nth-child(3),
     .right-entry li.right-entry--message {
@@ -55,6 +63,7 @@ html[common-hide-nav-message-red-num] {
     }
 
     // 新版顶栏
+    // New navigation bar.
     .right-entry__main .message-entry {
         .red-num,
         .red-point {
@@ -64,12 +73,14 @@ html[common-hide-nav-message-red-num] {
 }
 
 // 隐藏 动态
+// Hide feed
 html[common-hide-nav-dynamic] {
     .right-entry > :nth-child(4) {
         display: none !important;
     }
 
     // 新版顶栏
+    // New navigation bar.
     .right-entry__main .dynamic-entry,
     .right-entry__main > .right-entry__item:has(> [data-idx='dynamic']) {
         display: none !important;
@@ -77,6 +88,7 @@ html[common-hide-nav-dynamic] {
 }
 
 // 隐藏 动态小红点
+// Hide unread feed dot
 html[common-hide-nav-dynamic-red-num] {
     .right-entry > :nth-child(4) {
         .red-num--dynamic,
@@ -86,18 +98,21 @@ html[common-hide-nav-dynamic-red-num] {
     }
 
     // 新版顶栏
+    // New navigation bar.
     .right-entry__main .dynamic-entry .red-num {
         display: none !important;
     }
 }
 
 // 隐藏 收藏
+// Hide favorites
 html[common-hide-nav-favorite] {
     .right-entry > :nth-child(5) {
         display: none !important;
     }
 
     // 新版顶栏
+    // New navigation bar.
     .right-entry__main .favorite-entry,
     .right-entry__main > .right-entry__item:has(> [data-idx='fav']) {
         display: none !important;
@@ -105,12 +120,14 @@ html[common-hide-nav-favorite] {
 }
 
 // 隐藏 历史
+// Hide history
 html[common-hide-nav-history] {
     .right-entry > :nth-child(6) {
         display: none !important;
     }
 
     // 新版顶栏
+    // New navigation bar.
     .right-entry__main .history-entry,
     .right-entry__main > .right-entry__item:has(> [data-idx='history']) {
         display: none !important;
@@ -118,12 +135,14 @@ html[common-hide-nav-history] {
 }
 
 // 隐藏 创作中心
+// Hide creator Center
 html[common-hide-nav-member] {
     .right-entry > :nth-child(7) {
         display: none !important;
     }
 
     // 新版顶栏
+    // New navigation bar.
     .right-entry__main .history-entry + .right-entry__item,
     .right-entry__main > .right-entry__item:has(> [data-idx='creation']) {
         display: none !important;
@@ -131,17 +150,20 @@ html[common-hide-nav-member] {
 }
 
 // 隐藏 投稿
+// Hide upload
 html[common-hide-nav-upload] {
     .right-entry li.right-entry-item--upload {
         display: none !important;
     }
 
     // 番剧页
+    // Series page.
     [class^='BiliHeaderV3_headerUploadEntry'] {
         display: none !important;
     }
 
     // 新版顶栏
+    // New navigation bar.
     .right-entry__main .upload-entry,
     .right-entry__main > .right-entry__item:has(> [data-idx='upload']) {
         display: none !important;

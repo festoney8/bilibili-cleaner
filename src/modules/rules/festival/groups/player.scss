@@ -1,4 +1,5 @@
 // 隐藏 一键三连
+// Hide one-click like, coin and favorite
 html[video-page-hide-bpx-player-bili-guide-all] {
     .bili-follow-to-electric,
     .bili-guide,
@@ -17,6 +18,7 @@ html[video-page-hide-bpx-player-bili-guide-all] {
 }
 
 // 隐藏 投票
+// Hide polls
 html[video-page-hide-bpx-player-bili-vote] {
     .bili-vote,
     .bili-danmaku-x-vote {
@@ -25,6 +27,7 @@ html[video-page-hide-bpx-player-bili-vote] {
 }
 
 // 隐藏 播放效果调查
+// Hide playback survey
 html[video-page-hide-bpx-player-bili-qoe-feedback] {
     .bpx-player-qoeFeedback,
     .bili-qoeFeedback,
@@ -35,6 +38,7 @@ html[video-page-hide-bpx-player-bili-qoe-feedback] {
 }
 
 // 隐藏 评分
+// Hide ratings
 html[video-page-hide-bpx-player-bili-score] {
     .bili-score,
     .bili-danmaku-x-score,
@@ -44,6 +48,7 @@ html[video-page-hide-bpx-player-bili-score] {
 }
 
 // 隐藏 评分总结
+// Hide rating summary
 html[video-page-hide-bpx-player-bili-score-sum] {
     .bili-scoreSum,
     .bili-danmaku-x-scoreSum {
@@ -52,6 +57,7 @@ html[video-page-hide-bpx-player-bili-score-sum] {
 }
 
 // 隐藏 打卡
+// Hide check-in
 html[video-page-hide-bpx-player-bili-clock] {
     .bili-clock,
     .bili-danmaku-x-clock {
@@ -60,6 +66,7 @@ html[video-page-hide-bpx-player-bili-clock] {
 }
 
 // 隐藏 心动
+// Hide heart reaction
 html[video-page-hide-bpx-player-bili-cmtime] {
     .bili-cmtime,
     .bili-danmaku-x-cmtime {
@@ -68,6 +75,7 @@ html[video-page-hide-bpx-player-bili-cmtime] {
 }
 
 // 隐藏 迷你弹窗
+// Hide mini pop-ups
 html[video-page-hide-bpx-player-bili-cmd-shrink] {
     .bili-cmd-shrink,
     .bili-danmaku-x-cmd-shrink {
@@ -76,6 +84,7 @@ html[video-page-hide-bpx-player-bili-cmd-shrink] {
 }
 
 // 隐藏 视频预告
+// Hide video previews
 html[video-page-hide-bpx-player-bili-reserve] {
     .bili-reserve,
     .bili-danmaku-x-reserve {
@@ -84,6 +93,7 @@ html[video-page-hide-bpx-player-bili-reserve] {
 }
 
 // 隐藏 视频链接
+// Hide video links
 html[video-page-hide-bpx-player-bili-link] {
     .bili-link,
     .bili-danmaku-x-link {
@@ -92,6 +102,7 @@ html[video-page-hide-bpx-player-bili-link] {
 }
 
 // 隐藏 播放器内所有弹窗 (强制)
+// Force-hide all player pop-ups
 html[video-page-hide-bpx-player-cmd-dm-wrap] {
     .bpx-player-cmd-dm-wrap {
         display: none !important;
@@ -99,6 +110,7 @@ html[video-page-hide-bpx-player-cmd-dm-wrap] {
 }
 
 // 隐藏 全屏时 播放器内标题
+// Hide player title in full screen
 html[video-page-hide-bpx-player-top-left-title] {
     .bpx-player-top-title {
         display: none !important;
@@ -108,12 +120,14 @@ html[video-page-hide-bpx-player-top-left-title] {
     }
 
     // 播放器上方阴影渐变
+    // Shadow gradient above the player.
     .bpx-player-top-mask {
         display: none !important;
     }
 }
 
 // 隐藏 视频音乐链接
+// Hide video music links
 html[video-page-hide-bpx-player-top-left-music] {
     .bpx-player-top-left-music {
         display: none !important;
@@ -121,6 +135,7 @@ html[video-page-hide-bpx-player-top-left-music] {
 }
 
 // 隐藏 左上角 关注UP主
+// Hide follow creator in upper left
 html[video-page-hide-bpx-player-top-left-follow] {
     .bpx-player-top-left-follow {
         display: none !important;
@@ -128,6 +143,7 @@ html[video-page-hide-bpx-player-top-left-follow] {
 }
 
 // 隐藏 右上角 反馈按钮
+// Hide feedback in upper right
 html[video-page-hide-bpx-player-top-issue] {
     .bpx-player-top-issue {
         display: none !important;
@@ -135,6 +151,7 @@ html[video-page-hide-bpx-player-top-issue] {
 }
 
 // 隐藏 视频暂停时大Logo
+// Hide large logo when paused
 html[video-page-hide-bpx-player-state-wrap] {
     .bpx-player-state-wrap {
         display: none !important;
@@ -142,6 +159,7 @@ html[video-page-hide-bpx-player-state-wrap] {
 }
 
 // 隐藏 播放结束后视频推荐
+// Hide end-of-video recommendations
 html[video-page-hide-bpx-player-ending-related] {
     .bpx-player-ending-related {
         display: none !important;
@@ -153,6 +171,7 @@ html[video-page-hide-bpx-player-ending-related] {
 }
 
 // 隐藏 弹幕悬停点赞/复制/举报
+// Hide like, copy and report on danmaku hover
 html[video-page-hide-bpx-player-dialog-wrap] {
     .bpx-player-dialog-wrap {
         display: none !important;
@@ -160,6 +179,7 @@ html[video-page-hide-bpx-player-dialog-wrap] {
 }
 
 // 隐藏 高赞弹幕前点赞按钮
+// Hide like buttons on popular danmaku
 html[video-page-bpx-player-bili-high-icon] {
     .bili-dm .bili-high-icon,
     .bili-danmaku-x-high-icon {
@@ -168,6 +188,7 @@ html[video-page-bpx-player-bili-high-icon] {
 }
 
 // 彩色渐变弹幕 变成白色
+// Make gradient danmaku white
 html[video-page-bpx-player-bili-dm-vip-white] {
     .bili-dm > .bili-dm-vip,
     .bili-danmaku-x-dm-vip {
@@ -176,6 +197,8 @@ html[video-page-bpx-player-bili-dm-vip-white] {
         background-size: unset !important;
 
         // 父元素未指定 var(--textShadow), 默认重墨描边凑合用
+        // The parent does not specify --textShadow; use a heavy outline as a
+        // fallback.
         text-shadow:
             1px 0 1px #000,
             0 1px 1px #000,
@@ -188,6 +211,7 @@ html[video-page-bpx-player-bili-dm-vip-white] {
 }
 
 // 普通彩色弹幕 变成白色
+// Make solid-color danmaku white
 html[video-page-bpx-player-bili-dm-normal-white] {
     .bili-danmaku-x-dm,
     .bili-dm {

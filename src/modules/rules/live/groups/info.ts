@@ -2,6 +2,7 @@ import { Item } from '@src/types/item'
 import { isEditableEvent } from '@src/utils/tool'
 
 // 拦截 G 键关注
+// Intercept G to prevent following the streamer.
 const handleKeyGPress = (e: KeyboardEvent) => {
     if (
         e.key.toLocaleLowerCase() !== 'g' ||

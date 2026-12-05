@@ -64,7 +64,10 @@ import {
     articleFilterHandler,
 } from './variety/article'
 
-/** 视频过滤器 */
+/**
+ * 视频过滤器
+ * Video filters.
+ */
 export const videoFilters: Filter[] = [
     {
         name: '首页 视频过滤',
@@ -104,7 +107,10 @@ export const videoFilters: Filter[] = [
     },
 ]
 
-/** 评论过滤器 */
+/**
+ * 评论过滤器
+ * Comment filters.
+ */
 export const commentFilters: Filter[] = [
     {
         name: '视频页/番剧页/动态页/空间页 视频评论过滤',
@@ -120,7 +126,10 @@ export const commentFilters: Filter[] = [
     },
 ]
 
-/** 动态过滤器 */
+/**
+ * 动态过滤器
+ * Feed filters.
+ */
 export const dynamicFilters: Filter[] = [
     {
         name: '动态页 动态过滤',
@@ -142,7 +151,10 @@ export const dynamicFilters: Filter[] = [
     },
 ]
 
-/** 专栏过滤器 */
+/**
+ * 专栏过滤器
+ * Article filters.
+ */
 export const articleFilters: Filter[] = [
     {
         name: '搜索页 专栏过滤',
@@ -152,7 +164,10 @@ export const articleFilters: Filter[] = [
     },
 ]
 
-/** 载入过滤器样式 */
+/**
+ * 载入过滤器样式
+ * Load filter styles.
+ */
 export const loadFilterStyle = () => {
     const style = document.createElement('style')
     style.className = `bili-cleaner-css filter`
@@ -162,7 +177,10 @@ export const loadFilterStyle = () => {
     document.documentElement?.appendChild(style)
 }
 
-/** 右键菜单功能 */
+/**
+ * 右键菜单功能
+ * Context menu actions.
+ */
 export const filterContextMenuHandlers = [
     videoFilterVideoHandler,
     videoFilterSearchHandler,

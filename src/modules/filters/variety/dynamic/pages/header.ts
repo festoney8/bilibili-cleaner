@@ -41,6 +41,7 @@ const GM_KEYS = {
 }
 
 // 动态信息提取
+// Extract feed post information.
 const selectorFns = {
     uploader: (dyn: HTMLElement): SelectorResult => {
         return dyn.querySelector('.user-name')?.textContent?.trim()
@@ -62,15 +63,18 @@ class DynamicFilterHeader implements IMainFilter {
     target: HTMLElement | undefined
 
     // 黑名单
+    // Blocklist.
     dynUploaderFilter = new DynUploaderFilter()
     dynVideoTitleFilter = new DynVideoTitleFilter()
     dynContentFilter = new DynContentFilter()
     // 白名单
+    // Allowlist.
     dynVideoTitleWhiteFilter = new DynVideoTitleWhiteFilter()
     dynContentWhiteFilter = new DynContentWhiteFilter()
 
     init() {
         // 黑名单
+        // Blocklist.
         this.dynUploaderFilter.setParam(
             GM_getValue(GM_KEYS.black.uploader.valueKey, []),
         )
@@ -81,6 +85,7 @@ class DynamicFilterHeader implements IMainFilter {
             GM_getValue(GM_KEYS.black.content.valueKey, []),
         )
         // 白名单
+        // Allowlist.
         this.dynVideoTitleWhiteFilter.setParam(
             GM_getValue(GM_KEYS.white.title.valueKey, []),
         )
@@ -96,6 +101,7 @@ class DynamicFilterHeader implements IMainFilter {
         const timer = performance.now()
 
         // 提取元素
+        // Extract elements.
         let selector = `#biliHeaderDynScrollCon .dynamic-all > a`
         if (mode === 'incr') {
             selector += `:not([${config.filterVisitSign}])`
@@ -121,6 +127,7 @@ class DynamicFilterHeader implements IMainFilter {
         }
 
         // 构建黑白检测任务
+        // Build blocklist and allowlist checks.
         const blackPairs: SubFilterPair[] = []
         this.dynUploaderFilter.isEnable &&
             blackPairs.push([this.dynUploaderFilter, selectorFns.uploader])
@@ -129,6 +136,7 @@ class DynamicFilterHeader implements IMainFilter {
         this.dynContentFilter.isEnable &&
             blackPairs.push([this.dynContentFilter, selectorFns.content])
         // 构建白名单任务
+        // Build allowlist tasks.
         const whitePairs: SubFilterPair[] = []
         this.dynVideoTitleWhiteFilter.isEnable &&
             whitePairs.push([this.dynVideoTitleWhiteFilter, selectorFns.title])
@@ -136,6 +144,7 @@ class DynamicFilterHeader implements IMainFilter {
             whitePairs.push([this.dynContentWhiteFilter, selectorFns.content])
 
         // 检测
+        // Run checks.
         const blackIdxSet = await coreCheck(
             dyns,
             true,

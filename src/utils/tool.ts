@@ -6,12 +6,14 @@ import { bigram } from 'n-gram'
 import { logger } from './logger'
 
 // 匹配BV号
+// Match a BV ID.
 const bvidPattern = /(BV[1-9A-HJ-NP-Za-km-z]+)/
 export const matchBvid = (s: string): string | null => {
     return bvidPattern.exec(s)?.[1] ?? null
 }
 
 // 匹配AVBV号
+// Match an AV or BV ID.
 const avidbvidPattern = /(av\d+|BV[1-9A-HJ-NP-Za-km-z]+)/
 export const matchAvidBvid = (s: string): string | null => {
     return avidbvidPattern.exec(s)?.[1] ?? null
@@ -19,8 +21,11 @@ export const matchAvidBvid = (s: string): string | null => {
 
 /**
  * 时间转换成秒
+ * Convert the time to seconds.
  * @param timeStr 时间字符串 hh:mm:ss 或 mm:ss
+ * Time in hh:mm:ss or mm:ss format.
  * @returns 秒数
+ * Number of seconds.
  */
 export const convertTimeToSec = (timeStr: string): number => {
     timeStr = timeStr.trim()
@@ -41,16 +46,22 @@ export const convertTimeToSec = (timeStr: string): number => {
 
 /**
  * 发布日期转换成距今天数
+ * Convert the publication date to days ago.
  * @param dateStr 发布时间字符串，如 'xx小时前'、'3天前'、'昨天 17:35'、'm-dd'、'm月d日'
+ * Publication time, such as hours ago, three days ago, yesterday at 17:35, or
+ * a month and day.
  * @returns 天数
+ * Number of days.
  */
 export const convertDateToDays = (dateStr: string): number => {
     dateStr = dateStr.replace(/·/g, '').trim()
     // xx小时前，xx分钟前
+    // Hours or minutes ago.
     if (/小时|小時|分钟|分鐘/.test(dateStr)) {
         return 0
     }
     // x天前
+    // Days ago.
     const daysAgoMatch = dateStr.match(/^(\d+)天前$/)
     if (daysAgoMatch) {
         return Number(daysAgoMatch[1])
@@ -60,6 +71,7 @@ export const convertDateToDays = (dateStr: string): number => {
     const today = now.getTime()
 
     // 昨天 HH:mm
+    // Yesterday at HH:mm.
     const yesterdayMatch = dateStr.match(/^昨天\s*(\d{1,2}):(\d{2})$/)
     if (yesterdayMatch) {
         const [, hourStr, minuteStr] = yesterdayMatch
@@ -78,6 +90,7 @@ export const convertDateToDays = (dateStr: string): number => {
     ).getTime()
 
     // m月d日
+    // Month and day format.
     const monthDayMatch = dateStr.match(/^(\d{1,2})月(\d{1,2})日$/)
     if (monthDayMatch) {
         const [, monthStr, dayStr] = monthDayMatch
@@ -132,15 +145,18 @@ export const calcQuality = (ratio: number): number => {
 }
 
 // 隐藏元素
+// Hide the element.
 export const hideEle = (ele: HTMLElement, hideMode: 'style' | 'sign') => {
     if (hideMode === 'sign') {
         // 避免和 greasyfork.org/scripts/481629 冲突
+        // Avoid conflicts with Greasy Fork script 481629.
         ele.setAttribute(config.filterHideSign, '')
     } else {
         ele.style.setProperty('display', 'none', 'important')
     }
 }
 // 显示元素
+// Show the element.
 export const showEle = (ele: HTMLElement, hideMode: 'style' | 'sign') => {
     if (hideMode === 'sign') {
         ele.removeAttribute(config.filterHideSign)
@@ -149,6 +165,7 @@ export const showEle = (ele: HTMLElement, hideMode: 'style' | 'sign') => {
     }
 }
 // 判断是否隐藏中
+// Check whether the element is hidden.
 export const isEleHide = (ele: HTMLElement, hideMode: 'style' | 'sign') => {
     if (hideMode === 'sign') {
         return ele.hasAttribute(config.filterHideSign)
@@ -158,9 +175,13 @@ export const isEleHide = (ele: HTMLElement, hideMode: 'style' | 'sign') => {
 
 /**
  * 监听元素出现
+ * Wait for an element to appear.
  * @param watchEle 被监听的元素
+ * Element to observe.
  * @param selector 选择器
+ * Selector.
  * @param isTargetNode 判断Mutation node是否为target的函数
+ * Predicate that determines whether a mutation node is the target.
  */
 export const waitForEle = async (
     watchEle: HTMLElement | Document,
@@ -199,6 +220,7 @@ export const waitForEle = async (
 
 /**
  * 判断是否为 Firefox 浏览器
+ * Check whether the browser is Firefox.
  * @returns boolean
  */
 export const isFirefox = (): boolean => {
@@ -207,8 +229,11 @@ export const isFirefox = (): boolean => {
 
 /**
  * 将全角字符转换为半角字符
+ * Convert full-width characters to half-width.
  * @param s 输入字符串
+ * Input string.
  * @returns 转换后的字符串
+ * Converted string.
  */
 export const toHalfWidth = (s: string): string => {
     return s
@@ -220,8 +245,11 @@ export const toHalfWidth = (s: string): string => {
 
 /**
  * 在浏览器空闲时执行回调函数
+ * Run the callback when the browser is idle.
  * @param callback 回调函数
+ * Callback function.
  * @param waitTime 等待时间，单位毫秒，用于不支持 requestIdleCallback 的浏览器
+ * Delay in milliseconds for browsers without requestIdleCallback.
  */
 export const runInIdle = (callback: any, waitTime: number) => {
     if (typeof window.requestIdleCallback === 'function') {
@@ -233,7 +261,9 @@ export const runInIdle = (callback: any, waitTime: number) => {
 
 /**
  * 切换播放器模式 helper 方法，只适用于 video 页面和 bangumi 页面
+ * Player mode helpers for video and series pages.
  * @param mode 目标模式
+ * Target mode.
  */
 export const playerGoTo = (
     mode: 'normal' | 'wide' | 'web' | 'mini' | 'full' | 'pip',
@@ -255,7 +285,9 @@ export const playerGoTo = (
 
 /**
  * 判断是否为可编辑元素的事件
+ * Check whether the event originated in an editable element.
  * @param event 目标事件
+ * Target event.
  */
 export const isEditableEvent = (event: Event): boolean => {
     return event.composedPath().some((target) => {
@@ -271,6 +303,7 @@ export const isEditableEvent = (event: Event): boolean => {
 }
 
 // NFKC正规化
+// Normalize to NFKC.
 const normalizeText = (value: unknown): string => {
     if (typeof value !== 'string') {
         return ''
@@ -279,6 +312,7 @@ const normalizeText = (value: unknown): string => {
 }
 
 // 视频相关度评分参数
+// Parameters for video relevance scoring.
 const VIDEO_RELATIVITY_PARAMS = {
     tokenization: {
         segmenterLocale: 'zh',
@@ -390,15 +424,26 @@ const calcVideoRelativityTagsScore = (
 
 /**
  * 计算搜索关键词与视频的相关度(0~1)
+ * Compute relevance between the search term and video (0–1).
  * hit_columns非空: 搜索引擎已命中, 返回1
+ * If the search engine reports matching columns, return 1.
  * hit_columns为空: 按字段加权计算关键词与标题/标签/作者/简介的相关度
+ * With no hit_columns, weight the title, tags, author and description when
+ * scoring the search term.
  * 数据缺失或浏览器不支持 Intl.Segmenter: 返回undefined
+ * Return undefined if data is missing or Intl.Segmenter is unavailable.
  * @param keyword 搜索关键词
+ * Search term.
  * @param title 视频标题
+ * Video title.
  * @param description 视频简介
+ * Video description.
  * @param author 视频作者
+ * Video author.
  * @param tags 标签关键词列表
+ * Tag keywords.
  * @param hitColumns 搜索结果原始数据中的hit_columns字段
+ * The hit_columns field in the original search results.
  */
 export const calcVideoRelativity = (
     keyword: string,
@@ -413,11 +458,13 @@ export const calcVideoRelativity = (
     }
 
     // hit_columns 直接命中
+    // Direct hit in hit_columns.
     if (hitColumns.length > 0) {
         return 1
     }
 
     // 正规化
+    // Normalize.
     keyword = normalizeText(keyword)
     title = normalizeText(title)
     description = normalizeText(description)
@@ -425,6 +472,7 @@ export const calcVideoRelativity = (
     tags = tags.map((tag) => normalizeText(tag))
 
     // 直接命中title/keyword/tag
+    // Direct match in title, keyword or tag.
     if (
         title.includes(keyword) ||
         author.includes(keyword) ||
@@ -434,11 +482,13 @@ export const calcVideoRelativity = (
     }
 
     // 不支持分词器的浏览器
+    // Browsers without a word segmenter.
     if (typeof Intl === 'undefined' || typeof Intl.Segmenter !== 'function') {
         return undefined
     }
 
     // 分词
+    // Segment the text into words.
     const segmenter = new Intl.Segmenter(
         VIDEO_RELATIVITY_PARAMS.tokenization.segmenterLocale,
         {
@@ -452,6 +502,7 @@ export const calcVideoRelativity = (
     }
 
     // 各字段评分
+    // Score each field.
     const titleScore = calcVideoRelativityFieldScore(
         queryTokens,
         tokenizeVideoRelativityText(title, segmenter),

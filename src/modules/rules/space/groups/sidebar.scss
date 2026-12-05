@@ -1,4 +1,5 @@
 // 隐藏 新版反馈
+// Hide new design feedback
 html[hide-space-page-sidebar-feedback] {
     #app .space-float {
         height: fit-content !important;
@@ -9,6 +10,7 @@ html[hide-space-page-sidebar-feedback] {
 }
 
 // 隐藏 返回旧版
+// Hide return to old design
 html[hide-space-page-sidebar-revert] {
     #app .space-float {
         height: fit-content !important;

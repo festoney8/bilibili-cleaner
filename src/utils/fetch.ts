@@ -5,11 +5,14 @@ class FetchHook {
     private static instance: FetchHook
 
     // 根据input和init对input进行预处理
+    // Preprocess input using the request and its options.
     private preFnArr: ((
         input: RequestInfo | URL,
         init: RequestInit | undefined,
     ) => RequestInfo | URL)[] = []
     // 根据input,init,resp做返回resp前的后处理, 如克隆resp
+    // Postprocess the response using input, init and resp, for example by
+    // cloning the response.
     private postFnArr: ((
         input: RequestInfo | URL,
         init: RequestInit | undefined,
@@ -55,6 +58,7 @@ class FetchHook {
         unsafeWindow.fetch = async (input, init?) => {
             try {
                 // 预处理
+                // Preprocessing.
                 this.preFnArr.forEach((fn) => {
                     input = fn(input, init)
                 })
@@ -62,10 +66,12 @@ class FetchHook {
                 return origFetch(input, init)
             }
             // 获取resp
+            // Get the response.
             let resp = await origFetch(input, init)
             const origResp = resp.clone()
             try {
                 // 后处理
+                // Postprocessing.
                 for (const fn of this.postFnArr) {
                     const ans = await fn(input, init, resp)
                     if (ans) {

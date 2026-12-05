@@ -1,4 +1,5 @@
 // 隐藏 个人信息框
+// Hide profile information box
 html[hide-dynamic-page-bili-dyn-my-info] {
     aside.left section {
         display: none !important;
@@ -6,6 +7,7 @@ html[hide-dynamic-page-bili-dyn-my-info] {
 }
 
 // 隐藏 直播中Logo
+// Hide live badge
 html[hide-dynamic-page-bili-dyn-live-users__item__living] {
     .bili-dyn-live-users__item__living {
         display: none !important;
@@ -13,6 +15,7 @@ html[hide-dynamic-page-bili-dyn-live-users__item__living] {
 }
 
 // 隐藏 左栏
+// Hide left sidebar
 html[hide-dynamic-page-aside-left] {
     aside.left {
         display: none !important;

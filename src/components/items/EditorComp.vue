@@ -8,9 +8,9 @@
             ]"
             @click="emit('edit', item)"
         >
-            编辑
+            {{ t('编辑') }}
         </button>
-        <span class="ml-2 self-center text-black">{{ name }}</span>
+        <span class="ml-2 self-center text-black">{{ t(name) }}</span>
     </label>
     <DescriptionComp
         class="pl-9"
@@ -20,6 +20,7 @@
 </template>
 
 <script setup lang="ts">
+import { t } from '@src/i18n'
 import { IEditorItem } from '@src/types/item'
 import DescriptionComp from './DescriptionComp.vue'
 

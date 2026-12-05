@@ -1,4 +1,5 @@
 // 调整 弹幕列表字号
+// Danmaku list font size
 html[live-page-danmaku-font-size] {
     $font-size: var(--live-page-danmaku-font-size, 15px);
 
@@ -36,6 +37,7 @@ html[live-page-danmaku-font-size] {
 }
 
 // 折叠 排行榜/大航海
+// Collapse rankings and Fleet members
 html[live-page-rank-list-vm-fold] {
     #rank-list-vm {
         max-height: 32px;
@@ -51,11 +53,13 @@ html[live-page-rank-list-vm-fold] {
     }
 
     // 字号
+    // Font size.
     #rank-list-vm .tab-list .tab-item {
         font-size: 14px !important;
     }
 
     // 弹幕栏
+    // Danmaku bar.
     body:not(.hide-aside-area.player-full-win) #aside-area-vm {
         display: flex;
         flex-direction: column;
@@ -66,12 +70,14 @@ html[live-page-rank-list-vm-fold] {
 }
 
 // 隐藏 排行榜/大航海
+// Hide rankings and Fleet members
 html[live-page-rank-list-vm] {
     #rank-list-vm {
         display: none !important;
     }
 
     // 弹幕栏
+    // Danmaku bar.
     body:not(.hide-aside-area.player-full-win) #aside-area-vm {
         display: flex;
         flex-direction: column;
@@ -82,6 +88,7 @@ html[live-page-rank-list-vm] {
 }
 
 // 隐藏 系统提示
+// Hide system notices
 html[live-page-convention-msg] {
     #chat-history-list .room-entry-intro > div:nth-child(1) {
         display: none !important;
@@ -89,6 +96,7 @@ html[live-page-convention-msg] {
 }
 
 // 隐藏 XXX来了
+// Hide viewer arrival messages
 html[live-page-welcome-msg] {
     .welcome-section-bottom {
         display: none;
@@ -96,6 +104,7 @@ html[live-page-welcome-msg] {
 }
 
 // 隐藏 用户排名
+// Hide user rankings
 html[live-page-rank-icon] {
     #chat-items .chat-item .rank-icon {
         display: none !important;
@@ -103,6 +112,7 @@ html[live-page-rank-icon] {
 }
 
 // 隐藏 头衔装扮
+// Hide title decorations
 html[live-page-title-label] {
     #chat-items .chat-item .title-label {
         display: none !important;
@@ -110,6 +120,7 @@ html[live-page-title-label] {
 }
 
 // 隐藏 用户等级
+// Hide user levels
 html[live-page-wealth-medal-ctnr] {
     #chat-items .chat-item .wealth-medal-ctnr {
         display: none !important;
@@ -117,6 +128,7 @@ html[live-page-wealth-medal-ctnr] {
 }
 
 // 隐藏 团体勋章
+// Hide group medals
 html[live-page-group-medal-ctnr] {
     #chat-items .chat-item .group-medal-ctnr {
         display: none !important;
@@ -124,6 +136,7 @@ html[live-page-group-medal-ctnr] {
 }
 
 // 隐藏 粉丝牌
+// Hide fan badges
 html[live-page-fans-medal-item-ctnr] {
     #chat-items .chat-item .fans-medal-item-ctnr {
         display: none !important;
@@ -131,6 +144,7 @@ html[live-page-fans-medal-item-ctnr] {
 }
 
 // 隐藏 弹幕高亮底色
+// Hide danmaku highlight background
 html[live-page-chat-item-background-color] {
     #chat-items .chat-item {
         background-color: unset !important;
@@ -145,6 +159,7 @@ html[live-page-chat-item-background-color] {
 }
 
 // 隐藏 礼物弹幕
+// Hide gift danmaku
 html[live-page-gift-item] {
     #chat-items {
         .chat-item.gift-item,
@@ -155,6 +170,7 @@ html[live-page-gift-item] {
 }
 
 // 隐藏 大表情弹幕
+// Hide large emoji danmaku
 html[live-page-bulge-danmaku] {
     #chat-items .chat-item {
         &.bulge-emoticon,
@@ -165,6 +181,7 @@ html[live-page-bulge-danmaku] {
 }
 
 // 隐藏 高能用户提示
+// Hide top supporter prompts
 html[live-page-chat-item-top3-notice] {
     #chat-items .chat-item.top3-notice {
         display: none !important;
@@ -172,18 +189,21 @@ html[live-page-chat-item-top3-notice] {
 }
 
 // 隐藏 底部滚动提示
+// Hide bottom scrolling notices
 html[live-page-brush-prompt] {
     #brush-prompt {
         display: none !important;
     }
 
     // 弹幕栏高度
+    // Danmaku bar height.
     .chat-history-panel .chat-history-list.with-brush-prompt {
         height: 100% !important;
     }
 }
 
 // 隐藏 互动框
+// Hide interaction panel
 html[live-page-combo-card] {
     #relocated-cards-area {
         display: none !important;
@@ -191,6 +211,7 @@ html[live-page-combo-card] {
 }
 
 // 隐藏 发送框 功能按钮
+// Hide input box action buttons
 html[live-page-control-panel-icon-row] {
     #control-panel-ctnr-box .icon-right-part {
         display: none !important;
@@ -198,6 +219,7 @@ html[live-page-control-panel-icon-row] {
 }
 
 // 隐藏 发送框
+// Hide input box
 html[live-page-chat-input-ctnr] {
     .chat-input-ctnr,
     .bottom-actions {
@@ -209,6 +231,7 @@ html[live-page-chat-input-ctnr] {
     }
 
     // 弹幕栏
+    // Danmaku bar.
     body:not(.hide-aside-area.player-full-win) #aside-area-vm {
         display: flex;
         flex-direction: column;
@@ -219,6 +242,7 @@ html[live-page-chat-input-ctnr] {
 }
 
 // 隐藏 弹幕栏底部全部功能
+// Hide all controls below the danmaku list
 html[live-page-chat-control-panel] {
     #chat-control-panel-vm {
         display: none !important;
@@ -226,6 +250,7 @@ html[live-page-chat-control-panel] {
     }
 
     // 弹幕栏
+    // Danmaku bar.
     body:not(.hide-aside-area.player-full-win) #aside-area-vm {
         display: flex;
         flex-direction: column;

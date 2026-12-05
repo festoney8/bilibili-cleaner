@@ -84,6 +84,7 @@ export const dynamicCenterDynItems: Item[] = [
         noStyle: true,
         enableFn: async () => {
             // 大量动态下，单次耗时10ms内
+            // Each pass takes under 10 ms even with many feed items.
             const unfold = () => {
                 const dynFoldNodes = document.querySelectorAll(
                     'main .bili-dyn-list__item .bili-dyn-item-fold',

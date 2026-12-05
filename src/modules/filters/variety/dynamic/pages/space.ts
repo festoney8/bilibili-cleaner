@@ -32,10 +32,12 @@ const GM_KEYS = {
             valueKey: 'global-content-keyword-filter-value',
         },
         // 动态视频
+        // Video post.
         dynVideo: {
             statusKey: 'space-dyn-video-filter-status',
         },
         // 直播回放
+        // Stream replay.
         playback: {
             statusKey: 'space-playback-filter-status',
         },
@@ -53,6 +55,7 @@ const GM_KEYS = {
 }
 
 // 动态信息提取
+// Extract feed post information.
 const selectorFns = {
     duration: (dyn: HTMLElement): SelectorResult => {
         const time = dyn
@@ -96,17 +99,20 @@ class DynamicFilterSpace implements IMainFilter {
     target: HTMLElement | undefined
 
     // 黑名单
+    // Blocklist.
     dynDurationFilter = new DynDurationFilter()
     dynVideoTitleFilter = new DynVideoTitleFilter()
     dynContentFilter = new DynContentFilter()
     dynDynVideoFilter = new DynDynVideoFilter()
     dynPlaybackFilter = new DynPlaybackFilter()
     // 白名单
+    // Allowlist.
     dynVideoTitleWhiteFilter = new DynVideoTitleWhiteFilter()
     dynContentWhiteFilter = new DynContentWhiteFilter()
 
     init() {
         // 黑名单
+        // Blocklist.
         this.dynDurationFilter.setParam(
             GM_getValue(GM_KEYS.black.duration.valueKey, 0),
         )
@@ -117,6 +123,7 @@ class DynamicFilterSpace implements IMainFilter {
             GM_getValue(GM_KEYS.black.content.valueKey, []),
         )
         // 白名单
+        // Allowlist.
         this.dynVideoTitleWhiteFilter.setParam(
             GM_getValue(GM_KEYS.white.title.valueKey, []),
         )
@@ -147,6 +154,7 @@ class DynamicFilterSpace implements IMainFilter {
         const timer = performance.now()
 
         // 提取元素
+        // Extract elements.
         let selector = `.bili-dyn-list__item`
         if (mode === 'incr') {
             selector += `:not([${config.filterVisitSign}])`
@@ -186,6 +194,7 @@ class DynamicFilterSpace implements IMainFilter {
         }
 
         // 构建黑白检测任务
+        // Build blocklist and allowlist checks.
         const blackPairs: SubFilterPair[] = []
         this.dynDurationFilter.isEnable &&
             blackPairs.push([this.dynDurationFilter, selectorFns.duration])
@@ -198,6 +207,7 @@ class DynamicFilterSpace implements IMainFilter {
         this.dynPlaybackFilter.isEnable &&
             blackPairs.push([this.dynPlaybackFilter, selectorFns.playback])
         // 构建白名单检测任务
+        // Build allowlist checks.
         const whitePairs: SubFilterPair[] = []
         this.dynVideoTitleWhiteFilter.isEnable &&
             whitePairs.push([this.dynVideoTitleWhiteFilter, selectorFns.title])
@@ -205,6 +215,7 @@ class DynamicFilterSpace implements IMainFilter {
             whitePairs.push([this.dynContentWhiteFilter, selectorFns.content])
 
         // 检测
+        // Run checks.
         const blackIdxSet = await coreCheck(
             filteredDyns,
             true,

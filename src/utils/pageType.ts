@@ -1,7 +1,10 @@
 const href = location.href
 const host = location.host
 // 海外用户会被bilibili跳转到 www.bilibili.com/en 或www.bilibili.com/zh-Hans,
+// Bilibili redirects overseas users to www.bilibili.com/en or
+// www.bilibili.com/zh-Hans.
 // 将这些内容加入适配
+// Add support for these elements.
 const pathname =
     location.pathname.replace(/^\/(?:en|zh-Hans)(?=\/|$)/, '') || '/'
 
@@ -47,10 +50,12 @@ const currPage = (): string => {
         return 'message'
     }
     // 新版分区
+    // New category page.
     if (href.includes('bilibili.com/c/')) {
         return 'channel'
     }
     // 拜年祭等活动播放页
+    // Event watch pages, such as the New Year Gala.
     if (/www\.bilibili\.com\/festival\//.test(href)) {
         return 'festival'
     }

@@ -16,6 +16,7 @@ import { ref } from 'vue'
 
 /**
  * 控制几种view的显示/隐藏状态
+ * Control which views are visible.
  */
 
 export const useRulePanelStore = defineStore('RulePanel', () => {
@@ -106,6 +107,7 @@ export const useDynamicFilterPanelStore = defineStore(
 )
 
 // 快捷按钮
+// Shortcut buttons.
 export const useSideBtnStore = defineStore('SideBtn', () => {
     const isShow = useStorage(
         'bili-cleaner-side-btn-show',

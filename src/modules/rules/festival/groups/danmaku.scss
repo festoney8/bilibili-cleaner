@@ -1,6 +1,10 @@
-/* 测试视频 https://www.bilibili.com/festival/bnj2024?bvid=BV1iU421d7aG/ */
+/*
+ * 测试视频 https://www.bilibili.com/festival/bnj2024?bvid=BV1iU421d7aG/
+ * Test video: https://www.bilibili.com/festival/bnj2024?bvid=BV1iU421d7aG/
+ */
 
 // 弹幕字体
+// Danmaku font family
 html[video-page-danmaku-font-family] {
     .bili-danmaku-x-dm,
     .bili-dm,
@@ -10,6 +14,7 @@ html[video-page-danmaku-font-family] {
 }
 
 // 弹幕字重
+// Danmaku font weight
 html[video-page-danmaku-font-weight] {
     .bili-danmaku-x-dm,
     .bili-dm,

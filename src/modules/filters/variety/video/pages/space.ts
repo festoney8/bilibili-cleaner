@@ -49,6 +49,7 @@ const GM_KEYS = {
 }
 
 // 视频列表信息提取
+// Extract information from the video list.
 const selectorFns = {
     duration: (video: HTMLElement): SelectorResult => {
         const duration =
@@ -84,15 +85,18 @@ class VideoFilterSpace implements IMainFilter {
     target: HTMLElement | undefined
 
     // 黑名单
+    // Blocklist.
     videoBvidFilter = new VideoBvidFilter()
     videoDurationFilter = new VideoDurationFilter()
     videoTitleFilter = new VideoTitleFilter()
 
     // 白名单
+    // Allowlist.
     videoTitleWhiteFilter = new VideoTitleWhiteFilter()
 
     init() {
         // 黑名单
+        // Blocklist.
         this.videoBvidFilter.setParam(
             GM_getValue(GM_KEYS.black.bvid.valueKey, []),
         )
@@ -103,6 +107,7 @@ class VideoFilterSpace implements IMainFilter {
             GM_getValue(GM_KEYS.black.title.valueKey, []),
         )
         // 白名单
+        // Allowlist.
         this.videoTitleWhiteFilter.setParam(
             GM_getValue(GM_KEYS.white.title.valueKey, []),
         )
@@ -123,8 +128,10 @@ class VideoFilterSpace implements IMainFilter {
         const timer = performance.now()
 
         // 提取元素
+        // Extract elements.
         let selector
         // 主页视频
+        // Profile home videos.
         if (/^\/\d+$/.test(location.pathname)) {
             selector =
                 '#page-index .small-item, ' +
@@ -132,12 +139,14 @@ class VideoFilterSpace implements IMainFilter {
                 '.section-wrap.lists-section .video-list__item'
         }
         // 投稿视频
+        // Uploaded videos.
         if (/^\/\d+\/(?:upload\/)?video$/.test(location.pathname)) {
             selector =
                 '#submit-video :is(.small-item,.list-item), ' +
                 '.video-list .upload-video-card'
         }
         // 旧版空间页 视频合集、视频系列
+        // Video collections and series on the old profile page.
         if (
             /^\/\d+\/channel\/(collectiondetail|seriesdetail)/.test(
                 location.pathname,
@@ -148,6 +157,7 @@ class VideoFilterSpace implements IMainFilter {
                 'li.small-item'
         }
         // 新版空间页 视频合集内视频
+        // Videos within a collection on the new profile page.
         if (/^\/\d+\/lists/.test(location.pathname)) {
             selector =
                 '.space-lists .video-list .video-list__item, ' +
@@ -181,6 +191,7 @@ class VideoFilterSpace implements IMainFilter {
         }
 
         // 构建黑白检测任务
+        // Build blocklist and allowlist checks.
         const blackPairs: SubFilterPair[] = []
         this.videoDurationFilter.isEnable &&
             blackPairs.push([this.videoDurationFilter, selectorFns.duration])
@@ -196,6 +207,7 @@ class VideoFilterSpace implements IMainFilter {
             forceBlackPairs.push([this.videoBvidFilter, selectorFns.bvid])
 
         // 检测
+        // Run checks.
         const blackIdxSet = await coreCheck(
             videos,
             true,
@@ -239,6 +251,7 @@ class VideoFilterSpace implements IMainFilter {
 
             new MutationObserver(() => {
                 this.checkFull() // 空间页始终全量check
+                // Always fully rescan the profile page.
             }).observe(this.target, { childList: true, subtree: true })
         })
     }
@@ -397,6 +410,7 @@ export const videoFilterSpaceGroups: Group[] = [
 ]
 
 // 右键菜单handler
+// Context menu handler.
 export const videoFilterSpaceHandler: ContextMenuTargetHandler = (
     target: HTMLElement,
 ): FilterContextMenu[] => {
@@ -412,7 +426,8 @@ export const videoFilterSpaceHandler: ContextMenuTargetHandler = (
             const bvid = matchBvid(url)
             if (bvid) {
                 menus.push({
-                    name: `屏蔽视频 ${bvid}`,
+                    name: '屏蔽视频 ',
+                    subject: bvid,
                     fn: async () => {
                         try {
                             mainFilter.videoBvidFilter.addParam(bvid)

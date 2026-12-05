@@ -45,7 +45,10 @@ import spaceStyle from './space/index.scss?style'
 import videoStyle from './video/index.scss?style'
 import watchlaterStyle from './watchlater/index.scss?style'
 
-/** 全部规则 */
+/**
+ * 全部规则
+ * All rules.
+ */
 export const rules: Rule[] = [
     {
         name: 'homepage',
@@ -141,7 +144,10 @@ export const rules: Rule[] = [
     },
 ]
 
-/** 载入css, 注入在html节点下, 需在head节点出现后(html节点可插入时)执行 */
+/**
+ * 载入css, 注入在html节点下, 需在head节点出现后(html节点可插入时)执行
+ * Inject CSS under html once head exists and html can receive children.
+ */
 export const loadRuleStyle = () => {
     for (const rule of rules) {
         if (rule.checkFn() && rule.style) {

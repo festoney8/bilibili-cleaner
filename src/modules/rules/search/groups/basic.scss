@@ -1,4 +1,5 @@
 // 顶栏 滚动页面后 不再吸附顶部
+// Unpin the navigation bar when scrolling
 html[hide-search-page-search-sticky-header] {
     .search-sticky-header {
         display: none !important;
@@ -6,6 +7,7 @@ html[hide-search-page-search-sticky-header] {
 }
 
 // 隐藏 搜索结果顶部 版权作品
+// Hide licensed titles above search results
 html[hide-search-page-bangumi-pgc-list] {
     .bangumi-pgc-list {
         display: none !important;
@@ -13,6 +15,7 @@ html[hide-search-page-bangumi-pgc-list] {
 }
 
 // 隐藏 搜索结果顶部 游戏、热搜
+// Hide games and trending topics above search results
 html[hide-search-page-activity-game-list] {
     .activity-game-list {
         display: none !important;
@@ -20,6 +23,7 @@ html[hide-search-page-activity-game-list] {
 }
 
 // 隐藏 广告
+// Hide ads
 html[hide-search-page-ad] {
     .video-list.row
         > div:has(
@@ -32,6 +36,7 @@ html[hide-search-page-ad] {
 }
 
 // 隐藏 直播
+// Hide live
 html[hide-search-page-live-room-result] {
     .video-list > div:has([href*='live.bilibili.com']) {
         display: none !important;
@@ -39,6 +44,7 @@ html[hide-search-page-live-room-result] {
 }
 
 // 隐藏 课堂
+// Hide courses
 html[hide-search-page-cheese-result] {
     .video-list > div:has(.bili-video-card__info--cheese) {
         display: none !important;
@@ -46,6 +52,7 @@ html[hide-search-page-cheese-result] {
 }
 
 // 隐藏 弹幕数量
+// Hide danmaku count
 html[hide-search-page-danmaku-count] {
     .bili-video-card
         .bili-video-card__stats--left
@@ -55,6 +62,7 @@ html[hide-search-page-danmaku-count] {
 }
 
 // 隐藏 视频日期
+// Hide video date
 html[hide-search-page-date] {
     .bili-video-card .bili-video-card__info--date {
         display: none !important;

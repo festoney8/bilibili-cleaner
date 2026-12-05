@@ -13,14 +13,16 @@
     >
         <div
             :class="[
-                'mt-1 h-10 w-10 cursor-pointer items-center justify-center',
+                'mt-1 min-h-10 max-w-20 min-w-10 cursor-pointer items-center justify-center',
                 'rounded-lg border transition-colors hover:border-none',
                 'hover:bg-[#00AEEC] hover:text-white',
                 // 主题
+                // Theme.
                 isDarkMode
                     ? 'border-[#2f3134] bg-[#242628]'
                     : 'border-gray-200 bg-white',
                 // 显示
+                // Visibility.
                 btn.defaultHidden && !isDragging
                     ? 'hidden group-hover:flex'
                     : 'flex',
@@ -29,19 +31,15 @@
             :key="index"
             @click="btn.click()"
         >
-            <div>
-                <p class="text-center text-[13px] leading-4 select-none">
-                    {{ btn.text.value.substring(0, 2) }}
-                </p>
-                <p class="text-center text-[13px] leading-4 select-none">
-                    {{ btn.text.value.substring(2, 4) }}
-                </p>
-            </div>
+            <span class="px-1 text-center text-[13px] leading-4 select-none">
+                {{ t(btn.text.value) }}
+            </span>
         </div>
     </div>
 </template>
 
 <script setup lang="ts">
+import { t } from '@src/i18n'
 import {
     isDarkMode,
     toggleDarkMode,
@@ -90,6 +88,7 @@ const maxPos = computed(() => {
 })
 
 // 功能按钮列表
+// Shortcut button list.
 const buttons: {
     text: Ref<string>
     defaultHidden: boolean
@@ -146,6 +145,7 @@ useDraggable(target, {
         btnPos.value.bottom = maxPos.value.y - pos.y
 
         // 限制拖拽范围
+        // Constrain dragging to the allowed area.
         cancelAnimationFrame(rAF)
         rAF = requestAnimationFrame(() => {
             if (btnPos.value.right < 0) {

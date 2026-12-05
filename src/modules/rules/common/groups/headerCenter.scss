@@ -1,4 +1,5 @@
 // 隐藏 搜索按钮
+// Hide search button
 html[common-hide-nav-search-btn] {
     #nav-searchform {
         padding: 0 4px !important;
@@ -9,6 +10,7 @@ html[common-hide-nav-search-btn] {
 }
 
 // 隐藏 推荐搜索
+// Hide suggested searches
 html[common-hide-nav-search-rcmd] {
     #nav-searchform .nav-search-input::placeholder {
         color: transparent;
@@ -18,6 +20,7 @@ html[common-hide-nav-search-rcmd] {
     }
 
     // 旧版header
+    // Old header.
     #internationalHeader #nav_searchform input::placeholder {
         color: transparent;
     }
@@ -27,18 +30,21 @@ html[common-hide-nav-search-rcmd] {
 }
 
 // 隐藏 搜索历史
+// Hide search history
 html[common-hide-nav-search-history] {
     .search-panel .history {
         display: none;
     }
 
     // 旧版header
+    // Old header.
     #internationalHeader .nav-search-box .history {
         display: none !important;
     }
 }
 
 // 隐藏 bilibili热搜
+// Hide trending searches
 html[common-hide-nav-search-trending] {
     .search-panel {
         padding: 13px 0 4px !important;
@@ -54,12 +60,14 @@ html[common-hide-nav-search-trending] {
     }
 
     // 旧版header
+    // Old header.
     #internationalHeader .nav-search-box .trending {
         display: none !important;
     }
 }
 
 // 搜索框 强制居中
+// Center the search box
 html[common-nav-search-middle-justify] {
     .bili-header {
         position: relative !important;

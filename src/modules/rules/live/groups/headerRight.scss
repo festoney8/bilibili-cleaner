@@ -1,4 +1,5 @@
 // 隐藏 头像
+// Hide avatar
 html[live-page-header-avatar] {
     #right-part .user-panel {
         display: none !important;
@@ -6,6 +7,7 @@ html[live-page-header-avatar] {
 }
 
 // 隐藏 关注
+// Hide following
 html[live-page-header-follow-panel] {
     #right-part .shortcut-item:has(.follow-panel-set) {
         display: none;
@@ -13,6 +15,7 @@ html[live-page-header-follow-panel] {
 }
 
 // 隐藏 平台服务
+// Hide platform services
 html[live-page-header-platform-service] {
     #right-part .platform-service-ctnr {
         display: none;
@@ -20,6 +23,7 @@ html[live-page-header-platform-service] {
 }
 
 // 隐藏 购买电池
+// Hide buy batteries
 html[live-page-header-recharge] {
     #right-part .shortcut-item:has(.item-icon-recharge) {
         display: none;
@@ -27,6 +31,7 @@ html[live-page-header-recharge] {
 }
 
 // 隐藏 下载客户端
+// Hide download app
 html[live-page-header-bili-download-panel] {
     #right-part
         .shortcut-item:has(.bili-download-panel, .item-icon-electronDownload) {
@@ -35,6 +40,7 @@ html[live-page-header-bili-download-panel] {
 }
 
 // 隐藏 我要开播
+// Hide start streaming
 html[live-page-header-go-live] {
     #right-part .shortcut-item:has(.download-panel-ctnr, .startlive-btn) {
         visibility: hidden;

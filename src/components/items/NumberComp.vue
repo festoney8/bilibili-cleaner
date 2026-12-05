@@ -1,6 +1,6 @@
 <template>
     <div class="my-1 flex items-center py-1 text-black">
-        <div>{{ name }}</div>
+        <div>{{ t(name) }}</div>
         <input
             type="number"
             :step="step"
@@ -13,7 +13,7 @@
                 'focus:border-gray-500 focus:invalid:border-red-500',
             ]"
         />
-        <div v-if="addonText" class="ml-2">{{ addonText }}</div>
+        <div v-if="addonText" class="ml-2">{{ t(addonText) }}</div>
     </div>
     <DescriptionComp
         class="pl-1"
@@ -23,6 +23,7 @@
 </template>
 
 <script setup lang="ts">
+import { t } from '@src/i18n'
 import { INumberItem } from '@src/types/item'
 import { logger } from '@src/utils/logger'
 import { GM_getValue, GM_setValue } from '$'
@@ -46,6 +47,7 @@ watchThrottled(
             }
 
             // 样式生效、失效
+            // Apply or remove the style.
             if (oldValue === item.disableValue) {
                 if (!item.noStyle) {
                     document.documentElement.setAttribute(

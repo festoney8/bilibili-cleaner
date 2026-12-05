@@ -1,4 +1,5 @@
 // 字幕颜色
+// Subtitle color
 html[video-page-subtitle-font-color] {
     .bpx-player-subtitle-panel-text {
         color: var(--video-page-subtitle-font-color) !important;
@@ -6,6 +7,7 @@ html[video-page-subtitle-font-color] {
 }
 
 // 字体设定
+// Font settings.
 html[video-page-subtitle-font-family] {
     .bpx-player-subtitle-panel-text {
         font-family: var(--video-page-subtitle-font-family) !important;
@@ -13,6 +15,7 @@ html[video-page-subtitle-font-family] {
 }
 
 // 字重设定
+// Font weight settings.
 html[video-page-subtitle-font-weight] {
     .bpx-player-subtitle-panel-text {
         font-weight: var(--video-page-subtitle-font-weight) !important;
@@ -20,6 +23,7 @@ html[video-page-subtitle-font-weight] {
 }
 
 // 描边颜色
+// Outline color
 html[video-page-subtitle-text-stroke-color] {
     .bpx-player-subtitle-panel-text {
         background: unset !important;
@@ -31,6 +35,7 @@ html[video-page-subtitle-text-stroke-color] {
 }
 
 // 描边宽度
+// Outline width.
 html[video-page-subtitle-text-stroke-width] {
     .bpx-player-container:where([data-screen='normal'], [data-screen='wide'])
         .bpx-player-subtitle-panel-text {

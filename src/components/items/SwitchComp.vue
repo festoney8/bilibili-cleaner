@@ -20,7 +20,7 @@
                         ]"
                     />
                 </Switch>
-                <p class="ml-2 flex-1">{{ name }}</p>
+                <p class="ml-2 flex-1">{{ t(name) }}</p>
             </SwitchLabel>
         </div>
     </SwitchGroup>
@@ -32,6 +32,7 @@
 </template>
 
 <script setup lang="ts">
+import { t } from '@src/i18n'
 import { ISwitchItem } from '@src/types/item'
 import { logger } from '@src/utils/logger'
 import { GM_getValue, GM_setValue } from '$'

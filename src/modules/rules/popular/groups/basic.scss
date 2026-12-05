@@ -1,10 +1,12 @@
 // 隐藏 横幅banner
+// Hide header banner
 html[homepage-hide-banner] {
     #biliMainHeader {
         min-height: unset !important;
         .bili-header {
             .bili-header__bar {
                 // 兼容顶栏不吸附，不得使用 important
+                // Avoid !important so the header can be unpinned.
                 position: fixed;
                 transition: unset !important;
                 background: var(--bg1, white) !important;
@@ -27,6 +29,7 @@ html[homepage-hide-banner] {
                     }
 
                     // 新版顶栏
+                    // New navigation bar.
                     .home-page-entry .trigger-icon {
                         color: #00aeec !important;
                     }
@@ -48,6 +51,7 @@ html[homepage-hide-banner] {
                     }
 
                     // 新版顶栏
+                    // New navigation bar.
                     .trigger-icon {
                         color: var(--text1, #18191c) !important;
                     }
@@ -74,11 +78,13 @@ html[homepage-hide-banner] {
             }
 
             // 新版顶栏，移除动画
+            // Remove animation from the new navigation bar.
             &.bili-header--slide-down .bili-header__bar {
                 animation: unset !important;
             }
 
             // 新版顶栏统一 Logo
+            // Use a consistent logo in the new navigation bar.
             .left-entry .home-page-entry svg.trigger-icon {
                 width: 60px !important;
                 height: auto !important;
@@ -86,6 +92,7 @@ html[homepage-hide-banner] {
                 background-color: var(--brand_blue) !important;
 
                 // 隐藏原始 path 并加 mask 伪装
+                // Hide the original path and use a mask to reproduce the logo.
                 mask: url('@images/bilibili-logo.svg?inline') center / contain
                     no-repeat;
                 path {
@@ -114,6 +121,7 @@ html[homepage-hide-banner] {
 }
 
 // 隐藏 滚动页面时 顶部吸附顶栏
+// Hide sticky navigation when scrolling
 html[homepage-hide-sticky-header] {
     .bili-header {
         .bili-header__bar {
@@ -146,6 +154,7 @@ html[homepage-hide-sticky-header] {
 }
 
 // 隐藏 tips
+// Hide tips
 html[popular-hide-tips] {
     .popular-list .popular-tips,
     .rank-container .rank-tips,
@@ -159,6 +168,7 @@ html[popular-hide-tips] {
 }
 
 // 隐藏 弹幕数
+// Hide danmaku count
 html[popular-hide-danmaku-count] {
     .popular-list .video-stat .like-text,
     .weekly-list .video-stat .like-text,

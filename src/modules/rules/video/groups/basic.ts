@@ -1,6 +1,6 @@
 import { Item } from '@src/types/item'
 import { GM_getValue } from '$'
-import { matchAvidBvid, matchBvid } from '@src/utils/tool'
+import { matchAvidBvid } from '@src/utils/tool'
 import URLHandlerInstance from '@src/utils/urlHandler'
 
 const originalBvids = new Map<string, string>()
@@ -133,15 +133,21 @@ export const videoBasicItems: Item[] = [
         description: ['点击分享按钮时，复制纯净链接'],
         noStyle: true,
         // 净化分享按钮写入剪贴板内容
+        // Clean the link written to the clipboard by Share.
         enableFn: async () => {
             // 监听shareBtn出现
+            // Wait for the Share button to appear.
             let counter = 0
             const id = setInterval(() => {
                 counter++
                 const shareBtn = document.getElementById('share-btn-outer')
                 if (shareBtn) {
                     // 新增click事件
+                    // Add a click handler.
                     // 若replace element, 会在切换视频后无法更新视频分享数量, 故直接新增click事件覆盖剪贴板
+                    // Replacing the element breaks the share count after
+                    // switching videos, so attach a click handler that
+                    // overwrites the clipboard.
                     shareBtn.addEventListener('click', () => {
                         let title = document.querySelector(
                             '.video-info-title .video-title, ' +
@@ -163,6 +169,7 @@ export const videoBasicItems: Item[] = [
                             title = `【${title}】`
                         }
                         // 匹配av号, BV号, 分P号
+                        // Match the AV ID, BV ID and part number.
                         const avbv = matchAvidBvid(location.href)
                         let domain = GM_getValue(
                             'video-page-simple-share-domain',

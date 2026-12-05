@@ -1,4 +1,5 @@
 // 隐藏 视频信息 弹幕数
+// Hide danmaku count in video details
 html[hide-space-page-video-card-danmaku-count] {
     .bili-video-card
         .bili-cover-card__stats
@@ -8,6 +9,7 @@ html[hide-space-page-video-card-danmaku-count] {
 }
 
 // 增大 视频信息 字号
+// Enlarge video information text
 html[increase-space-page-video-card-font-size] {
     .bili-cover-card {
         --bili-cover-card-stat-icon-size: 16px !important;
@@ -22,6 +24,7 @@ html[increase-space-page-video-card-font-size] {
 }
 
 // 隐藏 充电视频
+// Hide supporter-only videos
 html[hide-space-page-video-card-charge] {
     #app .home-section .items__item:has(.sic-BDC-battery_charge_simple_fill),
     .video-list .upload-video-card:has(.sic-BDC-battery_charge_simple_fill) {

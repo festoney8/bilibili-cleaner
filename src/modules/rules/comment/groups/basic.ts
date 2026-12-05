@@ -231,7 +231,10 @@ export const commentBasicItems: Item[] = [
                 .layer.center[style^="width: 66px"] {
                     display: none !important;
                 }
-                /* 统一头像大小 */
+                /*
+                 * 统一头像大小
+                 * Use a consistent avatar size.
+                 */
                 .layer.center {
                     width: 48px !important;
                     height: 48px !important;
@@ -406,9 +409,14 @@ export const commentBasicItems: Item[] = [
         defaultEnable: true,
         noStyle: true,
         enableFn: () => {
-            /* 借用more button的display样式，改为传透明度值 */
+            /*
+             * 借用more button的display样式，改为传透明度值
+             * Reuse the More button's display setting to pass an opacity
+             * value.
+             */
             shadow.addShadowStyle(
                 'bili-comment-renderer', // 一级评论
+                // Top-level comment.
                 'video-page-hide-root-reply-dislike-reply-btn',
                 `#body {
                     --bili-comment-hover-more-display: 0 !important;
@@ -419,6 +427,7 @@ export const commentBasicItems: Item[] = [
             )
             shadow.addShadowStyle(
                 'bili-comment-reply-renderer', // 二级评论
+                // Reply.
                 'video-page-hide-sub-reply-dislike-reply-btn',
                 `
                 #body {

@@ -1,6 +1,6 @@
 <template>
     <div class="mt-1 mb-0.5 flex items-center py-1 text-black">
-        <div>{{ name }}</div>
+        <div>{{ t(name) }}</div>
         <input
             type="text"
             v-model="currValue"
@@ -19,6 +19,7 @@
 </template>
 
 <script setup lang="ts">
+import { t } from '@src/i18n'
 import { IStringItem } from '@src/types/item'
 import { logger } from '@src/utils/logger'
 import { GM_getValue, GM_setValue } from '$'
@@ -35,6 +36,7 @@ watchThrottled(
     (newValue, oldValue) => {
         try {
             // 样式生效、失效
+            // Apply or remove the style.
             if (oldValue === item.disableValue) {
                 if (!item.noStyle) {
                     document.documentElement.setAttribute(

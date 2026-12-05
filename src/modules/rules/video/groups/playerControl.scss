@@ -1,4 +1,5 @@
 // 隐藏 上一个视频
+// Hide previous video
 html[video-page-hide-bpx-player-ctrl-prev] {
     .bpx-player-ctrl-prev {
         display: none !important;
@@ -6,6 +7,7 @@ html[video-page-hide-bpx-player-ctrl-prev] {
 }
 
 // 隐藏 播放/暂停
+// Hide play/pause
 html[video-page-hide-bpx-player-ctrl-play] {
     .bpx-player-ctrl-play {
         display: none !important;
@@ -13,6 +15,7 @@ html[video-page-hide-bpx-player-ctrl-play] {
 }
 
 // 隐藏 下一个视频
+// Hide next video
 html[video-page-hide-bpx-player-ctrl-next] {
     .bpx-player-ctrl-next {
         display: none !important;
@@ -20,6 +23,7 @@ html[video-page-hide-bpx-player-ctrl-next] {
 }
 
 // 隐藏 章节列表
+// Hide chapter list
 html[video-page-hide-bpx-player-ctrl-viewpoint] {
     .bpx-player-ctrl-viewpoint {
         display: none !important;
@@ -27,6 +31,7 @@ html[video-page-hide-bpx-player-ctrl-viewpoint] {
 }
 
 // 隐藏 Hi-Res无损
+// Hide Hi-Res lossless audio
 html[video-page-hide-bpx-player-ctrl-flac] {
     .bpx-player-ctrl-flac {
         display: none !important;
@@ -34,6 +39,7 @@ html[video-page-hide-bpx-player-ctrl-flac] {
 }
 
 // 隐藏 清晰度
+// Hide quality selector
 html[video-page-hide-bpx-player-ctrl-quality] {
     .bpx-player-ctrl-quality {
         display: none !important;
@@ -41,6 +47,7 @@ html[video-page-hide-bpx-player-ctrl-quality] {
 }
 
 // 隐藏 选集
+// Hide episode selector
 html[video-page-hide-bpx-player-ctrl-eplist] {
     .bpx-player-ctrl-eplist {
         display: none !important;
@@ -48,6 +55,7 @@ html[video-page-hide-bpx-player-ctrl-eplist] {
 }
 
 // 隐藏 倍速
+// Hide playback speed
 html[video-page-hide-bpx-player-ctrl-playbackrate] {
     .bpx-player-ctrl-playbackrate {
         display: none !important;
@@ -55,6 +63,7 @@ html[video-page-hide-bpx-player-ctrl-playbackrate] {
 }
 
 // 隐藏 字幕
+// Hide subtitles
 html[video-page-hide-bpx-player-ctrl-subtitle] {
     .bpx-player-ctrl-subtitle {
         display: none !important;
@@ -62,6 +71,7 @@ html[video-page-hide-bpx-player-ctrl-subtitle] {
 }
 
 // 隐藏 音量
+// Hide volume
 html[video-page-hide-bpx-player-ctrl-volume] {
     .bpx-player-ctrl-volume {
         display: none !important;
@@ -69,6 +79,7 @@ html[video-page-hide-bpx-player-ctrl-volume] {
 }
 
 // 隐藏 视频设置
+// Hide player settings
 html[video-page-hide-bpx-player-ctrl-setting] {
     .bpx-player-ctrl-setting {
         display: none !important;
@@ -76,6 +87,7 @@ html[video-page-hide-bpx-player-ctrl-setting] {
 }
 
 // 隐藏 画中画
+// Hide picture-in-picture
 html[video-page-hide-bpx-player-ctrl-pip] {
     .bpx-player-ctrl-pip {
         display: none !important;
@@ -83,6 +95,7 @@ html[video-page-hide-bpx-player-ctrl-pip] {
 }
 
 // 隐藏 宽屏
+// Hide widescreen
 html[video-page-hide-bpx-player-ctrl-wide] {
     .bpx-player-ctrl-wide {
         display: none !important;
@@ -90,6 +103,7 @@ html[video-page-hide-bpx-player-ctrl-wide] {
 }
 
 // 隐藏 网页全屏
+// Hide theater full screen
 html[video-page-hide-bpx-player-ctrl-web] {
     .bpx-player-ctrl-web {
         display: none !important;
@@ -97,6 +111,7 @@ html[video-page-hide-bpx-player-ctrl-web] {
 }
 
 // 隐藏 全屏
+// Hide full screen
 html[video-page-hide-bpx-player-ctrl-full] {
     .bpx-player-ctrl-full {
         display: none !important;
@@ -104,6 +119,7 @@ html[video-page-hide-bpx-player-ctrl-full] {
 }
 
 // 隐藏 高能进度条 图钉按钮
+// Hide highlight timeline pin
 html[video-page-hide-bpx-player-pbp-pin] {
     .bpx-player-pbp-pin {
         display: none !important;
@@ -111,6 +127,7 @@ html[video-page-hide-bpx-player-pbp-pin] {
 }
 
 // 隐藏 底边mini视频进度
+// Hide bottom mini progress bar
 html[video-page-hide-bpx-player-shadow-progress-area] {
     .bpx-player-shadow-progress-area {
         display: none !important;
@@ -121,6 +138,7 @@ html[video-page-hide-bpx-player-shadow-progress-area] {
 }
 
 // 全屏时 显示底边mini视频进度
+// Show mini progress bar in full screen
 html[video-page-show-bpx-player-shadow-progress-area-fullscreen] {
     #bilibili-player [data-screen='full'][data-ctrl-hidden='true'] {
         .bpx-player-shadow-progress-area {
@@ -131,6 +149,7 @@ html[video-page-show-bpx-player-shadow-progress-area-fullscreen] {
 }
 
 // 控制栏收起时 显示高能进度条
+// Show highlight timeline when controls are hidden
 html[video-page-show-bpx-player-pbp] {
     .bpx-player-pbp:not(.show) {
         opacity: 1 !important;

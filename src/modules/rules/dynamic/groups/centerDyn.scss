@@ -1,4 +1,5 @@
 // 隐藏 头像框
+// Hide avatar frames
 html[hide-dynamic-page-bili-dyn-avatar-pendent] {
     .bili-dyn-list .b-avatar__layers {
         .b-avatar__layer.center {
@@ -17,6 +18,7 @@ html[hide-dynamic-page-bili-dyn-avatar-pendent] {
 }
 
 // 隐藏 头像徽章
+// Hide avatar badges
 html[hide-dynamic-page-bili-dyn-avatar-icon] {
     .bili-dyn-list .b-avatar__layer:not(.center) {
         display: none !important;
@@ -24,6 +26,7 @@ html[hide-dynamic-page-bili-dyn-avatar-icon] {
 }
 
 // 隐藏 动态右侧饰品
+// Hide decorations on the right of posts
 html[hide-dynamic-page-bili-dyn-ornament] {
     .bili-dyn-ornament,
     .bili-dyn-item__ornament {
@@ -32,6 +35,7 @@ html[hide-dynamic-page-bili-dyn-ornament] {
 }
 
 // 隐藏 警告notice
+// Hide warning notices
 html[hide-dynamic-page-bili-dyn-dispute] {
     .bili-dyn-content__dispute {
         display: none !important;
@@ -39,6 +43,7 @@ html[hide-dynamic-page-bili-dyn-dispute] {
 }
 
 // 隐藏 官方话题Tag
+// Hide official topic tags
 html[hide-dynamic-page-bili-dyn-official-topic] {
     .bili-dyn-content__orig__topic,
     .bili-dyn-content__forw__topic {
@@ -47,6 +52,7 @@ html[hide-dynamic-page-bili-dyn-official-topic] {
 }
 
 // 禁用 普通话题#Tag#高亮
+// Disable highlighting for ordinary #topics#
 html[hide-dynamic-page-bili-dyn-text-topic] {
     .bili-rich-text-topic {
         color: inherit !important;
@@ -57,6 +63,7 @@ html[hide-dynamic-page-bili-dyn-text-topic] {
 }
 
 // 隐藏 动态精选互动 XXX赞了/XXX回复
+// Hide featured likes and replies on posts
 html[hide-dynamic-page-bili-dyn-item-interaction] {
     .bili-dyn-item__interaction {
         display: none !important;
@@ -64,6 +71,7 @@ html[hide-dynamic-page-bili-dyn-item-interaction] {
 }
 
 // 隐藏 视频预约/直播预约动态
+// Hide upcoming video and stream reminders
 html[hide-dynamic-page-bili-dyn-card-reserve] {
     .bili-dyn-list__item:has(.bili-dyn-card-reserve) {
         display: none !important;
@@ -71,6 +79,7 @@ html[hide-dynamic-page-bili-dyn-card-reserve] {
 }
 
 // 隐藏 带货动态
+// Hide shopping posts
 html[hide-dynamic-page-bili-dyn-card-goods] {
     .bili-dyn-list__item:has(.bili-dyn-card-goods),
     .bili-dyn-list__item:has(.bili-rich-text-module.goods),
@@ -80,6 +89,7 @@ html[hide-dynamic-page-bili-dyn-card-goods] {
 }
 
 // 隐藏 抽奖动态(含转发)
+// Hide giveaways, including reposts
 html[hide-dynamic-page-bili-dyn-lottery] {
     .bili-dyn-list__item:has([data-type='lottery']) {
         display: none !important;
@@ -87,6 +97,7 @@ html[hide-dynamic-page-bili-dyn-lottery] {
 }
 
 // 隐藏 转发的动态
+// Hide reposts
 html[hide-dynamic-page-bili-dyn-forward] {
     .bili-dyn-list__item:has(.bili-dyn-content__orig.reference) {
         display: none !important;
@@ -94,6 +105,7 @@ html[hide-dynamic-page-bili-dyn-forward] {
 }
 
 // 隐藏 投票动态
+// Hide poll posts
 html[hide-dynamic-page-bili-dyn-vote] {
     .bili-dyn-list__item:has(.bili-dyn-card-vote) {
         display: none !important;
@@ -101,6 +113,7 @@ html[hide-dynamic-page-bili-dyn-vote] {
 }
 
 // 隐藏 直播通知动态
+// Hide stream announcements
 html[hide-dynamic-page-bili-dyn-live] {
     .bili-dyn-list__item:has(.bili-dyn-card-live) {
         display: none !important;
@@ -108,6 +121,7 @@ html[hide-dynamic-page-bili-dyn-live] {
 }
 
 // 隐藏 充电动态/问答动态
+// Hide supporter and Q&A posts
 html[hide-dynamic-page-bili-dyn-blocked] {
     .bili-dyn-list__item:has(.dyn-blocked-mask, .bili-dyn-upower-common) {
         display: none !important;
@@ -115,6 +129,7 @@ html[hide-dynamic-page-bili-dyn-blocked] {
 }
 
 // 隐藏 全部充电视频(含已充电)
+// Hide all supporter videos, including unlocked videos
 html[hide-dynamic-page-bili-dyn-charge-video] {
     .bili-dyn-list__item:has(.bili-dyn-card-video__badge [src*='qcRJ6sJU91']) {
         display: none !important;
@@ -122,6 +137,7 @@ html[hide-dynamic-page-bili-dyn-charge-video] {
 }
 
 // 自动展开 动态文字内容
+// Expand post text automatically
 html[dynamic-page-unfold-dynamic-content] {
     .bili-dyn-list__item:not(:has(.dyn-card-opus__title)) .bili-rich-text {
         .bili-rich-text__content {

@@ -102,6 +102,7 @@ export const commonBasicItems: Item[] = [
         id: 'border-radius',
         name: '页面直角化，去除圆角',
         // 根据当前页面选定attribute name
+        // Select the attribute name for the current page.
         attrName: ((): string | undefined => {
             if (isPageDynamic()) {
                 return 'border-radius-dynamic'
@@ -153,12 +154,16 @@ export const commonBasicItems: Item[] = [
         noStyle: true,
         /**
          * URL净化，移除query string中的跟踪参数/无用参数
+         * Remove tracking and unused query parameters.
          * 净化掉vd_source参数会导致充电窗口载入失败
+         * Removing vd_source prevents the creator support window from loading.
          */
         enableFn: async () => {
             const cleanParams = (url: string): string => {
                 try {
                     // 直播域名各种iframe页面（天选、抽奖）和活动页特殊处理
+                    // Handle live-site iframes for draws and giveaways, and
+                    // event pages, separately.
                     if (
                         url.match(
                             /live\.bilibili\.com\/(p\/html|activity|blackboard)/,
@@ -167,6 +172,7 @@ export const commonBasicItems: Item[] = [
                         return url
                     }
                     // https://www.bilibili.com/pc/community/copyright 页面过滤
+                    // Filter the copyright community page.
                     if (url.match(/bilibili\.com\/pc\/community\/copyright/)) {
                         return url
                     }
@@ -277,6 +283,7 @@ export const commonBasicItems: Item[] = [
         enableFn: () => {
             const cleanLanguagePrefix = () => {
                 // 检查开关是否启用
+                // Check whether the toggle is enabled.
                 if (
                     !document.documentElement.hasAttribute(
                         'common-remove-url-language-prefix',
@@ -288,6 +295,7 @@ export const commonBasicItems: Item[] = [
                 const url = new URL(location.href)
 
                 // 仅处理主站和搜索页面
+                // Handle only the main site and search pages.
                 if (
                     url.hostname !== 'www.bilibili.com' &&
                     url.hostname !== 'search.bilibili.com'
@@ -296,36 +304,43 @@ export const commonBasicItems: Item[] = [
                 }
 
                 // 移除语言前缀
+                // Remove the language prefix.
                 const cleanPath =
                     url.pathname.replace(/^\/(?:en|zh-Hans)(?=\/|$)/, '') ||
                     '/'
 
                 // URL 无语言前缀
+                // The URL has no language prefix.
                 if (cleanPath === url.pathname) {
                     return
                 }
 
                 // 不修改番剧和影视页面的 URL
+                // Preserve series and film URLs.
                 if (cleanPath.startsWith('/bangumi/')) {
                     return
                 }
 
                 // 判断是否为首页或普通视频页
+                // Check whether this is Home or a standard video page.
                 const isMainPage =
                     url.hostname === 'www.bilibili.com' &&
                     (cleanPath === '/' || cleanPath.startsWith('/video/'))
 
                 // 判断是否为搜索页面
+                // Check whether this is a search page.
                 const isSearchPage =
                     url.hostname === 'search.bilibili.com' &&
                     (cleanPath === '/' || /^\/all\/?$/.test(cleanPath))
 
                 // 跳过其他页面
+                // Skip other pages.
                 if (!isMainPage && !isSearchPage) {
                     return
                 }
 
                 // 防止循环刷新
+                // Prevent reload loops.
                 const key =
                     'cleaner-language-attempt:' + cleanPath.replace(/\/$/, '')
 
@@ -339,6 +354,8 @@ export const commonBasicItems: Item[] = [
                     url.pathname = cleanPath
 
                     // 修改地址栏，保留浏览器历史状态
+                    // Update the address bar while preserving browser history
+                    // state.
                     History.prototype.replaceState.call(
                         history,
                         history.state,
@@ -354,6 +371,7 @@ export const commonBasicItems: Item[] = [
             }
 
             // 等待页面加载完成
+            // Wait for the page to finish loading.
             if (document.readyState === 'complete') {
                 cleanLanguagePrefix()
             } else {
@@ -365,6 +383,8 @@ export const commonBasicItems: Item[] = [
 
         disableFn: () => {
             // 清除尝试记录，允许下次启用时重新净化
+            // Clear the attempt record so cleanup can run again the next time
+            // it is enabled.
             Object.keys(sessionStorage)
                 .filter((key) => key.startsWith('cleaner-language-attempt:'))
                 .forEach((key) => sessionStorage.removeItem(key))

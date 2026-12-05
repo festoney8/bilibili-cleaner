@@ -1,4 +1,5 @@
 // 4 列布局
+// 4 columns
 html[watchlater-layout='4'] {
     main:not(.watchlater-list--vertical) .watchlater-list-container {
         grid-template-columns: repeat(4, 1fr) !important;
@@ -7,6 +8,7 @@ html[watchlater-layout='4'] {
 }
 
 // 5 列布局
+// 5 columns
 html[watchlater-layout='5'] {
     main:not(.watchlater-list--vertical) .watchlater-list-container {
         grid-template-columns: repeat(5, 1fr) !important;
@@ -15,6 +17,7 @@ html[watchlater-layout='5'] {
 }
 
 // 增大 视频信息字号
+// Enlarge video information text
 html[watchlater-increase-font-size] {
     .bili-video-card {
         --bili-video-card-title-padding-right: 0;
@@ -30,6 +33,7 @@ html[watchlater-increase-font-size] {
 }
 
 // 隐藏 新版反馈
+// Hide new design feedback
 html[watchlater-hide-feedback] {
     .right-side .feed_back {
         display: none !important;

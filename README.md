@@ -1,5 +1,5 @@
 <div align="center">
-<image src="./images/logo.png" height="100"></image>
+<img src="./images/cleaner-wordmark.svg" height="100" alt="bilibili-cleaner">
 <h1>bilibili 页面净化大师</h1>
 <a href="https://greasyfork.org/zh-CN/scripts/479861"><img alt="Greasyfork Version" src="https://img.shields.io/greasyfork/v/479861?style=flat-square"></a>
 <a href="https://greasyfork.org/zh-CN/scripts/479861"><img alt="Downloads Total" src="https://img.shields.io/greasyfork/dt/479861?style=flat-square"></a>
@@ -7,6 +7,8 @@
 <a href="https://greasyfork.org/zh-CN/scripts/479861"><img alt="Rating" src="https://img.shields.io/greasyfork/rating-count/479861?style=flat-square"></a>
 <br>
 <br>
+
+[简体中文](README.md) · [English](docs/i18n/README.en.md)
 
 [安装使用](#安装) / [功能介绍](#功能介绍) / [浏览器适配](#浏览器适配) / [净化效果](#净化效果对比) / [插件兼容](#与其他-bilibili-插件的兼容性) / [数据备份](#数据导入与导出)
 <br>
@@ -24,7 +26,6 @@
 
 - **动态过滤**：根据用户名、视频标题等筛选动态
 
-![](images/preview.png)
 
 ## 安装
 
@@ -34,13 +35,13 @@ Firefox 无需操作，Edge / Chrome 操作如下：
 
 1. 右键单击脚本管理器（暴力猴/篡改猴/脚本猫）
 2. 点击 "管理扩展程序"
-3. 若出现 "允许运行用户脚本" 选项，启用它
+3. 如果看到"允许运行用户脚本" 选项，打开这个选项开关
 4. 启用 "开发者模式"
 5. 重启浏览器
 
-![Edge](images/how-to-install-on-edge.png)
-
-![Chrome](images/how-to-install-on-chrome.png)
+<details><summary>展开图解</summary>
+![Chrome 和 Edge：打开扩展管理页并启用相应开关](images/install-guide.svg)
+</details>
 
 ### 版本选择
 
@@ -51,6 +52,22 @@ Firefox 无需操作，Edge / Chrome 操作如下：
 | Greasyfork   | [前往 Greasyfork 安装](https://greasyfork.org/zh-CN/scripts/479861)                                              | 稳定版                 |
 | Github       | [点击安装](https://raw.githubusercontent.com/festoney8/bilibili-cleaner/release/bilibili-cleaner.github.user.js) | 测试版                 |
 | JSDelivr CDN | [点击安装](https://cdn.jsdelivr.net/gh/festoney8/bilibili-cleaner@release/bilibili-cleaner.jsdelivr.user.js)     | 测试版，解决连接性问题 |
+
+## 净化效果对比
+
+<details><summary>展开查看</summary>
+
+![](images/screenshot-filter.webp)
+
+![](images/screenshot-video.webp)
+
+![](images/screenshot-homepage.webp)
+
+![](images/screenshot-dynamic.webp)
+
+![](images/screenshot-popular.webp)
+
+</details>
 
 ## 使用
 
@@ -69,7 +86,7 @@ Firefox 无需操作，Edge / Chrome 操作如下：
 > - **快捷按钮：** 显示在页面角落的快捷组件，需手动启用
 > - **夜间模式开关：** 快速切换日间、夜间模式
 
-![](images/usage.png)
+![在 B 站打开脚本管理器，选择菜单，再调整开关](images/usage-guide.svg)
 
 ## 功能介绍
 
@@ -113,22 +130,30 @@ Firefox 无需操作，Edge / Chrome 操作如下：
 - **屏蔽后，如果评论没有消失，很可能命中了白名单**
 
 ## 浏览器适配
-
-### Chrome / Edge 等 Chromium 内核浏览器
+<details>
+<summary>Chrome / Edge 等 Chromium 内核浏览器</summary>
 
 - **要求 Chromium 内核版本 >= 105**，内核版本过低会导致大量功能失效，如：无法净化顶栏
 
-### Firefox
+</details>
+
+<details>
+<summary>Firefox</summary>
 
 - **Firefox 103~120，开启高级设定**
     - 打开网址 [about:config](about:config)，若出现风险提示，点击「接受风险并继续」
     - 搜索 `layout.css.has-selector.enabled` ，将这一项的开关改为 `true`，并刷新网页
 - **Firefox >= 121，无需修改设定**
 
-### Safari
+</details>
+
+<details>
+<summary>Safari</summary>
 
 - 要求 Safari 版本 >= 15.4
 - 未测试功能可用性
+
+</details>
 
 ### 移动端
 
@@ -145,29 +170,10 @@ Firefox 无需操作，Edge / Chrome 操作如下：
 | Greasemonkey                                               | ❌️       | ❌️       | 未测试         |
 | Stay                                                       | ❌️       | ❌️       | 无法运行       |
 
-## 净化效果对比
-
-<details>
-<summary><b>展开查看</b></summary>
-
-![](images/screenshot-filter.webp)
-
-![](images/screenshot-video.webp)
-
-![](images/screenshot-homepage.webp)
-
-![](images/screenshot-dynamic.webp)
-
-![](images/screenshot-popular.webp)
-
-</details>
-
 ## 与其他 bilibili 插件的兼容性
-
+（点击每行的空白部分可展开）
 <details>
-<summary><b>展开查看</b></summary>
-
-### 1. 与 [Bilibili-Evolved](https://github.com/the1812/Bilibili-Evolved) 的兼容性
+<summary><a href="https://github.com/the1812/Bilibili-Evolved">Bilibili-Evolved</a></summary>
 
 - 绝大多数功能兼容，小部分功能重复，均不会产生崩坏
 
@@ -178,19 +184,31 @@ Firefox 无需操作，Edge / Chrome 操作如下：
 
 - **清爽首页、极简首页** 会接管首页布局，本脚本对其无效
 
-### 2. 与 [Bilibili-Gate](https://github.com/magicdawn/bilibili-gate) 的兼容性
+</details>
+
+<details>
+<summary><a href="https://github.com/magicdawn/bilibili-gate">Bilibili-Gate</a></summary>
 
 - **兼容**，Bilibili-Gate 自带 UP 主黑名单、标题关键词过滤，在首页无需使用本插件的过滤功能
 
-### 3. 与 [Bilibili 旧播放页](https://github.com/MotooriKashin/Bilibili-Old) 的兼容性
+</details>
+
+<details>
+<summary><a href="https://github.com/MotooriKashin/Bilibili-Old">Bilibili 旧播放页</a></summary>
 
 - **不兼容**，旧播放页脚本完全接管页面，使用该脚本时请在脚本管理器中关闭本净化脚本，以免造成干扰
 
-### 4. 与 [Pakku.js](https://github.com/xmcp/pakku.js) 的兼容性
+</details>
+
+<details>
+<summary><a href="https://github.com/xmcp/pakku.js">Pakku.js</a></summary>
 
 - **兼容**，推荐搭配使用
 
-### 5. 与 [BewlyBewly](https://github.com/hakadao/BewlyBewly) 的兼容性
+</details>
+
+<details>
+<summary><a href="https://github.com/hakadao/BewlyBewly">BewlyBewly</a></summary>
 
 - 不兼容 BewlyBewly 新版首页
 - 兼容 BewlyBewly 使用原版 B 站首页
@@ -199,42 +217,46 @@ Firefox 无需操作，Edge / Chrome 操作如下：
 
 ## 数据导入与导出
 
-- 更换电脑或浏览器时，需全选油猴插件内所有脚本，一并导出数据，在另一设备恢复
-- TamperMonkey 和 ViolentMonkey 插件的同步脚本功能只能同步代码，但不同步数据，同步数据请使用导入导出或云端备份功能
+1. 在原设备的 B 站页面打开脚本管理器，选择「导入或导出设置」，点击「导出 JSON 文件」。
+2. 将文件复制到目标设备，在该设备安装本脚本，打开同一菜单并点击「选择 JSON 文件」。
+3. 选中文件后，同名设置被覆盖，其余设置保留，页面自动刷新。普通脚本更新会保留本地设置；跨设备传输需要手动重复上述步骤。
+
+## 开发
 
 <details>
-<summary><b>导出数据</b></summary>
+<summary>分支</summary>
 
-![](images/how-to-export.png)
+- main 用于发布测试版和稳定版。
+- dev 用于开发，请向该分支提交 PR。
+- release 由 CI 管理，用于存储 GitHub 和 JSDelivr 的发布文件。
 
 </details>
-<details>
-<summary><b>导入数据</b></summary>
 
-![](images/how-to-import.png)
+<details>
+<summary>环境要求</summary>
+
+Node.js ≥ 24、pnpm ≥ 12，以及安装了 Tampermonkey 或 Violentmonkey 的新版 Chrome、Edge 或 Firefox。
 
 </details>
+
 <details>
-<summary><b>备份数据到云端</b></summary>
-<br>
+<summary>编译运行</summary>
 
-- 这一操作将备份 TamperMonkey 内所有脚本代码及其本地数据到云端
-- 点击 **显示备份** 按钮查看历史备份
-- ViolentMonkey 插件无这一功能，只支持备份到本地
-
-![](images/how-to-backup-to-cloud-drive.png)
+1. 克隆项目并运行 `pnpm i`。
+2. 运行 `pnpm dev`，在自动打开的浏览器中安装开发脚本。Vue 和 SCSS 支持热更新，修改 TypeScript 会刷新页面。
+3. 运行 `pnpm build`，在 `dist/` 查看构建产物。
 
 </details>
+
 <details>
-<summary><b>复制 JSON 数据</b></summary>
-<br>
+<summary>目录介绍</summary>
 
-- 可通过开启插件管理器的高级模式，复制脚本 JSON 数据，可用于保存或快速在另一设备导入
-- 请勿在未知后果的情况下编辑 JSON 数据
-
-![](images/how-to-edit-1.png)
-![](images/how-to-edit-2.png)
-![](images/how-to-edit-3.png)
+- `src/modules/` 管理页面净化规则和内容过滤器。
+- `src/components/` 提供可复用控件，`src/views/` 组合成面板和菜单。
+- `src/stores/` 保存共享界面状态，`src/composables/` 封装响应式逻辑。
+- `src/i18n/` 包含语言选择逻辑与翻译，`src/types/` 定义共享类型。
+- `src/utils/` 包含页面识别、设置存储和迁移等工具。
+- `images/` 保存界面素材和文档插图，`.github/workflows/` 定义 CI 流程，`dist/` 保存编译后的脚本。
 
 </details>
 
@@ -246,27 +268,3 @@ Firefox 无需操作，Edge / Chrome 操作如下：
 - [pinia](https://github.com/vuejs/pinia)
 - [tailwindcss](https://github.com/tailwindlabs/tailwindcss)
 - [headlessui](https://github.com/tailwindlabs/headlessui)
-
-## 开发
-
-<details>
-<summary><b>展开查看</b></summary>
-<br>
-
-- 分支介绍
-    - main 分支只用于发布测试版和稳定版
-    - dev 分支用于开发，可 PR 到本分支
-    - release 分支由 CI 管理，用于存储 Github/JSDelivr 源
-
-- 环境要求
-    - node.js >= 24
-    - pnpm >= 12
-    - 使用新版 Chrome / Edge / Firefox，安装 tampermonkey 或 violentmonkey
-
-- 编译运行
-    1. clone 项目，`pnpm i` 安装依赖
-    2. 使用 `pnpm dev` 进入 dev 模式，会自动打开浏览器安装开发用脚本（由 vite-plugin-monkey 控制）
-        - dev 模式下，修改 vue/scss 代码并保存时可实时生效，修改 typescript 会触发页面自动刷新
-    3. 使用 `pnpm build` 构建，产物在 `dist` 文件夹内
-
-</details>

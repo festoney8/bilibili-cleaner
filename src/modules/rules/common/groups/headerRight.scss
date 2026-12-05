@@ -5,7 +5,8 @@ html[common-hide-nav-avatar] {
     }
 
     // 新版顶栏
-    .right-entry__main .header-avatar-wrap {
+    .right-entry__main .header-avatar-wrap,
+    .right-entry__main .header-avatar-unlogin-wrap {
         display: none !important;
     }
 }
@@ -37,7 +38,8 @@ html[common-hide-nav-message] {
     }
 
     // 新版顶栏
-    .right-entry__main .message-entry {
+    .right-entry__main .message-entry,
+    .right-entry__main > .right-entry__item:has(> [data-idx='message']) {
         display: none !important;
     }
 }
@@ -68,7 +70,8 @@ html[common-hide-nav-dynamic] {
     }
 
     // 新版顶栏
-    .right-entry__main .dynamic-entry {
+    .right-entry__main .dynamic-entry,
+    .right-entry__main > .right-entry__item:has(> [data-idx='dynamic']) {
         display: none !important;
     }
 }
@@ -95,7 +98,8 @@ html[common-hide-nav-favorite] {
     }
 
     // 新版顶栏
-    .right-entry__main .favorite-entry {
+    .right-entry__main .favorite-entry,
+    .right-entry__main > .right-entry__item:has(> [data-idx='fav']) {
         display: none !important;
     }
 }
@@ -107,7 +111,8 @@ html[common-hide-nav-history] {
     }
 
     // 新版顶栏
-    .right-entry__main .history-entry {
+    .right-entry__main .history-entry,
+    .right-entry__main > .right-entry__item:has(> [data-idx='history']) {
         display: none !important;
     }
 }
@@ -119,7 +124,8 @@ html[common-hide-nav-member] {
     }
 
     // 新版顶栏
-    .right-entry__main .history-entry + .right-entry__item {
+    .right-entry__main .history-entry + .right-entry__item,
+    .right-entry__main > .right-entry__item:has(> [data-idx='creation']) {
         display: none !important;
     }
 }
@@ -127,16 +133,17 @@ html[common-hide-nav-member] {
 // 隐藏 投稿
 html[common-hide-nav-upload] {
     .right-entry li.right-entry-item--upload {
-        visibility: hidden !important;
+        display: none !important;
     }
 
-    // 番剧页占位
+    // 番剧页
     [class^='BiliHeaderV3_headerUploadEntry'] {
-        visibility: hidden !important;
+        display: none !important;
     }
 
     // 新版顶栏
-    .right-entry__main .upload-entry {
-        visibility: hidden !important;
+    .right-entry__main .upload-entry,
+    .right-entry__main > .right-entry__item:has(> [data-idx='upload']) {
+        display: none !important;
     }
 }

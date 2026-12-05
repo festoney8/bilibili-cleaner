@@ -42,8 +42,17 @@ function closeLoginPopupOnOutsideClick(event: MouseEvent) {
         return
     }
 
-    // Return if the user clicked inside the popup
-    if (event.composedPath().includes(popup)) {
+    // Return if the user clicked inside the login popup or CAPTCHA
+    if (
+        event.composedPath().includes(popup) ||
+        event
+            .composedPath()
+            .some(
+                (element) =>
+                    element instanceof Element &&
+                    element.classList.contains('geetest_box'),
+            )
+    ) {
         return
     }
 
@@ -65,6 +74,12 @@ function closeLoginPopupOnOutsideClick(event: MouseEvent) {
 }
 
 export const commonBasicItems: Item[] = [
+    {
+        type: 'switch',
+        id: 'hide-login-benefits-floatwindow',
+        name: '隐藏 登录权益浮窗',
+        defaultEnable: false,
+    },
     {
         type: 'switch',
         id: 'common-close-login-popup-on-outside-click',

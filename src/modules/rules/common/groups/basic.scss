@@ -1,3 +1,10 @@
+// 隐藏 登录权益浮窗
+html[hide-login-benefits-floatwindow] {
+    .login-tip {
+        display: none !important;
+    }
+}
+
 // 圆角化 动态页
 html[border-radius-dynamic] {
     #nav-searchform,

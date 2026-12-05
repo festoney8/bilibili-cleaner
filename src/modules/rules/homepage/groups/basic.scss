@@ -276,13 +276,6 @@ html[homepage-hide-sticky-subarea] {
     }
 }
 
-// 隐藏 登录权益浮窗
-html[hide-login-benefits-floatwindow] {
-    .login-tip {
-        display: none !important;
-    }
-}
-
 // 隐藏 顶部adblock提示
 html[homepage-hide-adblock-tips] {
     .adblock-tips {

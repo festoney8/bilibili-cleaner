@@ -82,12 +82,6 @@ export const homepageBasicItems: Item[] = [
     },
     {
         type: 'switch',
-        id: 'hide-login-benefits-floatwindow',
-        name: '隐藏 登录权益浮窗',
-        defaultEnable: false,
-    },
-    {
-        type: 'switch',
         id: 'homepage-hide-adblock-tips',
         name: '隐藏 顶部adblock提示',
         defaultEnable: true,

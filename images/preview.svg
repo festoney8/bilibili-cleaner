@@ -1,0 +1,332 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2513" height="805" viewBox="0 0 2513 805" role="img" aria-labelledby="preview-title preview-desc">
+  <title id="preview-title">bilibili 页面净化大师 — 功能预览</title>
+  <desc id="preview-desc">视频过滤、评论过滤、动态页功能分组、首页布局设置及全站通用导航设置的静态界面示意图。蓝色开关表示启用，灰色表示关闭。</desc>
+  <!-- Reconstructed from the supplied upstream preview PNG. Native text and vector shapes only. -->
+  <!-- Some obscured labels have been completed from the project translation catalog; unknown control values are omitted. -->
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Noto Sans SC", "WenQuanYi Micro Hei", sans-serif; }
+      .title { font-size: 24px; font-weight: 700; fill: #fff; }
+      .section-label { font-size: 20px; font-weight: 600; fill: #1f3a8a; }
+      .global-label { fill: #581c87; }
+      .label { font-size: 19px; fill: #18191c; }
+      .note { font-size: 16px; fill: #92400e; }
+      .edit-label { font-size: 16px; fill: #1f3a8a; }
+      .field-label { font-size: 16px; fill: #18191c; }
+    </style>
+  <defs>
+    <clipPath id="clip-video-filters"><rect width="481" height="767" rx="15"/></clipPath>
+    <clipPath id="clip-comment-filters"><rect width="481" height="767" rx="15"/></clipPath>
+    <clipPath id="clip-section-overview"><rect width="481" height="767" rx="15"/></clipPath>
+    <clipPath id="clip-homepage-settings"><rect width="481" height="767" rx="15"/></clipPath>
+    <clipPath id="clip-navigation-settings"><rect width="481" height="767" rx="15"/></clipPath>
+  </defs>
+  <rect width="2513" height="805" fill="#fff"/>
+  <!-- 视频过滤 -->
+  <g id="video-filters" transform="translate(18 19)">
+    <rect y="2" width="481" height="767" rx="15" fill="#e6e7e9"/>
+    <rect width="481" height="767" rx="15" fill="#fff"/>
+    <g clip-path="url(#clip-video-filters)">
+      <rect width="481" height="49" fill="#00aeec"/>
+      <text x="240.5" y="34" class="title" text-anchor="middle">视频过滤</text>
+      <path d="M446 14 L466 34 M466 14 L446 34" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+      <rect x="17" y="66" width="447" height="44" rx="11" fill="#e9f2fe"/>
+      <text x="37" y="95" class="section-label">时长过滤</text>
+      <path d="M422 86 l6 6 6 -6" fill="none" stroke="#0ea5e9" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="translate(35 128)">
+      <rect x="0" y="0" width="54" height="29" rx="15" fill="#00aeec"/>
+      <circle cx="39" cy="14.5" r="10" fill="#fff"/>
+      </g>
+      <text x="99" y="150" class="label">启用 时长过滤</text>
+      <text x="32" y="200" class="label">设定最低时长（0~300s）</text>
+      <rect x="17" y="237" width="447" height="44" rx="11" fill="#e9f2fe"/>
+      <text x="37" y="266" class="section-label">UP主过滤</text>
+      <path d="M422 257 l6 6 6 -6" fill="none" stroke="#0ea5e9" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="translate(35 299)">
+      <rect x="0" y="0" width="54" height="29" rx="15" fill="#00aeec"/>
+      <circle cx="39" cy="14.5" r="10" fill="#fff"/>
+      </g>
+      <text x="99" y="321" class="label">启用 UP主过滤 (右键单击UP主)</text>
+      <rect x="31" y="340" width="57" height="37" rx="9" fill="#fff" stroke="#d1d5db" stroke-width="1.5"/>
+      <text x="59.5" y="364" class="edit-label" text-anchor="middle">编辑</text>
+      <text x="98" y="366" class="label">编辑 UP主黑名单</text>
+      <circle cx="85" cy="399" r="2" fill="#92400e"/>
+      <text x="98" y="404" class="note">右键屏蔽的UP主会出现在首行</text>
+      <g transform="translate(35 423)">
+      <rect x="0" y="0" width="54" height="29" rx="15" fill="#00aeec"/>
+      <circle cx="39" cy="14.5" r="10" fill="#fff"/>
+      </g>
+      <text x="99" y="445" class="label">启用 UP主昵称关键词过滤</text>
+      <rect x="31" y="464" width="57" height="37" rx="9" fill="#fff" stroke="#d1d5db" stroke-width="1.5"/>
+      <text x="59.5" y="488" class="edit-label" text-anchor="middle">编辑</text>
+      <text x="98" y="490" class="label">编辑 UP主昵称关键词黑名单</text>
+      <rect x="17" y="521" width="447" height="44" rx="11" fill="#e9f2fe"/>
+      <text x="37" y="550" class="section-label">标题关键词过滤</text>
+      <path d="M422 541 l6 6 6 -6" fill="none" stroke="#0ea5e9" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="translate(35 582)">
+      <rect x="0" y="0" width="54" height="29" rx="15" fill="#00aeec"/>
+      <circle cx="39" cy="14.5" r="10" fill="#fff"/>
+      </g>
+      <text x="99" y="604" class="label">启用 标题关键词过滤</text>
+      <rect x="31" y="623" width="57" height="37" rx="9" fill="#fff" stroke="#d1d5db" stroke-width="1.5"/>
+      <text x="59.5" y="647" class="edit-label" text-anchor="middle">编辑</text>
+      <text x="98" y="649" class="label">编辑 标题关键词黑名单</text>
+      <rect x="17" y="680" width="447" height="44" rx="11" fill="#e9f2fe"/>
+      <text x="37" y="709" class="section-label">BV号过滤</text>
+      <path d="M422 700 l6 6 6 -6" fill="none" stroke="#0ea5e9" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <!-- 评论过滤 -->
+  <g id="comment-filters" transform="translate(517 19)">
+    <rect y="2" width="481" height="767" rx="15" fill="#e6e7e9"/>
+    <rect width="481" height="767" rx="15" fill="#fff"/>
+    <g clip-path="url(#clip-comment-filters)">
+      <rect width="481" height="49" fill="#00aeec"/>
+      <text x="240.5" y="34" class="title" text-anchor="middle">评论过滤</text>
+      <path d="M446 14 L466 34 M466 14 L446 34" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+      <rect x="17" y="66" width="447" height="44" rx="11" fill="#e9f2fe"/>
+      <text x="37" y="95" class="section-label">评论用户过滤</text>
+      <path d="M422 86 l6 6 6 -6" fill="none" stroke="#0ea5e9" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="translate(35 128)">
+      <rect x="0" y="0" width="54" height="29" rx="15" fill="#00aeec"/>
+      <circle cx="39" cy="14.5" r="10" fill="#fff"/>
+      </g>
+      <text x="99" y="150" class="label">启用 评论用户过滤 (右键单击用户名)</text>
+      <rect x="31" y="169" width="57" height="37" rx="9" fill="#fff" stroke="#d1d5db" stroke-width="1.5"/>
+      <text x="59.5" y="193" class="edit-label" text-anchor="middle">编辑</text>
+      <text x="98" y="195" class="label">编辑 评论用户黑名单</text>
+      <circle cx="85" cy="228" r="2" fill="#92400e"/>
+      <text x="98" y="233" class="note">本黑名单与UP主黑名单互不影响</text>
+      <circle cx="85" cy="257" r="2" fill="#92400e"/>
+      <text x="98" y="262" class="note">右键屏蔽的用户会出现在首行</text>
+      <rect x="17" y="292" width="447" height="44" rx="11" fill="#e9f2fe"/>
+      <text x="37" y="321" class="section-label">评论内容过滤</text>
+      <path d="M422 312 l6 6 6 -6" fill="none" stroke="#0ea5e9" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="translate(35 353)">
+      <rect x="0" y="0" width="54" height="29" rx="15" fill="#00aeec"/>
+      <circle cx="39" cy="14.5" r="10" fill="#fff"/>
+      </g>
+      <text x="99" y="375" class="label">启用 评论关键词过滤</text>
+      <rect x="31" y="394" width="57" height="37" rx="9" fill="#fff" stroke="#d1d5db" stroke-width="1.5"/>
+      <text x="59.5" y="418" class="edit-label" text-anchor="middle">编辑</text>
+      <text x="98" y="420" class="label">编辑 评论关键词黑名单</text>
+      <rect x="17" y="451" width="447" height="44" rx="11" fill="#e9f2fe"/>
+      <text x="37" y="480" class="section-label">按类型过滤</text>
+      <path d="M422 471 l6 6 6 -6" fill="none" stroke="#0ea5e9" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="translate(35 512)">
+      <rect x="0" y="0" width="54" height="29" rx="15" fill="#e5e7eb"/>
+      <circle cx="15" cy="14.5" r="10" fill="#fff"/>
+      </g>
+      <text x="99" y="534" class="label">过滤 召唤AI的评论</text>
+      <g transform="translate(35 554)">
+      <rect x="0" y="0" width="54" height="29" rx="15" fill="#00aeec"/>
+      <circle cx="39" cy="14.5" r="10" fill="#fff"/>
+      </g>
+      <text x="99" y="576" class="label">过滤 AI发布的评论</text>
+      <g transform="translate(35 596)">
+      <rect x="0" y="0" width="54" height="29" rx="15" fill="#e5e7eb"/>
+      <circle cx="15" cy="14.5" r="10" fill="#fff"/>
+      </g>
+      <text x="99" y="618" class="label">过滤 带货评论 (实验功能)</text>
+      <g transform="translate(35 638)">
+      <rect x="0" y="0" width="54" height="29" rx="15" fill="#e5e7eb"/>
+      <circle cx="15" cy="14.5" r="10" fill="#fff"/>
+      </g>
+      <text x="99" y="660" class="label">过滤 只含 @其他用户 的全部评论</text>
+      <g transform="translate(35 680)">
+      <rect x="0" y="0" width="54" height="29" rx="15" fill="#00aeec"/>
+      <circle cx="39" cy="14.5" r="10" fill="#fff"/>
+      </g>
+      <text x="99" y="702" class="label">过滤 包含 @其他用户 的全部评论</text>
+    </g>
+  </g>
+  <!-- bilibili 页面净化大师 -->
+  <g id="section-overview" transform="translate(1016 19)">
+    <rect y="2" width="481" height="767" rx="15" fill="#e6e7e9"/>
+    <rect width="481" height="767" rx="15" fill="#fff"/>
+    <g clip-path="url(#clip-section-overview)">
+      <rect width="481" height="49" fill="#00aeec"/>
+      <text x="240.5" y="34" class="title" text-anchor="middle">bilibili 页面净化大师</text>
+      <path d="M446 14 L466 34 M466 14 L446 34" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+      <rect x="17" y="66" width="447" height="44" rx="11" fill="#e9f2fe"/>
+      <text x="37" y="95" class="section-label">基本功能</text>
+      <path d="M422 86 l6 6 6 -6" fill="none" stroke="#0ea5e9" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="17" y="125" width="447" height="44" rx="11" fill="#e9f2fe"/>
+      <text x="37" y="154" class="section-label">左栏 个人信息/正在直播</text>
+      <path d="M422 145 l6 6 6 -6" fill="none" stroke="#0ea5e9" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="17" y="184" width="447" height="44" rx="11" fill="#e9f2fe"/>
+      <text x="37" y="213" class="section-label">右栏 热门话题</text>
+      <path d="M422 204 l6 6 6 -6" fill="none" stroke="#0ea5e9" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="17" y="243" width="447" height="44" rx="11" fill="#e9f2fe"/>
+      <text x="37" y="272" class="section-label">中栏 顶部功能</text>
+      <path d="M422 263 l6 6 6 -6" fill="none" stroke="#0ea5e9" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="17" y="302" width="447" height="44" rx="11" fill="#e9f2fe"/>
+      <text x="37" y="331" class="section-label">中栏 动态列表</text>
+      <path d="M422 322 l6 6 6 -6" fill="none" stroke="#0ea5e9" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="17" y="361" width="447" height="44" rx="11" fill="#e9f2fe"/>
+      <text x="37" y="390" class="section-label">动态宽度调节</text>
+      <path d="M422 381 l6 6 6 -6" fill="none" stroke="#0ea5e9" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="17" y="420" width="447" height="44" rx="11" fill="#e9f2fe"/>
+      <text x="37" y="449" class="section-label">页面右下角 小按钮</text>
+      <path d="M422 440 l6 6 6 -6" fill="none" stroke="#0ea5e9" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="17" y="479" width="447" height="44" rx="11" fill="#f8f1ff"/>
+      <text x="37" y="508" class="section-label global-label">全站通用 - 评论区</text>
+      <path d="M422 499 l6 6 6 -6" fill="none" stroke="#a855f7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="17" y="538" width="447" height="44" rx="11" fill="#f8f1ff"/>
+      <text x="37" y="567" class="section-label global-label">全站通用 - 基本功能</text>
+      <path d="M422 558 l6 6 6 -6" fill="none" stroke="#a855f7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="17" y="597" width="447" height="44" rx="11" fill="#f8f1ff"/>
+      <text x="37" y="626" class="section-label global-label">全站通用 - 顶栏 左侧</text>
+      <path d="M422 617 l6 6 6 -6" fill="none" stroke="#a855f7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="17" y="656" width="447" height="44" rx="11" fill="#f8f1ff"/>
+      <text x="37" y="685" class="section-label global-label">全站通用 - 顶栏 搜索框</text>
+      <path d="M422 676 l6 6 6 -6" fill="none" stroke="#a855f7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="17" y="715" width="447" height="44" rx="11" fill="#f8f1ff"/>
+      <text x="37" y="744" class="section-label global-label">全站通用 - 顶栏 右侧</text>
+      <path d="M422 735 l6 6 6 -6" fill="none" stroke="#a855f7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <!-- bilibili 页面净化大师 -->
+  <g id="homepage-settings" transform="translate(1515 19)">
+    <rect y="2" width="481" height="767" rx="15" fill="#e6e7e9"/>
+    <rect width="481" height="767" rx="15" fill="#fff"/>
+    <g clip-path="url(#clip-homepage-settings)">
+      <rect width="481" height="49" fill="#00aeec"/>
+      <text x="240.5" y="34" class="title" text-anchor="middle">bilibili 页面净化大师</text>
+      <path d="M446 14 L466 34 M466 14 L446 34" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+      <rect x="17" y="66" width="447" height="44" rx="11" fill="#e9f2fe"/>
+      <text x="37" y="95" class="section-label">基本功能</text>
+      <path d="M422 86 l6 6 6 -6" fill="none" stroke="#0ea5e9" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="translate(35 128)">
+      <rect x="0" y="0" width="54" height="29" rx="15" fill="#e5e7eb"/>
+      <circle cx="15" cy="14.5" r="10" fill="#fff"/>
+      </g>
+      <text x="99" y="150" class="label">隐藏 横幅banner</text>
+      <circle cx="85" cy="181" r="2" fill="#92400e"/>
+      <text x="98" y="186" class="note">同步生效：首页、分区页、热门页</text>
+      <g transform="translate(35 206)">
+      <rect x="0" y="0" width="54" height="29" rx="15" fill="#00aeec"/>
+      <circle cx="39" cy="14.5" r="10" fill="#fff"/>
+      </g>
+      <text x="99" y="228" class="label">隐藏 大图活动轮播</text>
+      <g transform="translate(35 248)">
+      <rect x="0" y="0" width="54" height="29" rx="15" fill="#e5e7eb"/>
+      <circle cx="15" cy="14.5" r="10" fill="#fff"/>
+      </g>
+      <text x="99" y="270" class="label">隐藏 整个分区栏</text>
+      <g transform="translate(35 290)">
+      <rect x="0" y="0" width="54" height="29" rx="15" fill="#00aeec"/>
+      <circle cx="39" cy="14.5" r="10" fill="#fff"/>
+      </g>
+      <text x="99" y="312" class="label">隐藏 滚动页面时 顶部吸附顶栏</text>
+      <g transform="translate(35 332)">
+      <rect x="0" y="0" width="54" height="29" rx="15" fill="#00aeec"/>
+      <circle cx="39" cy="14.5" r="10" fill="#fff"/>
+      </g>
+      <text x="99" y="354" class="label">隐藏 滚动页面时 顶部吸附分区栏</text>
+      <g transform="translate(35 374)">
+      <rect x="0" y="0" width="54" height="29" rx="15" fill="#00aeec"/>
+      <circle cx="39" cy="14.5" r="10" fill="#fff"/>
+      </g>
+      <text x="99" y="396" class="label">隐藏 顶部adblock提示</text>
+      <g transform="translate(35 416)">
+      <rect x="0" y="0" width="54" height="29" rx="15" fill="#e5e7eb"/>
+      <circle cx="15" cy="14.5" r="10" fill="#fff"/>
+      </g>
+      <text x="99" y="438" class="label">恢复 原始动态按钮</text>
+      <rect x="17" y="467" width="447" height="44" rx="11" fill="#e9f2fe"/>
+      <text x="37" y="496" class="section-label">页面布局</text>
+      <path d="M422 487 l6 6 6 -6" fill="none" stroke="#0ea5e9" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="552" class="label">修改 视频列表列数</text>
+      <rect x="284" y="525" width="145" height="40" rx="10" fill="#fff" stroke="#d1d5db" stroke-width="1.5"/>
+      <text x="300" y="551" class="field-label">5 列</text>
+      <path d="M405 542 l6 6 6 -6" fill="none" stroke="#00aeec" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="45" cy="587" r="2" fill="#92400e"/>
+      <text x="58" y="592" class="note">未启用时，B 站自动判断列数</text>
+      <text x="32" y="640" class="label">修改 页面两侧边距 (-1禁用)</text>
+      <rect x="17" y="677" width="447" height="44" rx="11" fill="#e9f2fe"/>
+      <text x="37" y="706" class="section-label">视频列表</text>
+      <path d="M422 697 l6 6 6 -6" fill="none" stroke="#0ea5e9" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <!-- bilibili 页面净化大师 -->
+  <g id="navigation-settings" transform="translate(2014 19)">
+    <rect y="2" width="481" height="767" rx="15" fill="#e6e7e9"/>
+    <rect width="481" height="767" rx="15" fill="#fff"/>
+    <g clip-path="url(#clip-navigation-settings)">
+      <rect width="481" height="49" fill="#00aeec"/>
+      <text x="240.5" y="34" class="title" text-anchor="middle">bilibili 页面净化大师</text>
+      <path d="M446 14 L466 34 M466 14 L446 34" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+      <g transform="translate(35 59)">
+      <rect x="0" y="0" width="54" height="29" rx="15" fill="#00aeec"/>
+      <circle cx="39" cy="14.5" r="10" fill="#fff"/>
+      </g>
+      <text x="99" y="81" class="label">隐藏 游戏中心弹出框</text>
+      <g transform="translate(35 101)">
+      <rect x="0" y="0" width="54" height="29" rx="15" fill="#00aeec"/>
+      <circle cx="39" cy="14.5" r="10" fill="#fff"/>
+      </g>
+      <text x="99" y="123" class="label">隐藏 漫画弹出框</text>
+      <rect x="17" y="152" width="447" height="44" rx="11" fill="#f8f1ff"/>
+      <text x="37" y="181" class="section-label global-label">全站通用 - 顶栏 搜索框</text>
+      <path d="M422 172 l6 6 6 -6" fill="none" stroke="#a855f7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="translate(35 214)">
+      <rect x="0" y="0" width="54" height="29" rx="15" fill="#00aeec"/>
+      <circle cx="39" cy="14.5" r="10" fill="#fff"/>
+      </g>
+      <text x="99" y="236" class="label">隐藏 推荐搜索</text>
+      <g transform="translate(35 256)">
+      <rect x="0" y="0" width="54" height="29" rx="15" fill="#e5e7eb"/>
+      <circle cx="15" cy="14.5" r="10" fill="#fff"/>
+      </g>
+      <text x="99" y="278" class="label">隐藏 搜索历史</text>
+      <g transform="translate(35 298)">
+      <rect x="0" y="0" width="54" height="29" rx="15" fill="#00aeec"/>
+      <circle cx="39" cy="14.5" r="10" fill="#fff"/>
+      </g>
+      <text x="99" y="320" class="label">隐藏 bilibili热搜</text>
+      <g transform="translate(35 340)">
+      <rect x="0" y="0" width="54" height="29" rx="15" fill="#00aeec"/>
+      <circle cx="39" cy="14.5" r="10" fill="#fff"/>
+      </g>
+      <text x="99" y="362" class="label">修复 搜索框居中</text>
+      <rect x="17" y="391" width="447" height="44" rx="11" fill="#f8f1ff"/>
+      <text x="37" y="420" class="section-label global-label">全站通用 - 顶栏 右侧</text>
+      <path d="M422 411 l6 6 6 -6" fill="none" stroke="#a855f7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="translate(35 452)">
+      <rect x="0" y="0" width="54" height="29" rx="15" fill="#00aeec"/>
+      <circle cx="39" cy="14.5" r="10" fill="#fff"/>
+      </g>
+      <text x="99" y="474" class="label">隐藏 头像</text>
+      <g transform="translate(35 494)">
+      <rect x="0" y="0" width="54" height="29" rx="15" fill="#00aeec"/>
+      <circle cx="39" cy="14.5" r="10" fill="#fff"/>
+      </g>
+      <text x="99" y="516" class="label">隐藏 大会员</text>
+      <g transform="translate(35 536)">
+      <rect x="0" y="0" width="54" height="29" rx="15" fill="#e5e7eb"/>
+      <circle cx="15" cy="14.5" r="10" fill="#fff"/>
+      </g>
+      <text x="99" y="558" class="label">隐藏 消息</text>
+      <g transform="translate(35 578)">
+      <rect x="0" y="0" width="54" height="29" rx="15" fill="#e5e7eb"/>
+      <circle cx="15" cy="14.5" r="10" fill="#fff"/>
+      </g>
+      <text x="99" y="600" class="label">隐藏 消息小红点</text>
+      <g transform="translate(35 620)">
+      <rect x="0" y="0" width="54" height="29" rx="15" fill="#e5e7eb"/>
+      <circle cx="15" cy="14.5" r="10" fill="#fff"/>
+      </g>
+      <text x="99" y="642" class="label">隐藏 动态</text>
+      <g transform="translate(35 662)">
+      <rect x="0" y="0" width="54" height="29" rx="15" fill="#00aeec"/>
+      <circle cx="39" cy="14.5" r="10" fill="#fff"/>
+      </g>
+      <text x="99" y="684" class="label">隐藏 动态小红点</text>
+      <g transform="translate(35 704)">
+      <rect x="0" y="0" width="54" height="29" rx="15" fill="#e5e7eb"/>
+      <circle cx="15" cy="14.5" r="10" fill="#fff"/>
+      </g>
+      <text x="99" y="726" class="label">隐藏 收藏</text>
+    </g>
+  </g>
+</svg>

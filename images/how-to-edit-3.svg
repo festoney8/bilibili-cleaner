@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1197" height="338" viewBox="0 0 1197 338" role="img" aria-labelledby="title desc">
+  <title id="title">查看脚本存储</title>
+  <desc id="desc">打开脚本编辑器的存储标签，查看 JSON 格式的脚本设置。</desc>
+  <style>
+    text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", Arial, sans-serif; fill: #202124; }
+    .mono { font-family: Consolas, "DejaVu Sans Mono", monospace; }
+  </style>
+  <rect x="0" y="0" width="1197" height="338" rx="0" fill="#fff"/>
+  <rect x="0" y="0" width="1197" height="10" rx="0" fill="#0b6900"/>
+  <rect x="0" y="10" width="1197" height="44" rx="0" fill="#080808"/>
+  <rect x="0" y="10" width="1197" height="44" rx="0" fill="#080808"/>
+  <rect x="540" y="21" width="337" height="33" rx="7" fill="#f7f7f7"/>
+  <rect x="540" y="43" width="337" height="11" rx="0" fill="#f7f7f7"/>
+  <text x="708.5" y="44" font-size="17" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="middle">编辑 - bilibili 页面净化大师 3.11.2  ×</text>
+  <rect x="880" y="21" width="42" height="33" rx="7" fill="#555"/>
+  <rect x="880" y="43" width="42" height="11" rx="0" fill="#555"/>
+  <text x="901.0" y="44" font-size="17" fill="white" style="fill:white" font-weight="400" text-anchor="middle">⊞</text>
+  <rect x="925" y="21" width="132" height="33" rx="7" fill="#555"/>
+  <rect x="925" y="43" width="132" height="11" rx="0" fill="#555"/>
+  <text x="991.0" y="44" font-size="17" fill="white" style="fill:white" font-weight="400" text-anchor="middle">已安装脚本</text>
+  <rect x="1060" y="21" width="78" height="33" rx="7" fill="#555"/>
+  <rect x="1060" y="43" width="78" height="11" rx="0" fill="#555"/>
+  <text x="1099.0" y="44" font-size="17" fill="white" style="fill:white" font-weight="400" text-anchor="middle">设置</text>
+  <rect x="1140" y="21" width="57" height="33" rx="7" fill="#555"/>
+  <rect x="1140" y="43" width="57" height="11" rx="0" fill="#555"/>
+  <text x="1168.5" y="44" font-size="17" fill="white" style="fill:white" font-weight="400" text-anchor="middle">删除</text>
+  <rect x="123" y="72" width="49" height="35.28" rx="4" fill="white" stroke="#00aeec" stroke-width="3"/>
+  <path d="M127 68 l5 5 M168 68 l-5 5" fill="none" stroke="#00aeec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="137.7" cy="93.48" r="2" fill="#00aeec"/>
+  <circle cx="157.3" cy="93.48" r="2" fill="#00aeec"/>
+  <text x="188" y="98" font-size="26" fill="#202124" style="fill:#202124" font-weight="700" text-anchor="start">bilibili 页面净化大师</text>
+  <text x="216" y="117" font-size="14" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">by festoney8</text>
+  <rect x="49" y="134" width="95" height="33" rx="7" fill="#919191"/>
+  <rect x="49" y="155" width="95" height="12" rx="0" fill="#919191"/>
+  <text x="96.5" y="158" font-size="19" fill="white" style="fill:white" font-weight="400" text-anchor="middle">编辑器</text>
+  <rect x="146" y="134" width="77" height="33" rx="7" fill="#919191"/>
+  <rect x="146" y="155" width="77" height="12" rx="0" fill="#919191"/>
+  <text x="184.5" y="158" font-size="19" fill="white" style="fill:white" font-weight="400" text-anchor="middle">设置</text>
+  <rect x="226" y="134" width="101" height="33" rx="7" fill="#eee"/>
+  <rect x="226" y="155" width="101" height="12" rx="0" fill="#eee"/>
+  <text x="276.5" y="158" font-size="19" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="middle">存储  ×</text>
+  <rect x="0" y="167" width="1197" height="6" rx="0" fill="#e8e8e8"/>
+  <text x="22" y="221" font-size="21" fill="#202124" style="fill:#202124" font-weight="700" text-anchor="start">存储</text>
+  <rect x="251" y="198" width="944" height="140" rx="0" fill="#ededed" stroke="#aaa" stroke-width="1"/>
+  <rect x="1176" y="220" width="17" height="21" rx="0" fill="#bfbfbf"/>
+  <path d="M1179 213 l5 -6 l5 6" fill="#aaa" stroke="#aaa" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="255" y="217" font-size="16" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start" class="mono">{</text>
+  <text x="291" y="235" font-size="15" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start" class="mono">"BILICLEANER_BILICLEANER_video-filter-side-btn": true,</text>
+  <text x="291" y="254" font-size="15" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start" class="mono">"BILICLEANER_activity-live-auto-jump": false,</text>
+  <text x="291" y="273" font-size="15" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start" class="mono">"BILICLEANER_auto-best-quality": false,</text>
+  <text x="291" y="292" font-size="15" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start" class="mono">"BILICLEANER_bangumi-page-hide-bpx-player-record-item-wrap": true,</text>
+  <text x="291" y="311" font-size="15" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start" class="mono">"BILICLEANER_bangumi-page-hide-bpx-player-top-follow": true,</text>
+  <text x="291" y="330" font-size="15" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start" class="mono">"BILICLEANER_bangumi-page-hide-eplist-badge": true,</text>
+  <g id="step-1">
+  <path d="M385.6 141.5 L334.7 152.9" fill="none" stroke="#e63920" stroke-width="5" stroke-linecap="round"/>
+  <path d="M321 156 L332.9 145.1 L336.4 160.7 Z" fill="#e63920" stroke="#e63920" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="410" cy="136" r="20" fill="#e63920"/>
+  <text x="410" y="144" font-size="23" fill="white" style="fill:white" font-weight="700" text-anchor="middle">1</text>
+  </g>
+</svg>

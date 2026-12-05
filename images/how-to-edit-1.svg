@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1813" height="401" viewBox="0 0 1813 401" role="img" aria-labelledby="title desc">
+  <title id="title">启用高级配置模式</title>
+  <desc id="desc">在设置标签的通用区，将配置模式选择为高级。</desc>
+  <style>
+    text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", Arial, sans-serif; fill: #202124; }
+    .mono { font-family: Consolas, "DejaVu Sans Mono", monospace; }
+  </style>
+  <rect x="0" y="0" width="1813" height="401" rx="0" fill="#fff"/>
+  <g id="tampermonkey-header">
+  <rect x="0" y="0" width="1813" height="72" rx="0" fill="#0b6900"/>
+  <rect x="35" y="10" width="51" height="51" rx="10" fill="white"/>
+  <circle cx="48.77" cy="47.23" r="10.200000000000001" fill="#0b6900"/>
+  <circle cx="72.22999999999999" cy="47.23" r="10.200000000000001" fill="#0b6900"/>
+  <text x="100" y="39" font-size="29" fill="white" style="fill:white" font-weight="700" text-anchor="start">Tampermonkey®</text>
+  <text x="347" y="41" font-size="14" fill="white" style="fill:white" font-weight="700" text-anchor="start">by Jan Biniok</text>
+  <text x="258" y="59" font-size="14" fill="white" style="fill:white" font-weight="400" text-anchor="start">v5.1.1</text>
+  <rect x="0" y="72" width="1813" height="45" rx="0" fill="#080808"/>
+  <rect x="1080" y="82" width="294" height="34" rx="7" fill="#555"/>
+  <rect x="1080" y="102" width="294" height="14" rx="0" fill="#555"/>
+  <text x="1227.0" y="105" font-size="18" fill="white" style="fill:white" font-weight="400" text-anchor="middle">编辑 - *油猴脚本调试器* 0.1  ×</text>
+  <rect x="1376" y="82" width="43" height="34" rx="7" fill="#555"/>
+  <rect x="1376" y="102" width="43" height="14" rx="0" fill="#555"/>
+  <rect x="1388.5" y="90" width="18" height="18" rx="2" fill="none" stroke="white" stroke-width="2"/>
+  <path d="M1392.5 99 L1402.5 99" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <path d="M1397.5 94 L1397.5 104" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <rect x="1421" y="82" width="132" height="34" rx="7" fill="#555"/>
+  <rect x="1421" y="102" width="132" height="14" rx="0" fill="#555"/>
+  <text x="1487.0" y="105" font-size="18" fill="white" style="fill:white" font-weight="400" text-anchor="middle">已安装脚本</text>
+  <rect x="1555" y="82" width="78" height="34" rx="7" fill="#f7f7f7"/>
+  <rect x="1555" y="102" width="78" height="14" rx="0" fill="#f7f7f7"/>
+  <text x="1594.0" y="105" font-size="18" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="middle">设置</text>
+  <rect x="1635" y="82" width="57" height="34" rx="7" fill="#555"/>
+  <rect x="1635" y="102" width="57" height="14" rx="0" fill="#555"/>
+  <path d="M1655.5 92 h16 M1658.5 92 v14 h10 v-14 M1660.5 89 h6" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1694" y="82" width="114" height="34" rx="7" fill="#555"/>
+  <rect x="1694" y="102" width="114" height="14" rx="0" fill="#555"/>
+  <text x="1751.0" y="105" font-size="18" fill="white" style="fill:white" font-weight="400" text-anchor="middle">实用工具</text>
+  </g>
+  <rect x="0" y="123" width="1813" height="278" rx="0" fill="white"/>
+  <text x="25" y="171" font-size="21" fill="#202124" style="fill:#202124" font-weight="700" text-anchor="start">通用</text>
+  <rect x="0" y="395" width="1813" height="6" rx="0" fill="#e9e9e9"/>
+  <text x="256" y="170" font-size="18" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">配置模式:</text>
+  <rect x="633" y="151" width="79" height="24" rx="3" fill="#fff" stroke="#9da3a8" stroke-width="1"/>
+  <text x="640" y="168.6" font-size="16" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">高级</text>
+  <path d="M695 160.0 l5 5 l5 -5" fill="none" stroke="#202124" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="726" y="169" font-size="17" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">?</text>
+  <text x="256" y="201" font-size="18" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">语言:</text>
+  <rect x="633" y="182" width="360" height="24" rx="3" fill="#fff" stroke="#9da3a8" stroke-width="1"/>
+  <text x="640" y="199.6" font-size="16" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">Chinese (Simplified) - 中文（简体中文）</text>
+  <path d="M976 191.0 l5 5 l5 -5" fill="none" stroke="#202124" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="256" y="215" width="14" height="14" rx="3" fill="#fff" stroke="#777" stroke-width="1"/>
+  <text x="276" y="229" font-size="17" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">自动刷新页面</text>
+  <rect x="256" y="240" width="14" height="14" rx="3" fill="#fff" stroke="#777" stroke-width="1"/>
+  <text x="276" y="254" font-size="17" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">匿名统计数据</text>
+  <rect x="256" y="265" width="14" height="14" rx="3" fill="#fff" stroke="#777" stroke-width="1"/>
+  <text x="276" y="279" font-size="17" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">调试脚本</text>
+  <rect x="256" y="290" width="14" height="14" rx="3" fill="#fff" stroke="#777" stroke-width="1"/>
+  <text x="276" y="304" font-size="17" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">显示修正后的源码</text>
+  <text x="256" y="333" font-size="18" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">日志记录级别:</text>
+  <rect x="633" y="313" width="63" height="24" rx="3" fill="#fff" stroke="#9da3a8" stroke-width="1"/>
+  <text x="640" y="330.6" font-size="16" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">错误</text>
+  <path d="M679 322.0 l5 5 l5 -5" fill="none" stroke="#202124" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="256" y="363" font-size="18" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">垃圾箱模式:</text>
+  <rect x="633" y="344" width="163" height="24" rx="3" fill="#fff" stroke="#9da3a8" stroke-width="1"/>
+  <text x="640" y="361.6" font-size="16" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">已启用</text>
+  <path d="M779 353.0 l5 5 l5 -5" fill="none" stroke="#202124" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <g id="step-1">
+  <path d="M1533.9 175.2 L1578.9 122.6" fill="none" stroke="#e63920" stroke-width="5" stroke-linecap="round"/>
+  <path d="M1588 112 L1585.0 127.8 L1572.8 117.4 Z" fill="#e63920" stroke="#e63920" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1517" cy="195" r="21" fill="#e63920"/>
+  <text x="1517" y="203" font-size="23" fill="white" style="fill:white" font-weight="700" text-anchor="middle">1</text>
+  </g>
+  <g id="step-2">
+  <path d="M526.0 168.8 L611.0 164.7" fill="none" stroke="#e63920" stroke-width="5" stroke-linecap="round"/>
+  <path d="M625 164 L611.4 172.7 L610.6 156.7 Z" fill="#e63920" stroke="#e63920" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="500" cy="170" r="21" fill="#e63920"/>
+  <text x="500" y="178" font-size="23" fill="white" style="fill:white" font-weight="700" text-anchor="middle">2</text>
+  </g>
+</svg>

@@ -9,13 +9,38 @@
 
 Customize the navigation bar, video lists, player and comment section. Filter recommendations by duration, creator, title or BV ID, comments by user, keyword, type or level, and activity posts by creator or video title.
 
+![Preview of video filters, comment filters and page layout settings](../../images/preview.svg)
+
 ## Install
 
-On Chrome or Edge, right-click your userscript manager and open **Manage extension**. Enable **Allow user scripts** if shown, enable **Developer mode** on the extensions page, then restart the browser. Firefox users can skip this step.
+### Allow userscripts to run
 
-![Open the extensions page and enable the required switches](../../images/install-guide.svg)
+Firefox users can skip to [Choose a release](#choose-a-release). On Chrome or Edge:
 
-Install the [stable release from Greasy Fork](https://greasyfork.org/scripts/479861) or the test release from [GitHub](https://raw.githubusercontent.com/festoney8/bilibili-cleaner/release/bilibili-cleaner.github.user.js) or [JSDelivr](https://cdn.jsdelivr.net/gh/festoney8/bilibili-cleaner@release/bilibili-cleaner.jsdelivr.user.js).
+1. Right-click the toolbar icon for your userscript manager (Tampermonkey, Violentmonkey, or ScriptCat).
+2. Select **Manage extension**.
+3. If you see **Allow user scripts**, turn it on.
+4. Enable **Developer mode** on the extensions page.
+5. Restart the browser.
+
+<details>
+<summary>Show illustrated instructions for Chrome and Edge</summary>
+
+![Chrome extension settings for running userscripts](../../images/how-to-install-on-chrome.svg)
+
+![Edge extension settings for running userscripts](../../images/how-to-install-on-edge.svg)
+
+</details>
+
+### Choose a release
+
+Check that your browser and userscript manager meet the [browser support requirements](#browser-support).
+
+| Source | Install | Release |
+| --- | --- | --- |
+| Greasy Fork | [Install from Greasy Fork](https://greasyfork.org/scripts/479861) | Stable |
+| GitHub | [Install from GitHub](https://raw.githubusercontent.com/festoney8/bilibili-cleaner/release/bilibili-cleaner.github.user.js) | Test |
+| jsDelivr CDN | [Install from jsDelivr](https://cdn.jsdelivr.net/gh/festoney8/bilibili-cleaner@release/bilibili-cleaner.jsdelivr.user.js) | Test, for when GitHub is hard to reach |
 
 ## Cleanup examples
 
@@ -130,6 +155,15 @@ Select the original Bilibili homepage in BewlyBewly for compatibility. Its redes
 Normal updates retain local settings. Repeat the transfer manually to copy later changes between devices.
 
 ![Export a JSON backup, transfer the file and import it on the destination device](../../images/transfer-guide.svg)
+
+<details>
+<summary>Backup and storage tools in the Tampermonkey dashboard</summary>
+
+[Export a backup](../../images/how-to-export.svg) · [Restore a backup](../../images/how-to-import.svg) · [Cloud backup](../../images/how-to-backup-to-cloud-drive.svg)
+
+[Enable advanced mode](../../images/how-to-edit-1.svg) → [Open the editor](../../images/how-to-edit-2.svg) → [View storage](../../images/how-to-edit-3.svg)
+
+</details>
 
 ## Development
 

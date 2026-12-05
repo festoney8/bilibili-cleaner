@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1792" height="863" viewBox="0 0 1792 863" role="img" aria-labelledby="title desc">
+  <title id="title">导入脚本备份</title>
+  <desc id="desc">实用工具 → 导入区域浏览 → 在下载目录选择 tampermonkey_scripts.zip。</desc>
+  <style>
+    text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", Arial, sans-serif; fill: #202124; }
+    .mono { font-family: Consolas, "DejaVu Sans Mono", monospace; }
+  </style>
+  <rect x="0" y="0" width="1792" height="863" rx="0" fill="#ededed"/>
+  <g id="tampermonkey-header">
+  <rect x="0" y="0" width="1792" height="72" rx="0" fill="#0b6900"/>
+  <rect x="35" y="10" width="51" height="51" rx="10" fill="white"/>
+  <circle cx="48.77" cy="47.23" r="10.200000000000001" fill="#0b6900"/>
+  <circle cx="72.22999999999999" cy="47.23" r="10.200000000000001" fill="#0b6900"/>
+  <text x="100" y="39" font-size="29" fill="white" style="fill:white" font-weight="700" text-anchor="start">Tampermonkey®</text>
+  <text x="347" y="41" font-size="14" fill="white" style="fill:white" font-weight="700" text-anchor="start">by Jan Biniok</text>
+  <text x="258" y="59" font-size="14" fill="white" style="fill:white" font-weight="400" text-anchor="start">v5.0.0</text>
+  <rect x="0" y="72" width="1792" height="45" rx="0" fill="#080808"/>
+  <rect x="1275" y="82" width="43" height="34" rx="7" fill="#555"/>
+  <rect x="1275" y="102" width="43" height="14" rx="0" fill="#555"/>
+  <rect x="1287.5" y="90" width="18" height="18" rx="2" fill="none" stroke="white" stroke-width="2"/>
+  <path d="M1291.5 99 L1301.5 99" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <path d="M1296.5 94 L1296.5 104" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <rect x="1320" y="82" width="132" height="34" rx="7" fill="#555"/>
+  <rect x="1320" y="102" width="132" height="14" rx="0" fill="#555"/>
+  <text x="1386.0" y="105" font-size="18" fill="white" style="fill:white" font-weight="400" text-anchor="middle">已安装脚本</text>
+  <rect x="1454" y="82" width="78" height="34" rx="7" fill="#555"/>
+  <rect x="1454" y="102" width="78" height="14" rx="0" fill="#555"/>
+  <text x="1493.0" y="105" font-size="18" fill="white" style="fill:white" font-weight="400" text-anchor="middle">设置</text>
+  <rect x="1534" y="82" width="57" height="34" rx="7" fill="#555"/>
+  <rect x="1534" y="102" width="57" height="14" rx="0" fill="#555"/>
+  <path d="M1554.5 92 h16 M1557.5 92 v14 h10 v-14 M1559.5 89 h6" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1593" y="82" width="114" height="34" rx="7" fill="#f7f7f7"/>
+  <rect x="1593" y="102" width="114" height="14" rx="0" fill="#f7f7f7"/>
+  <text x="1650.0" y="105" font-size="18" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="middle">实用工具</text>
+  <rect x="1709" y="82" width="78" height="34" rx="7" fill="#555"/>
+  <rect x="1709" y="102" width="78" height="14" rx="0" fill="#555"/>
+  <text x="1748.0" y="105" font-size="18" fill="white" style="fill:white" font-weight="400" text-anchor="middle">帮助</text>
+  </g>
+  <rect x="0" y="123" width="1792" height="105" rx="0" fill="white"/>
+  <text x="25" y="171" font-size="21" fill="#202124" style="fill:#202124" font-weight="700" text-anchor="start">通用</text>
+  <rect x="0" y="222" width="1792" height="6" rx="0" fill="#e9e9e9"/>
+  <rect x="0" y="228" width="1792" height="117" rx="0" fill="white"/>
+  <text x="25" y="276" font-size="21" fill="#202124" style="fill:#202124" font-weight="700" text-anchor="start">云</text>
+  <rect x="0" y="339" width="1792" height="6" rx="0" fill="#e9e9e9"/>
+  <rect x="0" y="345" width="1792" height="99" rx="0" fill="white"/>
+  <text x="25" y="393" font-size="21" fill="#202124" style="fill:#202124" font-weight="700" text-anchor="start">导入</text>
+  <rect x="0" y="438" width="1792" height="6" rx="0" fill="#e9e9e9"/>
+  <rect x="0" y="444" width="1792" height="99" rx="0" fill="white"/>
+  <text x="25" y="492" font-size="21" fill="#202124" style="fill:#202124" font-weight="700" text-anchor="start">压缩包</text>
+  <rect x="0" y="537" width="1792" height="6" rx="0" fill="#e9e9e9"/>
+  <rect x="0" y="543" width="1792" height="99" rx="0" fill="white"/>
+  <text x="25" y="591" font-size="21" fill="#202124" style="fill:#202124" font-weight="700" text-anchor="start">文件</text>
+  <rect x="0" y="636" width="1792" height="6" rx="0" fill="#e9e9e9"/>
+  <rect x="0" y="642" width="1792" height="94" rx="0" fill="white"/>
+  <text x="25" y="690" font-size="21" fill="#202124" style="fill:#202124" font-weight="700" text-anchor="start">从 URL 安装</text>
+  <rect x="0" y="730" width="1792" height="6" rx="0" fill="#e9e9e9"/>
+  <rect x="240" y="139" width="15" height="15" rx="3" fill="#1967d2" stroke="#1967d2" stroke-width="1"/>
+  <path d="M243 147 l3 3 l6 -7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="259" y="152" font-size="16" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">包含脚本存储</text>
+  <rect x="240" y="160" width="15" height="15" rx="3" fill="#fff" stroke="#777" stroke-width="1"/>
+  <text x="259" y="173" font-size="16" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">包含篡改猴设置</text>
+  <rect x="240" y="181" width="15" height="15" rx="3" fill="#1967d2" stroke="#1967d2" stroke-width="1"/>
+  <path d="M243 189 l3 3 l6 -7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="259" y="194" font-size="16" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">包含外部脚本资源</text>
+  <text x="237" y="271" font-size="17" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">类型:</text>
+  <rect x="589" y="254" width="122" height="24" rx="3" fill="#fff" stroke="#9da3a8" stroke-width="1"/>
+  <text x="596" y="271.25" font-size="15" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">Google Drive</text>
+  <path d="M694 263.0 l5 5 l5 -5" fill="none" stroke="#202124" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="240" y="283" width="43" height="31" rx="4" fill="#f4f4f4" stroke="#aeb3b8" stroke-width="1"/>
+  <text x="261.5" y="304.1" font-size="16" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="middle">导出</text>
+  <rect x="289" y="283" width="74" height="31" rx="4" fill="#f4f4f4" stroke="#aeb3b8" stroke-width="1"/>
+  <text x="326.0" y="304.1" font-size="16" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="middle">显示备份</text>
+  <rect x="369" y="283" width="106" height="31" rx="4" fill="#f4f4f4" stroke="#aeb3b8" stroke-width="1"/>
+  <text x="422.0" y="304.1" font-size="16" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="middle">撤销访问令牌</text>
+  <rect x="240" y="372" width="56" height="26" rx="4" fill="#f4f4f4" stroke="#aeb3b8" stroke-width="1"/>
+  <text x="268.0" y="390.25" font-size="15" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="middle">浏览…</text>
+  <text x="303" y="392" font-size="16" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">未选择文件。</text>
+  <rect x="240" y="471" width="43" height="30" rx="4" fill="#f4f4f4" stroke="#aeb3b8" stroke-width="1"/>
+  <text x="261.5" y="491.6" font-size="16" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="middle">导出</text>
+  <rect x="240" y="570" width="43" height="30" rx="4" fill="#f4f4f4" stroke="#aeb3b8" stroke-width="1"/>
+  <text x="261.5" y="590.6" font-size="16" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="middle">导出</text>
+  <rect x="240" y="673" width="473" height="22" rx="0" fill="#eee" stroke="#aaa" stroke-width="1"/>
+  <rect x="718" y="668" width="44" height="32" rx="4" fill="#f4f4f4" stroke="#aeb3b8" stroke-width="1"/>
+  <text x="740.0" y="689.6" font-size="16" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="middle">安装</text>
+  <g id="file-picker">
+  <rect x="863" y="287" width="880" height="551" rx="10" fill="#f5f5f5" stroke="#bcbcbc" stroke-width="2"/>
+  <rect x="864" y="288" width="878" height="34" rx="8" fill="#eef1f6"/>
+  <text x="883" y="310" font-size="16" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">文件上传</text>
+  <text x="1714" y="310" font-size="21" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">×</text>
+  <rect x="879" y="331" width="604" height="40" rx="3" fill="white" stroke="#ddd" stroke-width="1"/>
+  <text x="890" y="357" font-size="16" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">←   →   ↑     下载  ›</text>
+  <rect x="1495" y="331" width="235" height="40" rx="3" fill="white" stroke="#ddd" stroke-width="1"/>
+  <text x="1506" y="357" font-size="16" fill="#777" style="fill:#777" font-weight="400" text-anchor="start">在 下载 中搜索</text>
+  <text x="884" y="407" font-size="15" fill="#526780" style="fill:#526780" font-weight="400" text-anchor="start">组织  ⌄     新建文件夹</text>
+  <rect x="866" y="419" width="164" height="324" rx="0" fill="white"/>
+  <rect x="1045" y="419" width="687" height="324" rx="0" fill="white"/>
+  <path d="M1033 419 L1033 743" fill="none" stroke="#d4d7da" stroke-width="1" stroke-linecap="round"/>
+  <text x="893" y="434" font-size="16" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">主文件夹</text>
+  <text x="893" y="466" font-size="16" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">桌面</text>
+  <rect x="867" y="477" width="162" height="30" rx="3" fill="#ddd"/>
+  <text x="893" y="498" font-size="16" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">下载</text>
+  <text x="893" y="530" font-size="16" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">资料</text>
+  <text x="893" y="562" font-size="16" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">图片</text>
+  <text x="893" y="594" font-size="16" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">音乐</text>
+  <text x="1069" y="440" font-size="15" fill="#657287" style="fill:#657287" font-weight="400" text-anchor="start">名称</text>
+  <text x="1374" y="440" font-size="15" fill="#657287" style="fill:#657287" font-weight="400" text-anchor="start">修改日期</text>
+  <text x="1542" y="440" font-size="15" fill="#657287" style="fill:#657287" font-weight="400" text-anchor="start">类型</text>
+  <text x="1680" y="440" font-size="15" fill="#657287" style="fill:#657287" font-weight="400" text-anchor="start">大小</text>
+  <text x="1069" y="474" font-size="15" fill="#657287" style="fill:#657287" font-weight="400" text-anchor="start">⌄ 今天</text>
+  <rect x="1067" y="484" width="655" height="27" rx="0" fill="#cde6ff" stroke="#9ac8f7" stroke-width="1"/>
+  <text x="1076" y="503" font-size="16" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">tampermonkey_scripts.zip</text>
+  <text x="1374" y="503" font-size="14" fill="#667" style="fill:#667" font-weight="400" text-anchor="start">2023/12/20 6:00</text>
+  <text x="1542" y="503" font-size="14" fill="#667" style="fill:#667" font-weight="400" text-anchor="start">ZIP 文件</text>
+  <rect x="1069" y="732" width="584" height="6" rx="3" fill="#9b9b9b"/>
+  <text x="1019" y="779" font-size="15" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">文件名(N):</text>
+  <rect x="1094" y="760" width="394" height="27" rx="3" fill="#fff" stroke="#9da3a8" stroke-width="1"/>
+  <text x="1101" y="778.75" font-size="15" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">tampermonkey_scripts.zip</text>
+  <path d="M1471 770.5 l5 5 l5 -5" fill="none" stroke="#202124" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1503" y="760" width="217" height="27" rx="3" fill="#fff" stroke="#9da3a8" stroke-width="1"/>
+  <text x="1510" y="778.75" font-size="15" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">所有文件 (*.*)</text>
+  <path d="M1703 770.5 l5 5 l5 -5" fill="none" stroke="#202124" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1503" y="794" width="100" height="30" rx="4" fill="#fff" stroke="#aeb3b8" stroke-width="1"/>
+  <text x="1553.0" y="814.25" font-size="15" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="middle">打开(O)</text>
+  <rect x="1503" y="794" width="100" height="30" rx="4" fill="none" stroke="#0078d4" stroke-width="1.5"/>
+  <rect x="1620" y="794" width="100" height="30" rx="4" fill="#fff" stroke="#aeb3b8" stroke-width="1"/>
+  <text x="1670.0" y="814.25" font-size="15" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="middle">取消</text>
+  </g>
+  <g id="step-1">
+  <path d="M1639.4 190.0 L1638.2 124.0" fill="none" stroke="#e63920" stroke-width="5" stroke-linecap="round"/>
+  <path d="M1638 110 L1646.2 123.9 L1630.2 124.1 Z" fill="#e63920" stroke="#e63920" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1640" cy="224" r="29" fill="#e63920"/>
+  <text x="1640" y="232" font-size="23" fill="white" style="fill:white" font-weight="700" text-anchor="middle">1</text>
+  </g>
+  <g id="step-2">
+  <path d="M481.0 388.4 L311.0 385.3" fill="none" stroke="#e63920" stroke-width="5" stroke-linecap="round"/>
+  <path d="M297 385 L311.1 377.3 L310.8 393.3 Z" fill="#e63920" stroke="#e63920" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="512" cy="389" r="26" fill="#e63920"/>
+  <text x="512" y="397" font-size="23" fill="white" style="fill:white" font-weight="700" text-anchor="middle">2</text>
+  </g>
+  <g id="step-3">
+  <path d="M1237.8 571.1 L1224.7 523.5" fill="none" stroke="#e63920" stroke-width="5" stroke-linecap="round"/>
+  <path d="M1221 510 L1232.4 521.4 L1217.0 525.6 Z" fill="#e63920" stroke="#e63920" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1246" cy="601" r="26" fill="#e63920"/>
+  <text x="1246" y="609" font-size="23" fill="white" style="fill:white" font-weight="700" text-anchor="middle">3</text>
+  </g>
+</svg>

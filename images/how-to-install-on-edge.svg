@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1649" height="927" viewBox="0 0 1649 927" role="img" aria-labelledby="title desc">
+  <title id="title">Edge 安装设置</title>
+  <desc id="desc">打开篡改猴扩展菜单，管理扩展，允许用户脚本，并启用开发者模式。位置按原始截图重绘。</desc>
+  <style>
+    text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", Arial, sans-serif; fill: #202124; }
+    .mono { font-family: Consolas, "DejaVu Sans Mono", monospace; }
+  </style>
+  <rect x="0" y="0" width="1649" height="927" rx="0" fill="white"/>
+  <rect x="0" y="0" width="1649" height="92" rx="0" fill="#e3e3e3"/>
+  <rect x="8" y="5" width="290" height="36" rx="8" fill="white"/>
+  <text x="22" y="28" font-size="17" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">扩展</text>
+  <text x="275" y="28" font-size="20" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">×</text>
+  <text x="315" y="28" font-size="22" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">+</text>
+  <rect x="83" y="48" width="1252" height="35" rx="18" fill="white" stroke="#aaa" stroke-width="1"/>
+  <text x="16" y="72" font-size="23" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">←</text>
+  <text x="50" y="72" font-size="23" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">⟳</text>
+  <text x="105" y="71" font-size="17" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">edge://extensions/?id=…</text>
+  <rect x="1349" y="52" width="26" height="26" rx="10" fill="#151515"/>
+  <circle cx="1356.02" cy="70.98" r="5.2" fill="white"/>
+  <circle cx="1367.98" cy="70.98" r="5.2" fill="white"/>
+  <text x="1618" y="73" font-size="24" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">…</text>
+  <g id="extension-settings">
+  <rect x="5" y="87" width="1639" height="837" rx="8" fill="white" stroke="#ddd" stroke-width="1"/>
+  <path d="M405 87 L405 924" fill="none" stroke="#ddd" stroke-width="1" stroke-linecap="round"/>
+  <text x="51" y="173" font-size="34" fill="#202124" style="fill:#202124" font-weight="700" text-anchor="start">扩展</text>
+  <rect x="52" y="208" width="305" height="37" rx="11" fill="#f0f0f0" stroke="#ddd" stroke-width="1"/>
+  <text x="66" y="233" font-size="17" fill="#555" style="fill:#555" font-weight="400" text-anchor="start">搜索已安装的扩展</text>
+  <rect x="52" y="260" width="305" height="38" rx="11" fill="#e8e8e8"/>
+  <text x="65" y="286" font-size="18" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">我的扩展</text>
+  <text x="65" y="328" font-size="18" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">键盘快捷方式</text>
+  <path d="M52 350 L357 350" fill="none" stroke="#d4d7da" stroke-width="1" stroke-linecap="round"/>
+  <text x="58" y="387" font-size="17" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">获取 Microsoft Edge 扩展 ↗</text>
+  <text x="65" y="785" font-size="18" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">开发人员模式</text>
+  <rect x="300" y="767" width="43" height="24" rx="12.0" fill="#2ca84e"/>
+  <circle cx="331.0" cy="779.0" r="9.0" fill="white"/>
+  <text x="67" y="840" font-size="16" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">由你的组织管理</text>
+  <text x="67" y="872" font-size="16" fill="#666" style="fill:#666" font-weight="400" text-anchor="start">某些设置可能已禁用。</text>
+  <text x="425" y="157" font-size="25" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">‹</text>
+  <text x="454" y="159" font-size="25" fill="#202124" style="fill:#202124" font-weight="700" text-anchor="start">已安装的扩展 / 篡改猴</text>
+  <rect x="453" y="189" width="961" height="738" rx="24" fill="white" stroke="#ddd" stroke-width="1"/>
+  <rect x="482" y="225" width="42" height="42" rx="10" fill="#151515"/>
+  <circle cx="493.34" cy="255.66" r="8.4" fill="white"/>
+  <circle cx="512.66" cy="255.66" r="8.4" fill="white"/>
+  <text x="535" y="242" font-size="18" fill="#202124" style="fill:#202124" font-weight="700" text-anchor="start">篡改猴</text>
+  <text x="535" y="265" font-size="16" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">大小 5.4 MB   版本 5.5.0</text>
+  <rect x="1341" y="223" width="43" height="24" rx="12.0" fill="#2ca84e"/>
+  <circle cx="1372.0" cy="235.0" r="9.0" fill="white"/>
+  <text x="482" y="330" font-size="19" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">描述</text>
+  <text x="482" y="356" font-size="16" fill="#4c4c4c" style="fill:#4c4c4c" font-weight="400" text-anchor="start">使用用户脚本自由地改变网络</text>
+  <text x="482" y="423" font-size="19" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">权限</text>
+  <text x="482" y="449" font-size="16" fill="#4c4c4c" style="fill:#4c4c4c" font-weight="400" text-anchor="start">• 阅读你的浏览历史记录</text>
+  <text x="482" y="472" font-size="16" fill="#4c4c4c" style="fill:#4c4c4c" font-weight="400" text-anchor="start">• 显示通知</text>
+  <text x="482" y="495" font-size="16" fill="#4c4c4c" style="fill:#4c4c4c" font-weight="400" text-anchor="start">• 修改你复制和粘贴的数据</text>
+  <text x="482" y="557" font-size="19" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">站点访问权限</text>
+  <text x="482" y="583" font-size="16" fill="#4c4c4c" style="fill:#4c4c4c" font-weight="400" text-anchor="start">允许此扩展读取和更改你访问的网站上的所有数据。</text>
+  <text x="482" y="650" font-size="19" fill="#202124" style="fill:#202124" font-weight="700" text-anchor="start">允许用户脚本</text>
+  <text x="482" y="676" font-size="16" fill="#4c4c4c" style="fill:#4c4c4c" font-weight="400" text-anchor="start">此扩展能运行未经 Microsoft Edge 评审的代码。</text>
+  <text x="482" y="699" font-size="16" fill="#4c4c4c" style="fill:#4c4c4c" font-weight="400" text-anchor="start">仅在完全信任此扩展的情况下启用。</text>
+  <text x="482" y="729" font-size="19" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">在 InPrivate 中允许</text>
+  <text x="482" y="755" font-size="16" fill="#4c4c4c" style="fill:#4c4c4c" font-weight="400" text-anchor="start">扩展可能仍会记录浏览历史。</text>
+  <rect x="1196" y="534" width="188" height="37" rx="3" fill="#fff" stroke="#9da3a8" stroke-width="1"/>
+  <text x="1203" y="558.1" font-size="16" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">在所有站点上</text>
+  <path d="M1367 549.5 l5 5 l5 -5" fill="none" stroke="#202124" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1341" y="630" width="43" height="24" rx="12.0" fill="#2ca84e"/>
+  <circle cx="1372.0" cy="642.0" r="9.0" fill="white"/>
+  <rect x="1341" y="707" width="43" height="24" rx="12.0" fill="#2ca84e"/>
+  <circle cx="1372.0" cy="719.0" r="9.0" fill="white"/>
+  <text x="482" y="826" font-size="18" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">允许访问文件 URL</text>
+  <rect x="1341" y="804" width="43" height="24" rx="12.0" fill="#c8cacc"/>
+  <circle cx="1353.0" cy="816.0" r="9.0" fill="white"/>
+  <text x="482" y="883" font-size="18" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">收集错误</text>
+  <rect x="1341" y="861" width="43" height="24" rx="12.0" fill="#c8cacc"/>
+  <circle cx="1353.0" cy="873.0" r="9.0" fill="white"/>
+  <rect x="1345" y="87" width="196" height="390" rx="15" fill="white" stroke="#ddd" stroke-width="1"/>
+  <text x="1368" y="114" font-size="15" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">篡改猴</text>
+  <path d="M1345 133 L1541 133" fill="none" stroke="#d4d7da" stroke-width="1" stroke-linecap="round"/>
+  <text x="1368" y="165" font-size="16" fill="#202124" style="fill:#202124" font-weight="700" text-anchor="start">网站访问权限</text>
+  <text x="1368" y="199" font-size="12" fill="#999" style="fill:#999" font-weight="400" text-anchor="start">无法读取或更改站点的数据</text>
+  <path d="M1345 219 L1541 219" fill="none" stroke="#d4d7da" stroke-width="1" stroke-linecap="round"/>
+  <text x="1368" y="251" font-size="14" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">扩展选项</text>
+  <text x="1368" y="285" font-size="14" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">从 Microsoft Edge 中删除</text>
+  <text x="1368" y="319" font-size="14" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">从工具栏取消固定</text>
+  <rect x="1354" y="348" width="178" height="34" rx="9" fill="#e2e2e2"/>
+  <text x="1368" y="372" font-size="14" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">管理扩展</text>
+  <text x="1368" y="406" font-size="14" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">查看 Web 权限</text>
+  <text x="1368" y="457" font-size="14" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">检查弹出窗口</text>
+  </g>
+  <g id="step-1">
+  <path d="M1275.1 114.2 L1324.0 94.3" fill="none" stroke="#e63920" stroke-width="5" stroke-linecap="round"/>
+  <path d="M1337 89 L1327.0 101.7 L1321.0 86.9 Z" fill="#e63920" stroke="#e63920" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1251" cy="124" r="21" fill="#e63920"/>
+  <text x="1251" y="132" font-size="23" fill="white" style="fill:white" font-weight="700" text-anchor="middle">1</text>
+  </g>
+  <g id="step-2">
+  <path d="M1279.7 353.9 L1345.2 363.9" fill="none" stroke="#e63920" stroke-width="5" stroke-linecap="round"/>
+  <path d="M1359 366 L1344.0 371.8 L1346.4 356.0 Z" fill="#e63920" stroke="#e63920" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1254" cy="350" r="21" fill="#e63920"/>
+  <text x="1254" y="358" font-size="23" fill="white" style="fill:white" font-weight="700" text-anchor="middle">2</text>
+  </g>
+  <g id="step-3">
+  <path d="M1278.2 619.5 L1323.0 636.9" fill="none" stroke="#e63920" stroke-width="5" stroke-linecap="round"/>
+  <path d="M1336 642 L1320.0 644.4 L1325.9 629.5 Z" fill="#e63920" stroke="#e63920" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1254" cy="610" r="21" fill="#e63920"/>
+  <text x="1254" y="618" font-size="23" fill="white" style="fill:white" font-weight="700" text-anchor="middle">3</text>
+  </g>
+  <g id="step-4">
+  <path d="M323.6 696.0 L324.7 737.0" fill="none" stroke="#e63920" stroke-width="5" stroke-linecap="round"/>
+  <path d="M325 751 L316.7 737.2 L332.7 736.8 Z" fill="#e63920" stroke="#e63920" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="323" cy="670" r="21" fill="#e63920"/>
+  <text x="323" y="678" font-size="23" fill="white" style="fill:white" font-weight="700" text-anchor="middle">4</text>
+  </g>
+</svg>

@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1649" height="927" viewBox="0 0 1649 927" role="img" aria-labelledby="title desc">
+  <title id="title">Chrome 安装设置</title>
+  <desc id="desc">打开篡改猴扩展菜单，管理扩展，允许用户脚本，并启用开发者模式。位置按原始截图重绘。</desc>
+  <style>
+    text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", Arial, sans-serif; fill: #202124; }
+    .mono { font-family: Consolas, "DejaVu Sans Mono", monospace; }
+  </style>
+  <rect x="0" y="0" width="1649" height="927" rx="0" fill="white"/>
+  <rect x="0" y="0" width="1649" height="92" rx="0" fill="#282828"/>
+  <rect x="8" y="5" width="290" height="36" rx="8" fill="#343434"/>
+  <text x="22" y="28" font-size="17" fill="white" style="fill:white" font-weight="400" text-anchor="start">扩展程序 - 篡改猴</text>
+  <text x="275" y="28" font-size="20" fill="white" style="fill:white" font-weight="400" text-anchor="start">×</text>
+  <text x="315" y="28" font-size="22" fill="white" style="fill:white" font-weight="400" text-anchor="start">+</text>
+  <rect x="83" y="48" width="1167" height="35" rx="18" fill="#3f3f3f"/>
+  <text x="16" y="72" font-size="23" fill="white" style="fill:white" font-weight="400" text-anchor="start">←</text>
+  <text x="50" y="72" font-size="23" fill="white" style="fill:white" font-weight="400" text-anchor="start">⟳</text>
+  <text x="105" y="71" font-size="17" fill="#e6e6e6" style="fill:#e6e6e6" font-weight="400" text-anchor="start">chrome://extensions/?id=…</text>
+  <rect x="1264" y="52" width="26" height="26" rx="10" fill="#151515"/>
+  <circle cx="1271.02" cy="70.98" r="5.2" fill="white"/>
+  <circle cx="1282.98" cy="70.98" r="5.2" fill="white"/>
+  <text x="1618" y="73" font-size="24" fill="white" style="fill:white" font-weight="400" text-anchor="start">…</text>
+  <g id="extension-settings">
+  <rect x="0" y="94" width="1649" height="833" rx="0" fill="#fff"/>
+  <text x="28" y="140" font-size="29" fill="#1967d2" style="fill:#1967d2" font-weight="400" text-anchor="start">◉</text>
+  <text x="79" y="140" font-size="28" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">扩展程序</text>
+  <rect x="416" y="106" width="818" height="42" rx="23" fill="#ebeff7"/>
+  <text x="433" y="133" font-size="17" fill="#52565a" style="fill:#52565a" font-weight="400" text-anchor="start">搜索扩展程序</text>
+  <rect x="0" y="169" width="300" height="48" rx="23" fill="#e8effc"/>
+  <text x="30" y="200" font-size="19" fill="#1967d2" style="fill:#1967d2" font-weight="400" text-anchor="start">我的扩展程序</text>
+  <text x="30" y="249" font-size="18" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">键盘快捷键</text>
+  <path d="M0 274 L302 274" fill="none" stroke="#d4d7da" stroke-width="1" stroke-linecap="round"/>
+  <text x="28" y="316" font-size="17" fill="#666" style="fill:#666" font-weight="400" text-anchor="start">正在开发扩展程序？</text>
+  <text x="28" y="341" font-size="16" fill="#666" style="fill:#666" font-weight="400" text-anchor="start">Chrome 扩展程序开发者文档</text>
+  <text x="28" y="438" font-size="17" fill="#1967d2" style="fill:#1967d2" font-weight="400" text-anchor="start">Chrome 应用商店</text>
+  <text x="1508" y="134" font-size="17" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">开发者模式</text>
+  <rect x="1604" y="117" width="31" height="20" rx="10.0" fill="#1967d2"/>
+  <circle cx="1625.0" cy="127.0" r="7.0" fill="white"/>
+  <rect x="434" y="160" width="804" height="767" rx="5" fill="white" stroke="#ddd" stroke-width="1"/>
+  <text x="459" y="204" font-size="24" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">←</text>
+  <rect x="505" y="179" width="28" height="28" rx="10" fill="#151515"/>
+  <circle cx="512.56" cy="199.44" r="5.6000000000000005" fill="white"/>
+  <circle cx="525.44" cy="199.44" r="5.6000000000000005" fill="white"/>
+  <text x="547" y="201" font-size="19" fill="#555" style="fill:#555" font-weight="400" text-anchor="start">篡改猴</text>
+  <text x="457" y="267" font-size="18" fill="#1967d2" style="fill:#1967d2" font-weight="400" text-anchor="start">已启用</text>
+  <rect x="1182" y="250" width="32" height="19" rx="9.5" fill="#1967d2"/>
+  <circle cx="1204.5" cy="259.5" r="6.5" fill="white"/>
+  <text x="457" y="330" font-size="17" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">说明</text>
+  <text x="457" y="354" font-size="16" fill="#555" style="fill:#555" font-weight="400" text-anchor="start">使用用户脚本自由地改变网络</text>
+  <path d="M435 374 L1237 374" fill="none" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+  <text x="457" y="407" font-size="17" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">版本</text>
+  <text x="457" y="431" font-size="16" fill="#555" style="fill:#555" font-weight="400" text-anchor="start">5.3.3</text>
+  <path d="M435 451 L1237 451" fill="none" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+  <text x="457" y="483" font-size="17" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">大小</text>
+  <text x="457" y="507" font-size="16" fill="#555" style="fill:#555" font-weight="400" text-anchor="start">5.1 MB</text>
+  <path d="M435 527 L1237 527" fill="none" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+  <text x="457" y="560" font-size="17" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">有权访问的网站</text>
+  <text x="457" y="584" font-size="16" fill="#555" style="fill:#555" font-weight="400" text-anchor="start">允许此扩展程序读取和更改您访问的网站上留存的所有数据：</text>
+  <path d="M435 604 L1237 604" fill="none" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+  <rect x="1091" y="579" width="137" height="42" rx="3" fill="#fff" stroke="#9da3a8" stroke-width="1"/>
+  <text x="1098" y="605.25" font-size="15" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">在所有网站上</text>
+  <path d="M1211 597.0 l5 5 l5 -5" fill="none" stroke="#202124" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M435 635 L1237 635" fill="none" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+  <text x="457" y="670" font-size="19" fill="#202124" style="fill:#202124" font-weight="700" text-anchor="start">允许运行用户脚本</text>
+  <text x="457" y="694" font-size="16" fill="#555" style="fill:#555" font-weight="400" text-anchor="start">此扩展程序能够运行未经 Google 审核的代码。</text>
+  <text x="457" y="717" font-size="16" fill="#555" style="fill:#555" font-weight="400" text-anchor="start">仅在了解相关风险并确认操作安全的情况下启用此功能。</text>
+  <rect x="1182" y="676" width="32" height="19" rx="9.5" fill="#1967d2"/>
+  <circle cx="1204.5" cy="685.5" r="6.5" fill="white"/>
+  <path d="M435 736 L1237 736" fill="none" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+  <text x="457" y="771" font-size="17" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">网站设置</text>
+  <text x="1195" y="771" font-size="21" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">↗</text>
+  <path d="M435 793 L1237 793" fill="none" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+  <text x="457" y="828" font-size="17" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">固定到工具栏</text>
+  <rect x="1182" y="809" width="32" height="19" rx="9.5" fill="#1967d2"/>
+  <circle cx="1204.5" cy="818.5" r="6.5" fill="white"/>
+  <path d="M435 845 L1237 845" fill="none" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+  <text x="457" y="880" font-size="17" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">在无痕模式下启用</text>
+  <rect x="1182" y="861" width="32" height="19" rx="9.5" fill="#c8cacc"/>
+  <circle cx="1191.5" cy="870.5" r="6.5" fill="white"/>
+  <rect x="1259" y="90" width="233" height="385" rx="14" fill="#fff" stroke="#ddd" stroke-width="1"/>
+  <text x="1281" y="120" font-size="16" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">篡改猴</text>
+  <path d="M1259 138 L1492 138" fill="none" stroke="#d4d7da" stroke-width="1" stroke-linecap="round"/>
+  <text x="1280" y="168" font-size="15" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">Tampermonkey             ›</text>
+  <path d="M1259 186 L1492 186" fill="none" stroke="#d4d7da" stroke-width="1" stroke-linecap="round"/>
+  <text x="1280" y="216" font-size="13" fill="#777" style="fill:#777" font-weight="400" text-anchor="start">无法读取或更改网站的数据</text>
+  <path d="M1259 235 L1492 235" fill="none" stroke="#d4d7da" stroke-width="1" stroke-linecap="round"/>
+  <text x="1280" y="265" font-size="15" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">选项</text>
+  <text x="1280" y="295" font-size="15" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">从 Chrome 中移除</text>
+  <text x="1280" y="325" font-size="15" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">取消固定</text>
+  <rect x="1260" y="352" width="231" height="30" rx="0" fill="#ececec"/>
+  <text x="1280" y="373" font-size="15" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">管理扩展程序</text>
+  <text x="1280" y="404" font-size="15" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">查看网站权限</text>
+  <text x="1280" y="451" font-size="15" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">审查弹出内容</text>
+  </g>
+  <g id="step-1">
+  <path d="M1196.4 110.7 L1249.4 85.1" fill="none" stroke="#e63920" stroke-width="5" stroke-linecap="round"/>
+  <path d="M1262 79 L1252.9 92.3 L1245.9 77.9 Z" fill="#e63920" stroke="#e63920" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1173" cy="122" r="21" fill="#e63920"/>
+  <text x="1173" y="130" font-size="23" fill="white" style="fill:white" font-weight="700" text-anchor="middle">1</text>
+  </g>
+  <g id="step-2">
+  <path d="M1200.9 361.2 L1256.0 365.8" fill="none" stroke="#e63920" stroke-width="5" stroke-linecap="round"/>
+  <path d="M1270 367 L1255.4 373.8 L1256.7 357.9 Z" fill="#e63920" stroke="#e63920" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1175" cy="359" r="21" fill="#e63920"/>
+  <text x="1175" y="367" font-size="23" fill="white" style="fill:white" font-weight="700" text-anchor="middle">2</text>
+  </g>
+  <g id="step-3">
+  <path d="M1298.1 678.5 L1232.9 684.7" fill="none" stroke="#e63920" stroke-width="5" stroke-linecap="round"/>
+  <path d="M1219 686 L1232.2 676.7 L1233.7 692.6 Z" fill="#e63920" stroke="#e63920" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1324" cy="676" r="21" fill="#e63920"/>
+  <text x="1324" y="684" font-size="23" fill="white" style="fill:white" font-weight="700" text-anchor="middle">3</text>
+  </g>
+  <g id="step-4">
+  <path d="M1593.8 199.2 L1607.8 154.4" fill="none" stroke="#e63920" stroke-width="5" stroke-linecap="round"/>
+  <path d="M1612 141 L1615.4 156.8 L1600.2 152.0 Z" fill="#e63920" stroke="#e63920" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1586" cy="224" r="21" fill="#e63920"/>
+  <text x="1586" y="232" font-size="23" fill="white" style="fill:white" font-weight="700" text-anchor="middle">4</text>
+  </g>
+</svg>

@@ -26,6 +26,7 @@
 
 - **动态过滤**：根据用户名、视频标题等筛选动态
 
+![视频过滤、评论过滤及页面布局设置预览](images/preview.svg)
 
 ## 安装
 
@@ -40,7 +41,10 @@ Firefox 无需操作，Edge / Chrome 操作如下：
 5. 重启浏览器
 
 <details><summary>展开图解</summary>
-![Chrome 和 Edge：打开扩展管理页并启用相应开关](images/install-guide.svg)
+
+![Chrome](images/how-to-install-on-chrome.svg)
+![Edge](images/how-to-install-on-edge.svg)
+
 </details>
 
 ### 版本选择
@@ -220,6 +224,15 @@ Firefox 无需操作，Edge / Chrome 操作如下：
 1. 在原设备的 B 站页面打开脚本管理器，选择「导入或导出设置」，点击「导出 JSON 文件」。
 2. 将文件复制到目标设备，在该设备安装本脚本，打开同一菜单并点击「选择 JSON 文件」。
 3. 选中文件后，同名设置被覆盖，其余设置保留，页面自动刷新。普通脚本更新会保留本地设置；跨设备传输需要手动重复上述步骤。
+
+<details>
+<summary>Tampermonkey 管理器的备份与存储工具</summary>
+
+[导出备份](images/how-to-export.svg) · [还原备份](images/how-to-import.svg) · [云备份](images/how-to-backup-to-cloud-drive.svg)
+
+[启用高级模式](images/how-to-edit-1.svg) → [打开编辑器](images/how-to-edit-2.svg) → [查看存储](images/how-to-edit-3.svg)
+
+</details>
 
 ## 开发
 

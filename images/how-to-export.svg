@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="601" viewBox="0 0 1920 601" role="img" aria-labelledby="title desc">
+  <title id="title">导出脚本与设置</title>
+  <desc id="desc">已安装脚本 → 勾选 Bilibili Cleaner → 导出 → 开始。</desc>
+  <style>
+    text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", Arial, sans-serif; fill: #202124; }
+    .mono { font-family: Consolas, "DejaVu Sans Mono", monospace; }
+  </style>
+  <rect x="0" y="0" width="1920" height="601" rx="0" fill="#ededed"/>
+  <rect x="0" y="0" width="1920" height="47" rx="0" fill="#18324f"/>
+  <rect x="135" y="3" width="1208" height="39" rx="20" fill="#252a30"/>
+  <text x="153" y="29" font-size="20" fill="#ddd" style="fill:#ddd" font-weight="400" text-anchor="start">Tampermonkey  |  chrome-extension://…/options.html</text>
+  <rect x="1440" y="10" width="25" height="25" rx="10" fill="#151515"/>
+  <circle cx="1446.75" cy="28.25" r="5.0" fill="white"/>
+  <circle cx="1458.25" cy="28.25" r="5.0" fill="white"/>
+  <g id="tampermonkey-header">
+  <rect x="0" y="47" width="1920" height="72" rx="0" fill="#0b6900"/>
+  <rect x="35" y="57" width="51" height="51" rx="10" fill="white"/>
+  <circle cx="48.77" cy="94.22999999999999" r="10.200000000000001" fill="#0b6900"/>
+  <circle cx="72.22999999999999" cy="94.22999999999999" r="10.200000000000001" fill="#0b6900"/>
+  <text x="100" y="86" font-size="29" fill="white" style="fill:white" font-weight="700" text-anchor="start">Tampermonkey®</text>
+  <text x="347" y="88" font-size="14" fill="white" style="fill:white" font-weight="700" text-anchor="start">by Jan Biniok</text>
+  <text x="258" y="106" font-size="14" fill="white" style="fill:white" font-weight="400" text-anchor="start">v5.0.0</text>
+  <rect x="0" y="119" width="1920" height="45" rx="0" fill="#080808"/>
+  <rect x="1403" y="129" width="43" height="34" rx="7" fill="#555"/>
+  <rect x="1403" y="149" width="43" height="14" rx="0" fill="#555"/>
+  <rect x="1415.5" y="137" width="18" height="18" rx="2" fill="none" stroke="white" stroke-width="2"/>
+  <path d="M1419.5 146 L1429.5 146" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <path d="M1424.5 141 L1424.5 151" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <rect x="1448" y="129" width="132" height="34" rx="7" fill="#f7f7f7"/>
+  <rect x="1448" y="149" width="132" height="14" rx="0" fill="#f7f7f7"/>
+  <text x="1514.0" y="152" font-size="18" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="middle">已安装脚本</text>
+  <rect x="1582" y="129" width="78" height="34" rx="7" fill="#555"/>
+  <rect x="1582" y="149" width="78" height="14" rx="0" fill="#555"/>
+  <text x="1621.0" y="152" font-size="18" fill="white" style="fill:white" font-weight="400" text-anchor="middle">设置</text>
+  <rect x="1662" y="129" width="57" height="34" rx="7" fill="#555"/>
+  <rect x="1662" y="149" width="57" height="14" rx="0" fill="#555"/>
+  <path d="M1682.5 139 h16 M1685.5 139 v14 h10 v-14 M1687.5 136 h6" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1721" y="129" width="114" height="34" rx="7" fill="#555"/>
+  <rect x="1721" y="149" width="114" height="14" rx="0" fill="#555"/>
+  <text x="1778.0" y="152" font-size="18" fill="white" style="fill:white" font-weight="400" text-anchor="middle">实用工具</text>
+  <rect x="1837" y="129" width="78" height="34" rx="7" fill="#555"/>
+  <rect x="1837" y="149" width="78" height="14" rx="0" fill="#555"/>
+  <text x="1876.0" y="152" font-size="18" fill="white" style="fill:white" font-weight="400" text-anchor="middle">帮助</text>
+  </g>
+  <rect x="0" y="179" width="1736" height="64" rx="0" fill="white"/>
+  <rect x="24" y="202" width="17" height="17" rx="3" fill="#fff" stroke="#777" stroke-width="1"/>
+  <text x="88" y="219" font-size="20" fill="#202124" style="fill:#202124" font-weight="700" text-anchor="start">应用此操作到选择的所有脚本:</text>
+  <rect x="339" y="198" width="188" height="28" rx="3" fill="#fff" stroke="#9da3a8" stroke-width="1"/>
+  <text x="346" y="218.65" font-size="19" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">导出</text>
+  <path d="M510 209.0 l5 5 l5 -5" fill="none" stroke="#202124" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="533" y="194" width="57" height="32" rx="4" fill="#f4f4f4" stroke="#aeb3b8" stroke-width="1"/>
+  <text x="561.5" y="215.95" font-size="17" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="middle">开始</text>
+  <text x="605" y="219" font-size="19" fill="#202124" style="fill:#202124" font-weight="700" text-anchor="start">过滤方式:</text>
+  <rect x="689" y="198" width="182" height="28" rx="3" fill="#fff" stroke="#9da3a8" stroke-width="1"/>
+  <text x="696" y="218.3" font-size="18" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">自动</text>
+  <path d="M854 209.0 l5 5 l5 -5" fill="none" stroke="#202124" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="876" y="197" width="500" height="27" rx="0" fill="white" stroke="#aaa" stroke-width="1"/>
+  <text x="882" y="218" font-size="18" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">净化大师</text>
+  <rect x="1667" y="194" width="58" height="35" rx="4" fill="#f4f4f4" stroke="#aeb3b8" stroke-width="1"/>
+  <text x="1696.0" y="217.45" font-size="17" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="middle">关闭</text>
+  <rect x="0" y="249" width="1920" height="64" rx="0" fill="#fff"/>
+  <text x="28" y="289" font-size="20" fill="#202124" style="fill:#202124" font-weight="700" text-anchor="start">▽</text>
+  <text x="89" y="289" font-size="20" fill="#202124" style="fill:#202124" font-weight="700" text-anchor="start">#</text>
+  <text x="170" y="289" font-size="20" fill="#202124" style="fill:#202124" font-weight="700" text-anchor="start">已启用</text>
+  <text x="401" y="289" font-size="20" fill="#202124" style="fill:#202124" font-weight="700" text-anchor="start">名称</text>
+  <text x="613" y="289" font-size="20" fill="#202124" style="fill:#202124" font-weight="700" text-anchor="start">版本</text>
+  <text x="718" y="289" font-size="20" fill="#202124" style="fill:#202124" font-weight="700" text-anchor="start">大小</text>
+  <text x="1067" y="289" font-size="20" fill="#202124" style="fill:#202124" font-weight="700" text-anchor="start">站点</text>
+  <text x="1353" y="289" font-size="20" fill="#202124" style="fill:#202124" font-weight="700" text-anchor="start">特性</text>
+  <text x="1448" y="289" font-size="20" fill="#202124" style="fill:#202124" font-weight="700" text-anchor="start">主页</text>
+  <text x="1548" y="289" font-size="20" fill="#202124" style="fill:#202124" font-weight="700" text-anchor="start">最后更新</text>
+  <text x="1808" y="289" font-size="20" fill="#202124" style="fill:#202124" font-weight="700" text-anchor="start">操作</text>
+  <rect x="0" y="319" width="1920" height="53" rx="0" fill="#fbefaf"/>
+  <rect x="24" y="335" width="18" height="18" rx="3" fill="#1967d2" stroke="#1967d2" stroke-width="1"/>
+  <path d="M27 343 l3 3 l6 -7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="93" y="351" font-size="18" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">69</text>
+  <rect x="184" y="336" width="27" height="18" rx="9.0" fill="#638c25"/>
+  <circle cx="202.0" cy="345.0" r="6.0" fill="white"/>
+  <text x="296" y="351" font-size="19" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">bilibili 页面净化大师</text>
+  <text x="597" y="351" font-size="19" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">1.1.0</text>
+  <text x="708" y="351" font-size="19" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">116 KB</text>
+  <rect x="1076" y="339" width="22" height="15.84" rx="4" fill="white" stroke="#00aeec" stroke-width="3"/>
+  <path d="M1080 335 l5 5 M1094 335 l-5 5" fill="none" stroke="#00aeec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1082.6" cy="346.44" r="2" fill="#00aeec"/>
+  <circle cx="1091.4" cy="346.44" r="2" fill="#00aeec"/>
+  <text x="1351" y="351" font-size="21" fill="#9d7920" style="fill:#9d7920" font-weight="400" text-anchor="start">· ·</text>
+  <text x="1442" y="351" font-size="21" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">◉</text>
+  <text x="1556" y="351" font-size="19" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">17 min</text>
+  <text x="1798" y="351" font-size="22" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">·   ✎   ·</text>
+  <g id="step-1">
+  <path d="M1460.7 217.2 L1456.6 181.9" fill="none" stroke="#e63920" stroke-width="5" stroke-linecap="round"/>
+  <path d="M1455 168 L1464.6 181.0 L1448.7 182.8 Z" fill="#e63920" stroke="#e63920" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1464" cy="245" r="23" fill="#e63920"/>
+  <text x="1464" y="253" font-size="23" fill="white" style="fill:white" font-weight="700" text-anchor="middle">1</text>
+  </g>
+  <g id="step-2">
+  <path d="M41.7 404.5 L35.6 372.7" fill="none" stroke="#e63920" stroke-width="5" stroke-linecap="round"/>
+  <path d="M33 359 L43.5 371.2 L27.8 374.3 Z" fill="#e63920" stroke="#e63920" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="47" cy="432" r="23" fill="#e63920"/>
+  <text x="47" y="440" font-size="23" fill="white" style="fill:white" font-weight="700" text-anchor="middle">2</text>
+  </g>
+  <g id="step-3">
+  <path d="M348.8 259.4 L352.6 237.8" fill="none" stroke="#e63920" stroke-width="5" stroke-linecap="round"/>
+  <path d="M355 224 L360.5 239.2 L344.7 236.4 Z" fill="#e63920" stroke="#e63920" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="344" cy="287" r="23" fill="#e63920"/>
+  <text x="344" y="295" font-size="23" fill="white" style="fill:white" font-weight="700" text-anchor="middle">3</text>
+  </g>
+  <g id="step-4">
+  <path d="M561.6 259.0 L560.7 239.0" fill="none" stroke="#e63920" stroke-width="5" stroke-linecap="round"/>
+  <path d="M560 225 L568.7 238.6 L552.7 239.4 Z" fill="#e63920" stroke="#e63920" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="563" cy="287" r="23" fill="#e63920"/>
+  <text x="563" y="295" font-size="23" fill="white" style="fill:white" font-weight="700" text-anchor="middle">4</text>
+  </g>
+</svg>

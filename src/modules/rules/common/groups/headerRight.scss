@@ -1,3 +1,14 @@
+html[common-hide-nav-right-popovers] {
+    .right-entry,
+    .right-entry__main,
+    .nav-user-center,
+    [class^='BiliHeaderV3_headerUploadEntry'] {
+        :is(.v-popover, .van-popover, .vp-container) {
+            display: none !important;
+        }
+    }
+}
+
 // 隐藏 头像
 // Hide avatar
 html[common-hide-nav-avatar] {
@@ -9,6 +20,13 @@ html[common-hide-nav-avatar] {
     // New navigation bar.
     .right-entry__main .header-avatar-wrap,
     .right-entry__main .header-avatar-unlogin-wrap {
+        display: none !important;
+    }
+}
+
+html[common-hide-nav-avatar-popover] {
+    .v-popover:has(> .avatar-popover),
+    .v-popover:has(> .v-popover-content > .avatar-panel-popover) {
         display: none !important;
     }
 }
@@ -30,8 +48,20 @@ html[common-hide-nav-vip] {
 
     // 新版顶栏
     // New navigation bar.
+    .overseas-vip-entry.right-entry__item,
     .right-entry__main .vip-entry {
         display: none !important;
+    }
+}
+
+html[common-hide-nav-vip-popover] {
+    .right-entry .vip-wrap,
+    .overseas-vip-entry.right-entry__item,
+    .right-entry__main .vip-entry,
+    .right-entry__main > .right-entry__item:has(> [data-idx='vip']) {
+        :is(.v-popover, .van-popover, .vp-container) {
+            display: none !important;
+        }
     }
 }
 
@@ -48,6 +78,17 @@ html[common-hide-nav-message] {
     .right-entry__main .message-entry,
     .right-entry__main > .right-entry__item:has(> [data-idx='message']) {
         display: none !important;
+    }
+}
+
+html[common-hide-nav-message-popover] {
+    .right-entry > :nth-child(3),
+    .right-entry li.right-entry--message,
+    .right-entry__main .message-entry,
+    .right-entry__main > .right-entry__item:has(> [data-idx='message']) {
+        :is(.v-popover, .van-popover, .vp-container) {
+            display: none !important;
+        }
     }
 }
 
@@ -87,6 +128,16 @@ html[common-hide-nav-dynamic] {
     }
 }
 
+html[common-hide-nav-dynamic-popover] {
+    .right-entry > :nth-child(4),
+    .right-entry__main .dynamic-entry,
+    .right-entry__main > .right-entry__item:has(> [data-idx='dynamic']) {
+        :is(.v-popover, .van-popover, .vp-container) {
+            display: none !important;
+        }
+    }
+}
+
 // 隐藏 动态小红点
 // Hide unread feed dot
 html[common-hide-nav-dynamic-red-num] {
@@ -119,6 +170,16 @@ html[common-hide-nav-favorite] {
     }
 }
 
+html[common-hide-nav-favorite-popover] {
+    .right-entry > :nth-child(5),
+    .right-entry__main .favorite-entry,
+    .right-entry__main > .right-entry__item:has(> [data-idx='fav']) {
+        :is(.v-popover, .van-popover, .vp-container) {
+            display: none !important;
+        }
+    }
+}
+
 // 隐藏 历史
 // Hide history
 html[common-hide-nav-history] {
@@ -134,6 +195,16 @@ html[common-hide-nav-history] {
     }
 }
 
+html[common-hide-nav-history-popover] {
+    .right-entry > :nth-child(6),
+    .right-entry__main .history-entry,
+    .right-entry__main > .right-entry__item:has(> [data-idx='history']) {
+        :is(.v-popover, .van-popover, .vp-container) {
+            display: none !important;
+        }
+    }
+}
+
 // 隐藏 创作中心
 // Hide creator Center
 html[common-hide-nav-member] {
@@ -146,6 +217,16 @@ html[common-hide-nav-member] {
     .right-entry__main .history-entry + .right-entry__item,
     .right-entry__main > .right-entry__item:has(> [data-idx='creation']) {
         display: none !important;
+    }
+}
+
+html[common-hide-nav-member-popover] {
+    .right-entry > :nth-child(7),
+    .right-entry__main .history-entry + .right-entry__item,
+    .right-entry__main > .right-entry__item:has(> [data-idx='creation']) {
+        :is(.v-popover, .van-popover, .vp-container) {
+            display: none !important;
+        }
     }
 }
 
@@ -167,6 +248,17 @@ html[common-hide-nav-upload] {
     .right-entry__main .upload-entry,
     .right-entry__main > .right-entry__item:has(> [data-idx='upload']) {
         display: none !important;
+    }
+}
+
+html[common-hide-nav-upload-popover] {
+    .right-entry li.right-entry-item--upload,
+    [class^='BiliHeaderV3_headerUploadEntry'],
+    .right-entry__main .upload-entry,
+    .right-entry__main > .right-entry__item:has(> [data-idx='upload']) {
+        :is(.v-popover, .van-popover, .vp-container) {
+            display: none !important;
+        }
     }
 }
 

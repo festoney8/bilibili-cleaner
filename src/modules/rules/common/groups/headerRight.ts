@@ -4,8 +4,19 @@ import { isPageLive } from '@src/utils/pageType'
 export const commonHeaderRightItems: Item[] = [
     {
         type: 'switch',
+        id: 'common-hide-nav-right-popovers',
+        name: '隐藏 导航栏右侧所有浮窗',
+        description: ['打开此开关后无需再开启独立的弹窗开关'],
+    },
+    {
+        type: 'switch',
         id: 'common-hide-nav-avatar',
         name: '隐藏 头像',
+    },
+    {
+        type: 'switch',
+        id: 'common-hide-nav-avatar-popover',
+        name: '隐藏 头像浮窗',
     },
     {
         type: 'switch',
@@ -21,8 +32,18 @@ export const commonHeaderRightItems: Item[] = [
     },
     {
         type: 'switch',
+        id: 'common-hide-nav-vip-popover',
+        name: '隐藏 大会员浮窗',
+    },
+    {
+        type: 'switch',
         id: 'common-hide-nav-message',
         name: '隐藏 消息',
+    },
+    {
+        type: 'switch',
+        id: 'common-hide-nav-message-popover',
+        name: '隐藏 消息浮窗',
     },
     {
         type: 'switch',
@@ -36,6 +57,11 @@ export const commonHeaderRightItems: Item[] = [
     },
     {
         type: 'switch',
+        id: 'common-hide-nav-dynamic-popover',
+        name: '隐藏 动态浮窗',
+    },
+    {
+        type: 'switch',
         id: 'common-hide-nav-dynamic-red-num',
         name: '隐藏 动态小红点',
     },
@@ -43,6 +69,11 @@ export const commonHeaderRightItems: Item[] = [
         type: 'switch',
         id: 'common-hide-nav-favorite',
         name: '隐藏 收藏',
+    },
+    {
+        type: 'switch',
+        id: 'common-hide-nav-favorite-popover',
+        name: '隐藏 收藏浮窗',
     },
     {
         type: 'switch',
@@ -99,14 +130,29 @@ export const commonHeaderRightItems: Item[] = [
     },
     {
         type: 'switch',
+        id: 'common-hide-nav-history-popover',
+        name: '隐藏 历史浮窗',
+    },
+    {
+        type: 'switch',
         id: 'common-hide-nav-member',
         name: '隐藏 创作中心',
         defaultEnable: true,
     },
     {
         type: 'switch',
+        id: 'common-hide-nav-member-popover',
+        name: '隐藏 创作中心浮窗',
+    },
+    {
+        type: 'switch',
         id: 'common-hide-nav-upload',
         name: '隐藏 投稿',
+    },
+    {
+        type: 'switch',
+        id: 'common-hide-nav-upload-popover',
+        name: '隐藏 投稿浮窗',
     },
 ]
 

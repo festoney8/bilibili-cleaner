@@ -2,35 +2,54 @@
     <div
         ref="panel"
         :style="[panelStyle, style]"
-        class="no-scrollbar fixed z-10000000 overflow-auto overscroll-none rounded-xl bg-white shadow-lg will-change-[top,left] select-none"
+        :class="[
+            'no-scrollbar fixed z-10000000 overflow-auto overscroll-none',
+            'rounded-xl bg-white shadow-lg will-change-[top,left] select-none',
+        ]"
     >
-        <div ref="bar" class="sticky top-0 z-10 w-full cursor-move bg-[#00AEEC] py-1.5 text-center">
+        <div
+            ref="bar"
+            :class="[
+                'sticky top-0 z-10 w-full cursor-move bg-[#00AEEC] py-1.5',
+                'text-center',
+            ]"
+        >
             <div class="text-xl font-black text-white">{{ title }}</div>
             <i
-                class="absolute top-0 right-0 m-1 cursor-pointer text-white hover:rounded-full hover:bg-white/40"
+                :class="[
+                    'absolute top-0 right-0 m-1 cursor-pointer text-white',
+                    'hover:rounded-full hover:bg-white/40',
+                ]"
                 @click="emit('close')"
             >
-                <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke-width="2.5"
-                    stroke="currentColor"
-                    class="size-8"
-                >
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
-                </svg>
+                <span
+                    class="block size-8 bg-current"
+                    :style="{ mask: closeIconMask }"
+                />
             </i>
         </div>
-        <div class="no-scrollbar flex min-h-[calc(100%-2.5rem)] flex-1 flex-col p-2">
+        <div
+            :class="[
+                'no-scrollbar flex min-h-[calc(100%-2.5rem)] flex-1 flex-col',
+                'p-2',
+            ]"
+        >
             <slot />
         </div>
     </div>
 </template>
 
 <script setup lang="ts">
-import { Position, useDraggable, useElementBounding, useWindowSize } from '@vueuse/core'
+import {
+    Position,
+    useDraggable,
+    useElementBounding,
+    useWindowSize,
+} from '@vueuse/core'
 import { computed, ref } from 'vue'
+import closeIcon from '@images/panel-close.svg?inline'
+
+const closeIconMask = `url("${closeIcon}") center / contain no-repeat`
 
 const emit = defineEmits(['close'])
 
@@ -60,12 +79,20 @@ const { style } = useDraggable(panel, {
     initialValue: {
         x: Math.max(
             windowSize.width.value / 2 -
-                Math.max((windowSize.width.value * props.widthPercent) / 100, props.minWidth) / 2,
+                Math.max(
+                    (windowSize.width.value * props.widthPercent) / 100,
+                    props.minWidth,
+                ) /
+                    2,
             0,
         ),
         y: Math.max(
             windowSize.height.value / 2 -
-                Math.max((windowSize.height.value * props.heightPercent) / 100, props.minHeight) / 2,
+                Math.max(
+                    (windowSize.height.value * props.heightPercent) / 100,
+                    props.minHeight,
+                ) /
+                    2,
             0,
         ),
     },
@@ -100,3 +127,5 @@ const panelStyle = computed(() => {
     }
 })
 </script>
+
+<!-- vi: set shiftwidth=4 tabstop=4 expandtab: -->

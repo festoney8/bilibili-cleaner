@@ -1,4 +1,4 @@
-import { Item } from '@/types/item'
+import { Item } from '@src/types/item'
 
 export const bangumiBasicItems: Item[] = [
     {
@@ -18,10 +18,19 @@ export const bangumiBasicItems: Item[] = [
                     clearInterval(id)
                     // 新增click事件覆盖剪贴板
                     shareBtn.addEventListener('click', () => {
-                        const mainTitle = document.querySelector("[class^='mediainfo_mediaTitle']")?.textContent
-                        const subTitle = document.getElementById('player-title')?.textContent
-                        const shareText = `《${mainTitle}》${subTitle} \nhttps://www.bilibili.com${location.pathname}`
-                        navigator.clipboard.writeText(shareText).catch(() => {})
+                        const mainTitle = document.querySelector(
+                            "[class^='mediainfo_mediaTitle']",
+                        )?.textContent
+                        const subTitle =
+                            document.getElementById(
+                                'player-title',
+                            )?.textContent
+                        const shareText =
+                            `《${mainTitle}》${subTitle} \n` +
+                            `https://www.bilibili.com${location.pathname}`
+                        navigator.clipboard
+                            .writeText(shareText)
+                            .catch(() => {})
                     })
                 } else if (counter > 50) {
                     clearInterval(id)
@@ -36,3 +45,5 @@ export const bangumiBasicItems: Item[] = [
         name: '顶栏 滚动页面后 不再吸附顶部',
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

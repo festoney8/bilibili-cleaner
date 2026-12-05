@@ -29,3 +29,5 @@ export default [
     },
     eslintConfigPrettier,
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

@@ -1,4 +1,4 @@
-import { Group } from '@/types/collection'
+import { Group } from '@src/types/collection'
 import { searchBasicItems } from './groups/basic'
 import { searchSidebarItems } from './groups/sidebar'
 
@@ -12,3 +12,5 @@ export const searchGroups: Group[] = [
         items: searchSidebarItems,
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

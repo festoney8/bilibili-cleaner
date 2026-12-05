@@ -1,4 +1,4 @@
-import { Item } from '@/types/item'
+import { Item } from '@src/types/item'
 
 export const dynamicLayoutItems: Item[] = [
     {
@@ -12,7 +12,10 @@ export const dynamicLayoutItems: Item[] = [
         disableValue: 0,
         addonText: 'vw',
         fn: (value: number) => {
-            document.documentElement.style.setProperty('--dynamic-list-width', value + 'vw')
+            document.documentElement.style.setProperty(
+                '--dynamic-list-width',
+                value + 'vw',
+            )
         },
     },
     {
@@ -26,7 +29,12 @@ export const dynamicLayoutItems: Item[] = [
         disableValue: 0,
         addonText: 'vw',
         fn: (value: number) => {
-            document.documentElement.style.setProperty('--dynamic-detail-width', value + 'vw')
+            document.documentElement.style.setProperty(
+                '--dynamic-detail-width',
+                value + 'vw',
+            )
         },
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

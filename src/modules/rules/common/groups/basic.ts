@@ -1,5 +1,4 @@
-// vi: set shiftwidth=4:tabstop=4:expandtab
-import { Item } from '@/types/item'
+import { Item } from '@src/types/item'
 import {
     isPageBangumi,
     isPageChannel,
@@ -13,12 +12,16 @@ import {
     isPageSpace,
     isPageVideo,
     isPageWatchlater,
-} from '@/utils/pageType'
-import URLHandlerInstance from '@/utils/urlHandler'
+} from '@src/utils/pageType'
+import URLHandlerInstance from '@src/utils/urlHandler'
 
 function closeLoginPopupOnOutsideClick(event: MouseEvent) {
     // Check whether the feature is enabled
-    if (!document.documentElement.hasAttribute('common-close-login-popup-on-outside-click')) {
+    if (
+        !document.documentElement.hasAttribute(
+            'common-close-login-popup-on-outside-click',
+        )
+    ) {
         return
     }
 
@@ -31,7 +34,11 @@ function closeLoginPopupOnOutsideClick(event: MouseEvent) {
     const popup = document.querySelector<HTMLElement>('.bili-mini-content-wp')
 
     // Return if the popup does not exist or is hidden
-    if (!popup || !popup.getClientRects().length || getComputedStyle(popup).visibility === 'hidden') {
+    if (
+        !popup ||
+        !popup.getClientRects().length ||
+        getComputedStyle(popup).visibility === 'hidden'
+    ) {
         return
     }
 
@@ -41,7 +48,9 @@ function closeLoginPopupOnOutsideClick(event: MouseEvent) {
     }
 
     // Find the original close button
-    const closeButton = popup.querySelector<HTMLElement>('.bili-mini-close-icon')
+    const closeButton = popup.querySelector<HTMLElement>(
+        '.bili-mini-close-icon',
+    )
 
     if (!closeButton) {
         return
@@ -66,7 +75,11 @@ export const commonBasicItems: Item[] = [
         enableFnRunAt: 'document-end',
 
         enableFn: () => {
-            document.addEventListener('click', closeLoginPopupOnOutsideClick, true)
+            document.addEventListener(
+                'click',
+                closeLoginPopupOnOutsideClick,
+                true,
+            )
         },
     },
     {
@@ -131,7 +144,11 @@ export const commonBasicItems: Item[] = [
             const cleanParams = (url: string): string => {
                 try {
                     // 直播域名各种iframe页面（天选、抽奖）和活动页特殊处理
-                    if (url.match(/live\.bilibili\.com\/(p\/html|activity|blackboard)/)) {
+                    if (
+                        url.match(
+                            /live\.bilibili\.com\/(p\/html|activity|blackboard)/,
+                        )
+                    ) {
                         return url
                     }
                     // https://www.bilibili.com/pc/community/copyright 页面过滤
@@ -257,6 +274,11 @@ export const commonBasicItems: Item[] = [
             }
             return undefined
         })(),
-        description: ['让全站字体与首页字体一致', '生效页面：动态、直播、热门、稍后再看'],
+        description: [
+            '让全站字体与首页字体一致',
+            '生效页面：动态、直播、热门、稍后再看',
+        ],
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

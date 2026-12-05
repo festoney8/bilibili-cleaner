@@ -1,11 +1,14 @@
 import { unsafeWindow } from '$'
-import { logger } from '@/utils/logger'
+import { logger } from '@src/utils/logger'
 
 class FetchHook {
     private static instance: FetchHook
 
     // 根据input和init对input进行预处理
-    private preFnArr: ((input: RequestInfo | URL, init: RequestInit | undefined) => RequestInfo | URL)[] = []
+    private preFnArr: ((
+        input: RequestInfo | URL,
+        init: RequestInit | undefined,
+    ) => RequestInfo | URL)[] = []
     // 根据input,init,resp做返回resp前的后处理, 如克隆resp
     private postFnArr: ((
         input: RequestInfo | URL,
@@ -28,7 +31,12 @@ class FetchHook {
         return FetchHook.instance
     }
 
-    addPreFn(fn: (input: RequestInfo | URL, init: RequestInit | undefined) => RequestInfo | URL) {
+    addPreFn(
+        fn: (
+            input: RequestInfo | URL,
+            init: RequestInit | undefined,
+        ) => RequestInfo | URL,
+    ) {
         this.preFnArr.push(fn)
     }
 
@@ -75,3 +83,5 @@ class FetchHook {
 
 const fetchHook = FetchHook.getInstance()
 export default fetchHook
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

@@ -1,4 +1,4 @@
-import { Group } from '@/types/collection'
+import { Group } from '@src/types/collection'
 import { festivalDanmakuItems } from './groups/danmaku'
 import { festivalDanmakuControlItems } from './groups/danmakuControl'
 import { festivalPlayerItems } from './groups/player'
@@ -32,3 +32,5 @@ export const festivalGroups: Group[] = [
         items: festivalSubtitleItems,
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

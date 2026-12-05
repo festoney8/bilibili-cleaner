@@ -1,4 +1,4 @@
-import { Item } from '@/types/item'
+import { Item } from '@src/types/item'
 
 export const liveHeaderLeftItems: Item[] = [
     {
@@ -88,3 +88,5 @@ export const liveHeaderLeftItems: Item[] = [
         defaultEnable: true,
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

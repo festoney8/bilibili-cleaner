@@ -13,9 +13,14 @@ class WideScreenManager {
                 set: (value: boolean) => {
                     _isWide = value || this.wideScreenLock
                     if (_isWide) {
-                        document.documentElement?.setAttribute('player-is-wide', '')
+                        document.documentElement?.setAttribute(
+                            'player-is-wide',
+                            '',
+                        )
                     } else {
-                        document.documentElement?.removeAttribute('player-is-wide')
+                        document.documentElement?.removeAttribute(
+                            'player-is-wide',
+                        )
                     }
                 },
             })
@@ -39,3 +44,5 @@ class WideScreenManager {
 }
 
 export const wideScreenManager = WideScreenManager.getInstance()
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

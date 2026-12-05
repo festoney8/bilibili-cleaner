@@ -34,15 +34,22 @@ jobs:
               run: |
                   cd release
 
-                  cp bilibili-cleaner.user.js bilibili-cleaner.jsdelivr.user.js
-                  sed -i '/^\/\/ @downloadURL/ c\// @downloadURL  https://cdn.jsdelivr.net/gh/festoney8/bilibili-cleaner@release/bilibili-cleaner.jsdelivr.user.js' bilibili-cleaner.jsdelivr.user.js
-                  sed -i '/^\/\/ @updateURL/ c\// @updateURL    https://cdn.jsdelivr.net/gh/festoney8/bilibili-cleaner@release/bilibili-cleaner.jsdelivr.user.js' bilibili-cleaner.jsdelivr.user.js
+                  make_variant() {
+                      local file="bilibili-cleaner.$1.user.js"
+                      local url="$2/$file"
+                      sed -e "s|^// @downloadURL.*|// @downloadURL  $url|" \
+                          -e "s|^// @updateURL.*|// @updateURL    $url|" \
+                          bilibili-cleaner.user.js > "$file"
+                  }
 
-                  cp bilibili-cleaner.user.js bilibili-cleaner.github.user.js
-                  sed -i '/^\/\/ @downloadURL/ c\// @downloadURL  https://raw.githubusercontent.com/festoney8/bilibili-cleaner/release/bilibili-cleaner.github.user.js' bilibili-cleaner.github.user.js
-                  sed -i '/^\/\/ @updateURL/ c\// @updateURL    https://raw.githubusercontent.com/festoney8/bilibili-cleaner/release/bilibili-cleaner.github.user.js' bilibili-cleaner.github.user.js
+                  repo=festoney8/bilibili-cleaner
+                  make_variant jsdelivr \
+                      "https://cdn.jsdelivr.net/gh/$repo@release"
+                  make_variant github \
+                      "https://raw.githubusercontent.com/$repo/release"
 
-                  mv bilibili-cleaner.user.js bilibili-cleaner.greasyfork.user.js
+                  mv bilibili-cleaner.user.js \
+                      bilibili-cleaner.greasyfork.user.js
                   cd ..
 
             # release
@@ -61,7 +68,9 @@ jobs:
                   allowUpdates: true
                   replacesArtifacts: true
                   generateReleaseNotes: true
-                  body: '## [更新日志](https://github.com/festoney8/bilibili-cleaner/blob/main/CHANGELOG.md#${{ steps.get_vernum.outputs.VERSION_NUM }})'
+                  body: "## [更新日志](https://github.com/festoney8/\
+                      bilibili-cleaner/blob/main/CHANGELOG.md#\
+                      ${{ steps.get_vernum.outputs.VERSION_NUM }})"
                   token: ${{ secrets.GITHUB_TOKEN }}
 
             # commit to release branch
@@ -78,8 +87,11 @@ jobs:
                   cp -R ../release/* ./
                   ls -lah
                   git config user.name "github-actions[bot]"
-                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  git config user.email \
+                      "41898282+github-actions[bot]@users.noreply.github.com"
                   git add .
                   git status
                   git commit -m "CI: release ${{ github.ref_name }}"
                   git push
+
+# vi: set shiftwidth=4 tabstop=4 expandtab:

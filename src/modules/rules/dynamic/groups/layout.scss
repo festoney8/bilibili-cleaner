@@ -16,7 +16,9 @@ html[dynamic-detail-width] {
         .opus-detail {
             width: max(708px, var(--dynamic-detail-width)) !important;
             .right-sidebar-wrap {
-                margin-left: calc(max(708px, var(--dynamic-detail-width)) + 10px) !important;
+                margin-left: calc(
+                    max(708px, var(--dynamic-detail-width)) + 10px
+                ) !important;
             }
         }
     }
@@ -29,3 +31,5 @@ html[dynamic-detail-width] {
         }
     }
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

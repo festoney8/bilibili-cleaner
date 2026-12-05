@@ -40,3 +40,5 @@ jobs:
               with:
                   name: bilibili-cleaner
                   path: dist/*
+
+# vi: set shiftwidth=4 tabstop=4 expandtab:

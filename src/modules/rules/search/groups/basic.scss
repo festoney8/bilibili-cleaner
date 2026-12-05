@@ -22,7 +22,11 @@ html[hide-search-page-activity-game-list] {
 // 隐藏 广告
 html[hide-search-page-ad] {
     .video-list.row
-        > div:has([href*='cm.bilibili.com'], .bili-video-card__info--ad, .bili-video-card__info--ad-creative) {
+        > div:has(
+            [href*='cm.bilibili.com'],
+            .bili-video-card__info--ad,
+            .bili-video-card__info--ad-creative
+        ) {
         display: none !important;
     }
 }
@@ -43,7 +47,9 @@ html[hide-search-page-cheese-result] {
 
 // 隐藏 弹幕数量
 html[hide-search-page-danmaku-count] {
-    .bili-video-card .bili-video-card__stats--left .bili-video-card__stats--item:nth-child(2) {
+    .bili-video-card
+        .bili-video-card__stats--left
+        .bili-video-card__stats--item:nth-child(2) {
         display: none !important;
     }
 }
@@ -54,3 +60,5 @@ html[hide-search-page-date] {
         display: none !important;
     }
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

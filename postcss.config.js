@@ -6,3 +6,5 @@ export default {
         '@thedutchcoder/postcss-rem-to-px': {},
     },
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

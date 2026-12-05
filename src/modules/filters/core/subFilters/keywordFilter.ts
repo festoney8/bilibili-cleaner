@@ -1,6 +1,6 @@
-import { ISubFilter, SelectorFn } from '@/types/filter'
-import { logger } from '@/utils/logger'
-import { toHalfWidth } from '@/utils/tool'
+import { ISubFilter, SelectorFn } from '@src/types/filter'
+import { logger } from '@src/utils/logger'
+import { toHalfWidth } from '@src/utils/tool'
 import { escapeRegExp } from 'es-toolkit/string'
 
 export class KeywordFilter implements ISubFilter {
@@ -46,7 +46,9 @@ export class KeywordFilter implements ISubFilter {
         }
         try {
             if (validNormalParts.length) {
-                this.mergedRegExp.push(new RegExp(validNormalParts.join('|'), 'ius'))
+                this.mergedRegExp.push(
+                    new RegExp(validNormalParts.join('|'), 'ius'),
+                )
             }
             for (const regex of validBackrefParts) {
                 this.mergedRegExp.push(new RegExp(regex, 'ius'))
@@ -85,3 +87,5 @@ export class KeywordFilter implements ISubFilter {
         })
     }
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

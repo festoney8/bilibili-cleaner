@@ -1,4 +1,4 @@
-import { Item } from '@/types/item'
+import { Item } from '@src/types/item'
 
 export const popularOtherItems: Item[] = [
     {
@@ -17,3 +17,5 @@ export const popularOtherItems: Item[] = [
         name: '隐藏 入站必刷 一句话简介',
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

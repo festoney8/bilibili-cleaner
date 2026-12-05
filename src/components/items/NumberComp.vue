@@ -6,16 +6,25 @@
             :step="step"
             v-model="currValue"
             @keydown.stop
-            class="ml-auto block w-1/5 rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 text-sm outline-hidden invalid:border-2 invalid:border-red-500 focus:border-gray-500 focus:invalid:border-red-500"
+            :class="[
+                'ml-auto block w-1/5 rounded-lg border border-gray-300',
+                'bg-white px-2.5 py-1.5 text-sm outline-hidden',
+                'invalid:border-2 invalid:border-red-500',
+                'focus:border-gray-500 focus:invalid:border-red-500',
+            ]"
         />
         <div v-if="addonText" class="ml-2">{{ addonText }}</div>
     </div>
-    <DescriptionComp class="pl-1" v-if="description?.length" :description="description"></DescriptionComp>
+    <DescriptionComp
+        class="pl-1"
+        v-if="description?.length"
+        :description="description"
+    ></DescriptionComp>
 </template>
 
 <script setup lang="ts">
-import { INumberItem } from '@/types/item'
-import { logger } from '@/utils/logger'
+import { INumberItem } from '@src/types/item'
+import { logger } from '@src/utils/logger'
 import { GM_getValue, GM_setValue } from '$'
 import { watchThrottled } from '@vueuse/core'
 import { ref } from 'vue'
@@ -39,12 +48,17 @@ watchThrottled(
             // 样式生效、失效
             if (oldValue === item.disableValue) {
                 if (!item.noStyle) {
-                    document.documentElement.setAttribute(item.attrName ?? item.id, '')
+                    document.documentElement.setAttribute(
+                        item.attrName ?? item.id,
+                        '',
+                    )
                 }
             }
             if (newValue === item.disableValue) {
                 if (!item.noStyle) {
-                    document.documentElement.removeAttribute(item.attrName ?? item.id)
+                    document.documentElement.removeAttribute(
+                        item.attrName ?? item.id,
+                    )
                 }
                 item.disableFn?.()?.catch((err) => {
                     throw err
@@ -62,3 +76,5 @@ watchThrottled(
     { throttle: 250, trailing: true },
 )
 </script>
+
+<!-- vi: set shiftwidth=4 tabstop=4 expandtab: -->

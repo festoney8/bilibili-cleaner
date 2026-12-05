@@ -1,12 +1,18 @@
-import { coreCheck } from '@/modules/filters/core/core'
-import config from '@/config'
-import { Group } from '@/types/collection'
-import { ContextMenuTargetHandler, FilterContextMenu, IMainFilter, SelectorResult, SubFilterPair } from '@/types/filter'
-import { logger } from '@/utils/logger'
-import { isPagePopular } from '@/utils/pageType'
+import { coreCheck } from '@src/modules/filters/core/core'
+import config from '@src/config'
+import { Group } from '@src/types/collection'
+import {
+    ContextMenuTargetHandler,
+    FilterContextMenu,
+    IMainFilter,
+    SelectorResult,
+    SubFilterPair,
+} from '@src/types/filter'
+import { logger } from '@src/utils/logger'
+import { isPagePopular } from '@src/utils/pageType'
 import { GM_getValue, GM_setValue } from '$'
 import { uniq } from 'es-toolkit/array'
-import { calcQuality, matchBvid, showEle, waitForEle } from '@/utils/tool'
+import { calcQuality, matchBvid, showEle, waitForEle } from '@src/utils/tool'
 import {
     VideoBvidFilter,
     VideoDimensionFilter,
@@ -16,7 +22,10 @@ import {
     VideoUploaderFilter,
     VideoUploaderKeywordFilter,
 } from '../subFilters/black'
-import { VideoTitleWhiteFilter, VideoUploaderWhiteFilter } from '../subFilters/white'
+import {
+    VideoTitleWhiteFilter,
+    VideoUploaderWhiteFilter,
+} from '../subFilters/white'
 
 const GM_KEYS = {
     black: {
@@ -70,7 +79,9 @@ const getVideoData = (video: HTMLElement): any => {
     // 排行榜页
     const rank = video.getAttribute('data-rank')
     if (rank && parseInt(rank) > 0) {
-        videoData = (video.closest('.rank-list-wrap') as any)?.__vue__?.list?.[parseInt(rank) - 1]
+        videoData = (video.closest('.rank-list-wrap') as any)?.__vue__?.list?.[
+            parseInt(rank) - 1
+        ]
     }
     return videoData
 }
@@ -89,7 +100,11 @@ const selectorFns = {
     },
     quality: (video: HTMLElement): SelectorResult => {
         const stat = getVideoData(video)?.stat
-        if (stat && typeof stat.coin === 'number' && typeof stat.like === 'number') {
+        if (
+            stat &&
+            typeof stat.coin === 'number' &&
+            typeof stat.like === 'number'
+        ) {
             return calcQuality(stat.coin / stat.like)
         }
         return undefined
@@ -97,7 +112,11 @@ const selectorFns = {
     // true竖屏, false横屏
     dimension: (video: HTMLElement): SelectorResult => {
         const dimension = getVideoData(video)?.dimension
-        if (dimension && typeof dimension.height === 'number' && typeof dimension.width === 'number') {
+        if (
+            dimension &&
+            typeof dimension.height === 'number' &&
+            typeof dimension.width === 'number'
+        ) {
             return dimension?.height > dimension?.width
         }
         return undefined
@@ -121,15 +140,31 @@ class VideoFilterPopular implements IMainFilter {
 
     init() {
         // 黑名单
-        this.videoBvidFilter.setParam(GM_getValue(GM_KEYS.black.bvid.valueKey, []))
-        this.videoDurationFilter.setParam(GM_getValue(GM_KEYS.black.duration.valueKey, 0))
-        this.videoTitleFilter.setParam(GM_getValue(GM_KEYS.black.title.valueKey, []))
-        this.videoUploaderFilter.setParam(GM_getValue(GM_KEYS.black.uploader.valueKey, []))
-        this.videoUploaderKeywordFilter.setParam(GM_getValue(GM_KEYS.black.uploaderKeyword.valueKey, []))
-        this.videoQualityFilter.setParam(GM_getValue(GM_KEYS.black.quality.valueKey, 0))
+        this.videoBvidFilter.setParam(
+            GM_getValue(GM_KEYS.black.bvid.valueKey, []),
+        )
+        this.videoDurationFilter.setParam(
+            GM_getValue(GM_KEYS.black.duration.valueKey, 0),
+        )
+        this.videoTitleFilter.setParam(
+            GM_getValue(GM_KEYS.black.title.valueKey, []),
+        )
+        this.videoUploaderFilter.setParam(
+            GM_getValue(GM_KEYS.black.uploader.valueKey, []),
+        )
+        this.videoUploaderKeywordFilter.setParam(
+            GM_getValue(GM_KEYS.black.uploaderKeyword.valueKey, []),
+        )
+        this.videoQualityFilter.setParam(
+            GM_getValue(GM_KEYS.black.quality.valueKey, 0),
+        )
         // 白名单
-        this.videoUploaderWhiteFilter.setParam(GM_getValue(GM_KEYS.white.uploader.valueKey, []))
-        this.videoTitleWhiteFilter.setParam(GM_getValue(GM_KEYS.white.title.valueKey, []))
+        this.videoUploaderWhiteFilter.setParam(
+            GM_getValue(GM_KEYS.white.uploader.valueKey, []),
+        )
+        this.videoTitleWhiteFilter.setParam(
+            GM_getValue(GM_KEYS.white.title.valueKey, []),
+        )
     }
 
     async check(mode?: 'full' | 'incr') {
@@ -151,8 +186,12 @@ class VideoFilterPopular implements IMainFilter {
         const timer = performance.now()
 
         // 提取元素
-        const selector = `.card-list .video-card, .video-list .video-card, .rank-list:not(.pgc-list) .rank-item`
-        const videos = Array.from(this.target.querySelectorAll<HTMLElement>(selector))
+        const selector =
+            '.card-list .video-card, .video-list .video-card, ' +
+            '.rank-list:not(.pgc-list) .rank-item'
+        const videos = Array.from(
+            this.target.querySelectorAll<HTMLElement>(selector),
+        )
         if (!videos.length) {
             return
         }
@@ -178,26 +217,49 @@ class VideoFilterPopular implements IMainFilter {
 
         // 构建黑白检测任务
         const blackPairs: SubFilterPair[] = []
-        this.videoDurationFilter.isEnable && blackPairs.push([this.videoDurationFilter, selectorFns.duration])
-        this.videoTitleFilter.isEnable && blackPairs.push([this.videoTitleFilter, selectorFns.title])
-        this.videoUploaderFilter.isEnable && blackPairs.push([this.videoUploaderFilter, selectorFns.uploader])
+        this.videoDurationFilter.isEnable &&
+            blackPairs.push([this.videoDurationFilter, selectorFns.duration])
+        this.videoTitleFilter.isEnable &&
+            blackPairs.push([this.videoTitleFilter, selectorFns.title])
+        this.videoUploaderFilter.isEnable &&
+            blackPairs.push([this.videoUploaderFilter, selectorFns.uploader])
         this.videoUploaderKeywordFilter.isEnable &&
-            blackPairs.push([this.videoUploaderKeywordFilter, selectorFns.uploader])
-        this.videoDimensionFilter.isEnable && blackPairs.push([this.videoDimensionFilter, selectorFns.dimension])
-        this.videoQualityFilter.isEnable && blackPairs.push([this.videoQualityFilter, selectorFns.quality])
+            blackPairs.push([
+                this.videoUploaderKeywordFilter,
+                selectorFns.uploader,
+            ])
+        this.videoDimensionFilter.isEnable &&
+            blackPairs.push([this.videoDimensionFilter, selectorFns.dimension])
+        this.videoQualityFilter.isEnable &&
+            blackPairs.push([this.videoQualityFilter, selectorFns.quality])
 
         const whitePairs: SubFilterPair[] = []
-        this.videoUploaderWhiteFilter.isEnable && whitePairs.push([this.videoUploaderWhiteFilter, selectorFns.uploader])
-        this.videoTitleWhiteFilter.isEnable && whitePairs.push([this.videoTitleWhiteFilter, selectorFns.title])
+        this.videoUploaderWhiteFilter.isEnable &&
+            whitePairs.push([
+                this.videoUploaderWhiteFilter,
+                selectorFns.uploader,
+            ])
+        this.videoTitleWhiteFilter.isEnable &&
+            whitePairs.push([this.videoTitleWhiteFilter, selectorFns.title])
 
         const forceBlackPairs: SubFilterPair[] = []
-        this.videoBvidFilter.isEnable && forceBlackPairs.push([this.videoBvidFilter, selectorFns.bvid])
+        this.videoBvidFilter.isEnable &&
+            forceBlackPairs.push([this.videoBvidFilter, selectorFns.bvid])
 
         // 检测
-        const blackIdxSet = await coreCheck(videos, true, 'sign', blackPairs, whitePairs, forceBlackPairs)
+        const blackIdxSet = await coreCheck(
+            videos,
+            true,
+            'sign',
+            blackPairs,
+            whitePairs,
+            forceBlackPairs,
+        )
         const time = (performance.now() - timer).toFixed(1)
         logger.debug(
-            `VideoFilterPopular hide ${blackIdxSet.size} in ${videos.length} videos, mode=${mode}, time=${time}`,
+            `VideoFilterPopular hide ${blackIdxSet.size} ` +
+                `in ${videos.length} videos, ` +
+                `mode=${mode}, time=${time}`,
         )
     }
 
@@ -304,7 +366,9 @@ export const videoFilterPopularGroups: Group[] = [
                 editorTitle: 'UP主 黑名单',
                 editorDescription: ['每行一个UP主昵称，保存时自动去重'],
                 saveFn: async () => {
-                    mainFilter.videoUploaderFilter.setParam(GM_getValue(GM_KEYS.black.uploader.valueKey, []))
+                    mainFilter.videoUploaderFilter.setParam(
+                        GM_getValue(GM_KEYS.black.uploader.valueKey, []),
+                    )
                     mainFilter.checkFull()
                 },
             },
@@ -334,7 +398,10 @@ export const videoFilterPopularGroups: Group[] = [
                 ],
                 saveFn: async () => {
                     mainFilter.videoUploaderKeywordFilter.setParam(
-                        GM_getValue(GM_KEYS.black.uploaderKeyword.valueKey, []),
+                        GM_getValue(
+                            GM_KEYS.black.uploaderKeyword.valueKey,
+                            [],
+                        ),
                     )
                     mainFilter.checkFull()
                 },
@@ -419,7 +486,9 @@ export const videoFilterPopularGroups: Group[] = [
                     '正则默认 ius 模式，无需 flag，语法：/abc|\\d+/',
                 ],
                 saveFn: async () => {
-                    mainFilter.videoTitleFilter.setParam(GM_getValue(GM_KEYS.black.title.valueKey, []))
+                    mainFilter.videoTitleFilter.setParam(
+                        GM_getValue(GM_KEYS.black.title.valueKey, []),
+                    )
                     mainFilter.checkFull()
                 },
             },
@@ -450,7 +519,9 @@ export const videoFilterPopularGroups: Group[] = [
                 editorTitle: 'BV号 黑名单',
                 editorDescription: ['每行一个BV号，保存时自动去重'],
                 saveFn: async () => {
-                    mainFilter.videoBvidFilter.setParam(GM_getValue(GM_KEYS.black.bvid.valueKey, []))
+                    mainFilter.videoBvidFilter.setParam(
+                        GM_getValue(GM_KEYS.black.bvid.valueKey, []),
+                    )
                     mainFilter.checkFull()
                 },
             },
@@ -481,7 +552,9 @@ export const videoFilterPopularGroups: Group[] = [
                 editorTitle: 'UP主 白名单',
                 editorDescription: ['每行一个UP主昵称，保存时自动去重'],
                 saveFn: async () => {
-                    mainFilter.videoUploaderWhiteFilter.setParam(GM_getValue(GM_KEYS.white.uploader.valueKey, []))
+                    mainFilter.videoUploaderWhiteFilter.setParam(
+                        GM_getValue(GM_KEYS.white.uploader.valueKey, []),
+                    )
                     mainFilter.checkFull()
                 },
             },
@@ -510,7 +583,9 @@ export const videoFilterPopularGroups: Group[] = [
                     '正则默认 ius 模式，无需 flag，语法：/abc|\\d+/',
                 ],
                 saveFn: async () => {
-                    mainFilter.videoTitleWhiteFilter.setParam(GM_getValue(GM_KEYS.white.title.valueKey, []))
+                    mainFilter.videoTitleWhiteFilter.setParam(
+                        GM_getValue(GM_KEYS.white.title.valueKey, []),
+                    )
                     mainFilter.checkFull()
                 },
             },
@@ -519,7 +594,9 @@ export const videoFilterPopularGroups: Group[] = [
 ]
 
 // 右键菜单handler
-export const videoFilterPopularHandler: ContextMenuTargetHandler = (target: HTMLElement): FilterContextMenu[] => {
+export const videoFilterPopularHandler: ContextMenuTargetHandler = (
+    target: HTMLElement,
+): FilterContextMenu[] => {
     if (!isPagePopular()) {
         return []
     }
@@ -536,11 +613,21 @@ export const videoFilterPopularHandler: ContextMenuTargetHandler = (target: HTML
                         try {
                             mainFilter.videoUploaderFilter.addParam(uploader)
                             mainFilter.checkFull()
-                            const arr: string[] = GM_getValue(GM_KEYS.black.uploader.valueKey, [])
+                            const arr: string[] = GM_getValue(
+                                GM_KEYS.black.uploader.valueKey,
+                                [],
+                            )
                             arr.unshift(uploader)
-                            GM_setValue(GM_KEYS.black.uploader.valueKey, uniq(arr))
+                            GM_setValue(
+                                GM_KEYS.black.uploader.valueKey,
+                                uniq(arr),
+                            )
                         } catch (err) {
-                            logger.error(`videoFilterPopularHandler add uploader ${uploader} failed`, err)
+                            logger.error(
+                                'videoFilterPopularHandler add uploader ' +
+                                    `${uploader} failed`,
+                                err,
+                            )
                         }
                     },
                 })
@@ -550,13 +637,25 @@ export const videoFilterPopularHandler: ContextMenuTargetHandler = (target: HTML
                     name: `将UP主加入白名单`,
                     fn: async () => {
                         try {
-                            mainFilter.videoUploaderWhiteFilter.addParam(uploader)
+                            mainFilter.videoUploaderWhiteFilter.addParam(
+                                uploader,
+                            )
                             mainFilter.checkFull()
-                            const arr: string[] = GM_getValue(GM_KEYS.white.uploader.valueKey, [])
+                            const arr: string[] = GM_getValue(
+                                GM_KEYS.white.uploader.valueKey,
+                                [],
+                            )
                             arr.unshift(uploader)
-                            GM_setValue(GM_KEYS.white.uploader.valueKey, uniq(arr))
+                            GM_setValue(
+                                GM_KEYS.white.uploader.valueKey,
+                                uniq(arr),
+                            )
                         } catch (err) {
-                            logger.error(`videoFilterPopularHandler add white uploader ${uploader} failed`, err)
+                            logger.error(
+                                'videoFilterPopularHandler add white uploader ' +
+                                    `${uploader} failed`,
+                                err,
+                            )
                         }
                     },
                 })
@@ -569,9 +668,14 @@ export const videoFilterPopularHandler: ContextMenuTargetHandler = (target: HTML
         target.classList.contains('video-name') ||
         target.classList.contains('lazy-image')
     ) {
-        let url = target.getAttribute('href') || target.parentElement?.getAttribute('href')
+        let url =
+            target.getAttribute('href') ||
+            target.parentElement?.getAttribute('href')
         if (!url) {
-            url = target.closest('.video-card')?.querySelector('.video-card__content > a')?.getAttribute('href')
+            url = target
+                .closest('.video-card')
+                ?.querySelector('.video-card__content > a')
+                ?.getAttribute('href')
         }
         if (url && mainFilter.videoBvidFilter.isEnable) {
             const bvid = matchBvid(url)
@@ -582,20 +686,34 @@ export const videoFilterPopularHandler: ContextMenuTargetHandler = (target: HTML
                         try {
                             mainFilter.videoBvidFilter.addParam(bvid)
                             mainFilter.checkFull()
-                            const arr: string[] = GM_getValue(GM_KEYS.black.bvid.valueKey, [])
+                            const arr: string[] = GM_getValue(
+                                GM_KEYS.black.bvid.valueKey,
+                                [],
+                            )
                             arr.unshift(bvid)
                             GM_setValue(GM_KEYS.black.bvid.valueKey, uniq(arr))
                         } catch (err) {
-                            logger.error(`videoFilterPopularHandler add bvid ${bvid} failed`, err)
+                            logger.error(
+                                'videoFilterPopularHandler add bvid ' +
+                                    `${bvid} failed`,
+                                err,
+                            )
                         }
                     },
                 })
                 menus.push({
                     name: '复制视频链接',
-                    fn: () => navigator.clipboard.writeText(`https://www.bilibili.com/video/${bvid}`).catch(() => {}),
+                    fn: () =>
+                        navigator.clipboard
+                            .writeText(
+                                `https://www.bilibili.com/video/${bvid}`,
+                            )
+                            .catch(() => {}),
                 })
             }
         }
     }
     return menus
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

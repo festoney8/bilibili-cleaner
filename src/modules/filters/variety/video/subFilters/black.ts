@@ -1,8 +1,10 @@
-import { BooleanFilter } from '@/modules/filters/core/subFilters/booleanFilter'
-import { KeywordFilter } from '@/modules/filters/core/subFilters/keywordFilter'
-import { NumberMaxFilter } from '@/modules/filters/core/subFilters/numberMaxFilter'
-import { NumberMinFilter } from '@/modules/filters/core/subFilters/numberMinFilter'
-import { StringFilter } from '@/modules/filters/core/subFilters/stringFilter'
+import {
+    BooleanFilter,
+    KeywordFilter,
+    NumberMaxFilter,
+    NumberMinFilter,
+    StringFilter,
+} from '@src/modules/filters/core/subFilters'
 
 export class VideoBvidFilter extends StringFilter {}
 
@@ -23,3 +25,5 @@ export class VideoUploaderKeywordFilter extends KeywordFilter {}
 export class VideoViewsFilter extends NumberMinFilter {}
 
 export class VideoRelativityFilter extends NumberMinFilter {}
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

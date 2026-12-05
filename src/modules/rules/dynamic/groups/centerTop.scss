@@ -46,7 +46,8 @@ html[dynamic-page-up-list-dual-line-mode] {
 // 淡化 UP 主列表 已查看项
 html[dynamic-page-up-list-checked-item-opacity] {
     .bili-dyn-up-list__item:not(.active):has(
-            .bili-dyn-up-list__item__face .bili-dyn-up-list__item__face__img:only-child
+            .bili-dyn-up-list__item__face
+                .bili-dyn-up-list__item__face__img:only-child
         ) {
         transition: opacity 0.2s ease-out;
         opacity: 0.25;
@@ -79,7 +80,8 @@ html[dynamic-page-up-list-checked-item-hide] {
         }
     }
     .bili-dyn-up-list__item:not(.active):has(
-            .bili-dyn-up-list__item__face .bili-dyn-up-list__item__face__img:only-child
+            .bili-dyn-up-list__item__face
+                .bili-dyn-up-list__item__face__img:only-child
         ) {
         animation: disappear;
         animation-duration: 0.5s;
@@ -92,7 +94,8 @@ html[dynamic-page-up-list-checked-item-hide] {
 @supports (-moz-appearance: none) {
     html[dynamic-page-up-list-checked-item-hide] {
         .bili-dyn-up-list__item:not(.active):has(
-                .bili-dyn-up-list__item__face .bili-dyn-up-list__item__face__img:only-child
+                .bili-dyn-up-list__item__face
+                    .bili-dyn-up-list__item__face__img:only-child
             ) {
             display: none;
         }
@@ -108,3 +111,5 @@ html[hide-dynamic-page-bili-dyn-list-tabs] {
         margin-top: 0 !important;
     }
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

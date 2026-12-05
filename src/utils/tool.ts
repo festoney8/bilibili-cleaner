@@ -1,5 +1,5 @@
 import { unsafeWindow } from '$'
-import config from '@/config'
+import config from '@src/config'
 import { uniq } from 'es-toolkit/array'
 import { clamp } from 'es-toolkit/math'
 import { bigram } from 'n-gram'
@@ -26,7 +26,11 @@ export const convertTimeToSec = (timeStr: string): number => {
     timeStr = timeStr.trim()
     if (/^\d+:\d\d:\d\d$/.test(timeStr)) {
         const parts = timeStr.split(':')
-        return parseInt(parts[0]) * 3600 + parseInt(parts[1]) * 60 + parseInt(parts[2])
+        return (
+            parseInt(parts[0]) * 3600 +
+            parseInt(parts[1]) * 60 +
+            parseInt(parts[2])
+        )
     }
     if (/^\d\d:\d\d$/.test(timeStr)) {
         const parts = timeStr.split(':')
@@ -67,7 +71,11 @@ export const convertDateToDays = (dateStr: string): number => {
         return (today - target.getTime()) / 86400000
     }
 
-    const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()
+    const startOfToday = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate(),
+    ).getTime()
 
     // m月d日
     const monthDayMatch = dateStr.match(/^(\d{1,2})月(\d{1,2})日$/)
@@ -171,9 +179,14 @@ export const waitForEle = async (
             mutationList.forEach((mutation) => {
                 if (mutation.addedNodes) {
                     mutation.addedNodes.forEach((node) => {
-                        if (node instanceof HTMLElement && isTargetNode(node)) {
+                        if (
+                            node instanceof HTMLElement &&
+                            isTargetNode(node)
+                        ) {
                             observer.disconnect()
-                            ele = watchEle.querySelector(selector) as HTMLElement | null
+                            ele = watchEle.querySelector(
+                                selector,
+                            ) as HTMLElement | null
                             resolve(ele)
                         }
                     })
@@ -198,7 +211,11 @@ export const isFirefox = (): boolean => {
  * @returns 转换后的字符串
  */
 export const toHalfWidth = (s: string): string => {
-    return s.replace(/\u3000/g, ' ').replace(/[\uFF01-\uFF5E]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xfee0))
+    return s
+        .replace(/\u3000/g, ' ')
+        .replace(/[\uFF01-\uFF5E]/g, (ch) =>
+            String.fromCharCode(ch.charCodeAt(0) - 0xfee0),
+        )
 }
 
 /**
@@ -218,7 +235,9 @@ export const runInIdle = (callback: any, waitTime: number) => {
  * 切换播放器模式 helper 方法，只适用于 video 页面和 bangumi 页面
  * @param mode 目标模式
  */
-export const playerGoTo = (mode: 'normal' | 'wide' | 'web' | 'mini' | 'full' | 'pip') => {
+export const playerGoTo = (
+    mode: 'normal' | 'wide' | 'web' | 'mini' | 'full' | 'pip',
+) => {
     const map = {
         normal: 0,
         wide: 1,
@@ -243,7 +262,11 @@ export const isEditableEvent = (event: Event): boolean => {
         if (!(target instanceof HTMLElement)) {
             return false
         }
-        return target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable
+        return (
+            target.tagName === 'INPUT' ||
+            target.tagName === 'TEXTAREA' ||
+            target.isContentEditable
+        )
     })
 }
 
@@ -273,7 +296,10 @@ const VIDEO_RELATIVITY_PARAMS = {
     },
 } as const
 
-const tokenizeVideoRelativityText = (value: string, segmenter: Intl.Segmenter): string[] => {
+const tokenizeVideoRelativityText = (
+    value: string,
+    segmenter: Intl.Segmenter,
+): string[] => {
     return Array.from(segmenter.segment(value))
         .filter(({ isWordLike }) => isWordLike)
         .map(({ segment }) => segment)
@@ -287,38 +313,58 @@ const toBigramSet = (tokens: string[]): Set<string> => {
     return new Set(tokenBigrams.map((pair) => pair.join('\u0000')))
 }
 
-const calcTokenCoverage = (queryTokens: string[], fieldTokens: string[]): number => {
+const calcTokenCoverage = (
+    queryTokens: string[],
+    fieldTokens: string[],
+): number => {
     if (!queryTokens.length) {
         return 0
     }
     const fieldTokenSet = toTokenSet(fieldTokens)
-    const matchedTokenCount = queryTokens.filter((token) => fieldTokenSet.has(token)).length
+    const matchedTokenCount = queryTokens.filter((token) =>
+        fieldTokenSet.has(token),
+    ).length
     return matchedTokenCount / queryTokens.length
 }
 
-const calcBigramCoverage = (queryTokens: string[], fieldTokens: string[]): number => {
+const calcBigramCoverage = (
+    queryTokens: string[],
+    fieldTokens: string[],
+): number => {
     const queryBigramSet = toBigramSet(queryTokens)
     if (!queryBigramSet.size) {
         return 0
     }
     const fieldBigramSet = toBigramSet(fieldTokens)
-    const matchedBigramCount = Array.from(queryBigramSet).filter((pair) => fieldBigramSet.has(pair)).length
+    const matchedBigramCount = Array.from(queryBigramSet).filter((pair) =>
+        fieldBigramSet.has(pair),
+    ).length
     return matchedBigramCount / queryBigramSet.size
 }
 
-const calcVideoRelativityFieldScore = (queryTokens: string[], fieldTokens: string[]): number => {
+const calcVideoRelativityFieldScore = (
+    queryTokens: string[],
+    fieldTokens: string[],
+): number => {
     const unigramCoverage = calcTokenCoverage(queryTokens, fieldTokens)
     if (queryTokens.length < 2) {
         return unigramCoverage
     }
 
     const bigramCoverage = calcBigramCoverage(queryTokens, fieldTokens)
-    const { unigramCoverage: unigramWeight, bigramProximity: bigramWeight } = VIDEO_RELATIVITY_PARAMS.scoreWeights
+    const { unigramCoverage: unigramWeight, bigramProximity: bigramWeight } =
+        VIDEO_RELATIVITY_PARAMS.scoreWeights
     return unigramCoverage * (unigramWeight + bigramWeight * bigramCoverage)
 }
 
-const calcVideoRelativityTagsScore = (queryTokens: string[], tags: string[], segmenter: Intl.Segmenter): number => {
-    const tagTokens = tags.map((tag) => tokenizeVideoRelativityText(tag, segmenter))
+const calcVideoRelativityTagsScore = (
+    queryTokens: string[],
+    tags: string[],
+    segmenter: Intl.Segmenter,
+): number => {
+    const tagTokens = tags.map((tag) =>
+        tokenizeVideoRelativityText(tag, segmenter),
+    )
     const allTagTokens = tagTokens.flat()
     const unigramCoverage = calcTokenCoverage(queryTokens, allTagTokens)
     if (queryTokens.length < 2) {
@@ -326,12 +372,19 @@ const calcVideoRelativityTagsScore = (queryTokens: string[], tags: string[], seg
     }
 
     const queryBigramSet = toBigramSet(queryTokens)
-    const tagBigramUnion = new Set(tagTokens.flatMap((tokens) => Array.from(toBigramSet(tokens))))
-    const matchedBigramCount = Array.from(queryBigramSet).filter((queryBigram) => {
-        return tagBigramUnion.has(queryBigram)
-    }).length
-    const bigramCoverage = queryBigramSet.size ? matchedBigramCount / queryBigramSet.size : 0
-    const { unigramCoverage: unigramWeight, bigramProximity: bigramWeight } = VIDEO_RELATIVITY_PARAMS.scoreWeights
+    const tagBigramUnion = new Set(
+        tagTokens.flatMap((tokens) => Array.from(toBigramSet(tokens))),
+    )
+    const matchedBigramCount = Array.from(queryBigramSet).filter(
+        (queryBigram) => {
+            return tagBigramUnion.has(queryBigram)
+        },
+    ).length
+    const bigramCoverage = queryBigramSet.size
+        ? matchedBigramCount / queryBigramSet.size
+        : 0
+    const { unigramCoverage: unigramWeight, bigramProximity: bigramWeight } =
+        VIDEO_RELATIVITY_PARAMS.scoreWeights
     return unigramCoverage * (unigramWeight + bigramWeight * bigramCoverage)
 }
 
@@ -372,7 +425,11 @@ export const calcVideoRelativity = (
     tags = tags.map((tag) => normalizeText(tag))
 
     // 直接命中title/keyword/tag
-    if (title.includes(keyword) || author.includes(keyword) || tags.includes(keyword)) {
+    if (
+        title.includes(keyword) ||
+        author.includes(keyword) ||
+        tags.includes(keyword)
+    ) {
         return 1
     }
 
@@ -382,22 +439,36 @@ export const calcVideoRelativity = (
     }
 
     // 分词
-    const segmenter = new Intl.Segmenter(VIDEO_RELATIVITY_PARAMS.tokenization.segmenterLocale, {
-        granularity: VIDEO_RELATIVITY_PARAMS.tokenization.segmenterGranularity,
-    })
+    const segmenter = new Intl.Segmenter(
+        VIDEO_RELATIVITY_PARAMS.tokenization.segmenterLocale,
+        {
+            granularity:
+                VIDEO_RELATIVITY_PARAMS.tokenization.segmenterGranularity,
+        },
+    )
     const queryTokens = uniq(tokenizeVideoRelativityText(keyword, segmenter))
     if (!queryTokens.length) {
         return undefined
     }
 
     // 各字段评分
-    const titleScore = calcVideoRelativityFieldScore(queryTokens, tokenizeVideoRelativityText(title, segmenter))
+    const titleScore = calcVideoRelativityFieldScore(
+        queryTokens,
+        tokenizeVideoRelativityText(title, segmenter),
+    )
     const descriptionScore = calcVideoRelativityFieldScore(
         queryTokens,
         tokenizeVideoRelativityText(description, segmenter),
     )
-    const authorScore = calcVideoRelativityFieldScore(queryTokens, tokenizeVideoRelativityText(author, segmenter))
-    const tagsScore = calcVideoRelativityTagsScore(queryTokens, tags, segmenter)
+    const authorScore = calcVideoRelativityFieldScore(
+        queryTokens,
+        tokenizeVideoRelativityText(author, segmenter),
+    )
+    const tagsScore = calcVideoRelativityTagsScore(
+        queryTokens,
+        tags,
+        segmenter,
+    )
     const {
         title: titleWeight,
         tags: tagsWeight,
@@ -413,3 +484,5 @@ export const calcVideoRelativity = (
 
     return clamp(finalScore, 0, 1)
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

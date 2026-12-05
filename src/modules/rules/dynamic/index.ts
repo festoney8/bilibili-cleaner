@@ -1,4 +1,4 @@
-import { Group } from '@/types/collection'
+import { Group } from '@src/types/collection'
 import { dynamicBasicItems } from './groups/basic'
 import { dynamicCenterDynItems } from './groups/centerDyn'
 import { dynamicCenterTopItems } from './groups/centerTop'
@@ -44,3 +44,5 @@ export const dynamicGroups: Group[] = [
         items: dynamicSidebar,
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

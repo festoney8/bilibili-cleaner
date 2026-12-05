@@ -1,6 +1,12 @@
-import { useGMValue } from '@/composables/gmValue'
-import { Item } from '@/types/item'
-import { isPageDynamic, isPageHomepage, isPageLive, isPageMessage, isPageSpace } from '@/utils/pageType'
+import { useGMValue } from '@src/composables/gmValue'
+import { Item } from '@src/types/item'
+import {
+    isPageDynamic,
+    isPageHomepage,
+    isPageLive,
+    isPageMessage,
+    isPageSpace,
+} from '@src/utils/pageType'
 import { usePreferredDark } from '@vueuse/core'
 import { useCookies } from '@vueuse/integrations/useCookies'
 import { ref, watch } from 'vue'
@@ -31,26 +37,44 @@ const enableDarkMode = () => {
         document.documentElement.setAttribute('lab-style', 'dark')
         labStyleLock = true
         Element.prototype.setAttribute = function (attr, value) {
-            if (labStyleLock && this === document.documentElement && attr === 'lab-style') {
+            if (
+                labStyleLock &&
+                this === document.documentElement &&
+                attr === 'lab-style'
+            ) {
                 return origSetAttribute.call(this, attr, 'dark')
             }
             return origSetAttribute.call(this, attr, value)
         }
     } else if (isPageDynamic()) {
-        document.documentElement.setAttribute('common-theme-dark-page', 'dynamic')
+        document.documentElement.setAttribute(
+            'common-theme-dark-page',
+            'dynamic',
+        )
         document.documentElement.classList.add('bili_dark')
     } else if (isPageMessage()) {
-        document.documentElement.setAttribute('common-theme-dark-page', 'message')
+        document.documentElement.setAttribute(
+            'common-theme-dark-page',
+            'message',
+        )
         document.documentElement.classList.add('bili_dark')
     } else if (isPageSpace()) {
-        document.documentElement.setAttribute('common-theme-dark-page', 'space')
+        document.documentElement.setAttribute(
+            'common-theme-dark-page',
+            'space',
+        )
     } else if (isPageHomepage()) {
         document.documentElement.classList.add('bili_dark')
     } else {
-        document.documentElement.setAttribute('common-theme-dark-page', 'common')
+        document.documentElement.setAttribute(
+            'common-theme-dark-page',
+            'common',
+        )
     }
 
-    const style = document.querySelector('head link#__css-map__') as HTMLLinkElement
+    const style = document.querySelector(
+        'head link#__css-map__',
+    ) as HTMLLinkElement
     if (style?.href?.includes('light.css')) {
         style.href = style.href.replace('light.css', 'dark.css')
     }
@@ -82,7 +106,9 @@ const disableDarkMode = () => {
     if (isPageDynamic() || isPageMessage() || isPageHomepage()) {
         document.documentElement.classList.remove('bili_dark')
     }
-    const style = document.querySelector('head link#__css-map__') as HTMLLinkElement
+    const style = document.querySelector(
+        'head link#__css-map__',
+    ) as HTMLLinkElement
     if (style?.href?.includes('dark.css')) {
         style.href = style.href.replace('dark.css', 'light.css')
     }
@@ -191,3 +217,5 @@ export const commonThemeItems: Item[] = [
         ],
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

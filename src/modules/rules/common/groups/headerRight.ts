@@ -1,5 +1,5 @@
-import { Item } from '@/types/item'
-import { isPageLive } from '@/utils/pageType'
+import { Item } from '@src/types/item'
+import { isPageLive } from '@src/utils/pageType'
 
 export const commonHeaderRightItems: Item[] = [
     {
@@ -59,7 +59,9 @@ export const commonHeaderRightItems: Item[] = [
             let cnt = 0
             const id = setInterval(() => {
                 const ele = document.querySelector(
-                    `.right-entry .v-popover-wrap:has(.right-entry__outside[href$="/favlist"]),
+                    `.right-entry .v-popover-wrap:has(
+                        .right-entry__outside[href$="/favlist"]
+                    ),
                     .nav-user-center .user-con .item:has(.mini-favorite),
                     .right-entry__main .favorite-entry`,
                 )
@@ -69,7 +71,9 @@ export const commonHeaderRightItems: Item[] = [
                         let innerCnt = 0
                         const watchLaterId = setInterval(() => {
                             const watchlater = document.querySelector(
-                                `:is(.favorite-panel-popover, .vp-container .tabs-panel) .tab-item:nth-child(2)`,
+                                ':is(.favorite-panel-popover, ' +
+                                    '.vp-container .tabs-panel) ' +
+                                    '.tab-item:nth-child(2)',
                             ) as HTMLElement
                             if (watchlater) {
                                 watchlater.click()
@@ -105,3 +109,5 @@ export const commonHeaderRightItems: Item[] = [
         name: '隐藏 投稿',
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

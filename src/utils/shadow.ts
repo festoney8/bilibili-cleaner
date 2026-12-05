@@ -1,5 +1,12 @@
-import { logger } from '@/utils/logger'
-import { isPageBangumi, isPageDynamic, isPageFestival, isPagePlaylist, isPageSpace, isPageVideo } from './pageType'
+import { logger } from '@src/utils/logger'
+import {
+    isPageBangumi,
+    isPageDynamic,
+    isPageFestival,
+    isPagePlaylist,
+    isPageSpace,
+    isPageVideo,
+} from './pageType'
 
 type TagName = string
 
@@ -31,7 +38,10 @@ export class Shadow {
      * ShadowRoot内的MutationObserver
      * key: tagName, value: MutationObserver set
      */
-    observerStore = new Map<TagName, Set<[MutationObserver, MutationObserverInit]>>()
+    observerStore = new Map<
+        TagName,
+        Set<[MutationObserver, MutationObserverInit]>
+    >()
 
     private constructor() {
         try {
@@ -89,7 +99,9 @@ export class Shadow {
 
             // 监听节点
             if (self.observerStore.has(tag)) {
-                for (const [observer, config] of self.observerStore.get(tag)!) {
+                for (const [observer, config] of self.observerStore.get(
+                    tag,
+                )!) {
                     observer.observe(shadowRoot, config)
                 }
             }
@@ -97,7 +109,10 @@ export class Shadow {
         }
 
         // 官方初始化节点有时会用shadowRoot.innerHTML破坏自定义style（如BILI-RICH-TEXT, BILI-AVATAR）
-        const origShadowInnerHTML = Object.getOwnPropertyDescriptor(ShadowRoot.prototype, 'innerHTML')
+        const origShadowInnerHTML = Object.getOwnPropertyDescriptor(
+            ShadowRoot.prototype,
+            'innerHTML',
+        )
         Object.defineProperty(ShadowRoot.prototype, 'innerHTML', {
             get() {
                 return origShadowInnerHTML!.get!.call(this)
@@ -107,7 +122,9 @@ export class Shadow {
                 if (tagName && self.cssStore.has(tagName)) {
                     const shadowStyles = self.cssStore.get(tagName)
                     shadowStyles?.forEach((v) => {
-                        value += `<style bili-cleaner-css="${v.className}">${v.css}</style>`
+                        value +=
+                            `<style bili-cleaner-css="${v.className}">` +
+                            `${v.css}</style>`
                     })
                 }
                 origShadowInnerHTML!.set!.call(this, value)
@@ -127,7 +144,10 @@ export class Shadow {
         if (curr) {
             curr.add({ className: className, css: css })
         } else {
-            this.cssStore.set(tag, new Set([{ className: className, css: css }]))
+            this.cssStore.set(
+                tag,
+                new Set([{ className: className, css: css }]),
+            )
         }
 
         if (this.shadowStore.size) {
@@ -161,7 +181,9 @@ export class Shadow {
         if (this.shadowStore.size) {
             const nodes = this.shadowStore.get(tag)
             nodes?.forEach((node) => {
-                node.querySelectorAll(`style[bili-cleaner-css="${className}"]`).forEach((v) => v.remove())
+                node.querySelectorAll(
+                    `style[bili-cleaner-css="${className}"]`,
+                ).forEach((v) => v.remove())
             })
         }
     }
@@ -172,7 +194,11 @@ export class Shadow {
      * @param observer MutationObserver
      * @param config Observer配置
      */
-    addShadowObserver(tag: TagName, observer: MutationObserver, config: MutationObserverInit) {
+    addShadowObserver(
+        tag: TagName,
+        observer: MutationObserver,
+        config: MutationObserverInit,
+    ) {
         tag = tag.toUpperCase()
         const curr = this.observerStore.get(tag)
         if (curr) {
@@ -192,3 +218,5 @@ export class Shadow {
 
 const ShadowInstance = Shadow.getInstance()
 export default ShadowInstance
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

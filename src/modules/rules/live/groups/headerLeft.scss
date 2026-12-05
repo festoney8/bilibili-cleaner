@@ -1,7 +1,8 @@
+$area-url: '//live.bilibili.com/p/eden/area-tags?parentAreaId=';
+
 // 隐藏 直播LOGO
 html[live-page-header-entry-logo] {
-    #main-ctnr a.entry_logo[href="//live.bilibili.com"]
-    {
+    #main-ctnr a.entry_logo[href='//live.bilibili.com'] {
         display: none !important;
     }
     .link-navbar-more .search-bar-ctnr {
@@ -14,15 +15,13 @@ html[live-page-header-entry-logo] {
 
 // 隐藏 首页
 html[live-page-header-entry-title] {
-    #main-ctnr a.entry-title[href="//www.bilibili.com"]
-    {
+    #main-ctnr a.entry-title[href='//www.bilibili.com'] {
         display: none !important;
     }
     .link-navbar-more .search-bar-ctnr {
         margin: 0 auto !important;
     }
-    #prehold-nav-vm .nav-item:has(a[href="//www.bilibili.com"])
-    {
+    #prehold-nav-vm .nav-item:has(a[href='//www.bilibili.com']) {
         display: none !important;
     }
 }
@@ -35,8 +34,7 @@ html[live-page-header-live] {
     .link-navbar-more .search-bar-ctnr {
         margin: 0 auto !important;
     }
-    #prehold-nav-vm .nav-item:has(a[href="//live.bilibili.com"])
-    {
+    #prehold-nav-vm .nav-item:has(a[href='//live.bilibili.com']) {
         display: none !important;
     }
 }
@@ -49,8 +47,7 @@ html[live-page-header-net-game] {
     .link-navbar-more .search-bar-ctnr {
         margin: 0 auto !important;
     }
-    #prehold-nav-vm .nav-item:has(a[href="//live.bilibili.com/p/eden/area-tags?parentAreaId=2&areaId=0"])
-    {
+    #prehold-nav-vm .nav-item:has(a[href='#{$area-url}2&areaId=0']) {
         display: none !important;
     }
 }
@@ -63,8 +60,7 @@ html[live-page-header-mobile-game] {
     .link-navbar-more .search-bar-ctnr {
         margin: 0 auto !important;
     }
-    #prehold-nav-vm .nav-item:has(a[href="//live.bilibili.com/p/eden/area-tags?parentAreaId=3&areaId=0"])
-    {
+    #prehold-nav-vm .nav-item:has(a[href='#{$area-url}3&areaId=0']) {
         display: none !important;
     }
 }
@@ -77,8 +73,7 @@ html[live-page-header-standalone-game] {
     .link-navbar-more .search-bar-ctnr {
         margin: 0 auto !important;
     }
-    #prehold-nav-vm .nav-item:has(a[href="//live.bilibili.com/p/eden/area-tags?parentAreaId=6&areaId=0"])
-    {
+    #prehold-nav-vm .nav-item:has(a[href='#{$area-url}6&areaId=0']) {
         display: none !important;
     }
 }
@@ -91,8 +86,7 @@ html[live-page-header-standalone-vtuber] {
     .link-navbar-more .search-bar-ctnr {
         margin: 0 auto !important;
     }
-    #prehold-nav-vm .nav-item:has(a[href="//live.bilibili.com/p/eden/area-tags?parentAreaId=9&areaId=0"])
-    {
+    #prehold-nav-vm .nav-item:has(a[href='#{$area-url}9&areaId=0']) {
         display: none !important;
     }
 }
@@ -105,8 +99,7 @@ html[live-page-header-standalone-entertainment] {
     .link-navbar-more .search-bar-ctnr {
         margin: 0 auto !important;
     }
-    #prehold-nav-vm .nav-item:has(a[href="//live.bilibili.com/p/eden/area-tags?parentAreaId=1&areaId=0"])
-    {
+    #prehold-nav-vm .nav-item:has(a[href='#{$area-url}1&areaId=0']) {
         display: none !important;
     }
 }
@@ -119,8 +112,7 @@ html[live-page-header-standalone-radio] {
     .link-navbar-more .search-bar-ctnr {
         margin: 0 auto !important;
     }
-    #prehold-nav-vm .nav-item:has(a[href="//live.bilibili.com/p/eden/area-tags?parentAreaId=5&areaId=0"])
-    {
+    #prehold-nav-vm .nav-item:has(a[href='#{$area-url}5&areaId=0']) {
         display: none !important;
     }
 }
@@ -133,8 +125,7 @@ html[live-page-header-standalone-match] {
     .link-navbar-more .search-bar-ctnr {
         margin: 0 auto !important;
     }
-    #prehold-nav-vm .nav-item:has(a[href="//live.bilibili.com/p/eden/area-tags?parentAreaId=13&areaId=0"])
-    {
+    #prehold-nav-vm .nav-item:has(a[href='#{$area-url}13&areaId=0']) {
         display: none !important;
     }
 }
@@ -147,8 +138,7 @@ html[live-page-header-standalone-chatroom] {
     .link-navbar-more .search-bar-ctnr {
         margin: 0 auto !important;
     }
-    #prehold-nav-vm .nav-item:has(a[href="//live.bilibili.com/p/eden/area-tags?parentAreaId=14&areaId=0"])
-    {
+    #prehold-nav-vm .nav-item:has(a[href='#{$area-url}14&areaId=0']) {
         display: none !important;
     }
 }
@@ -161,8 +151,7 @@ html[live-page-header-standalone-living] {
     .link-navbar-more .search-bar-ctnr {
         margin: 0 auto !important;
     }
-    #prehold-nav-vm .nav-item:has(a[href="//live.bilibili.com/p/eden/area-tags?parentAreaId=10&areaId=0"])
-    {
+    #prehold-nav-vm .nav-item:has(a[href='#{$area-url}10&areaId=0']) {
         display: none !important;
     }
 }
@@ -175,8 +164,7 @@ html[live-page-header-standalone-knowledge] {
     .link-navbar-more .search-bar-ctnr {
         margin: 0 auto !important;
     }
-    #prehold-nav-vm .nav-item:has(a[href="//live.bilibili.com/p/eden/area-tags?parentAreaId=11&areaId=0"])
-    {
+    #prehold-nav-vm .nav-item:has(a[href='#{$area-url}11&areaId=0']) {
         display: none !important;
     }
 }
@@ -189,10 +177,11 @@ html[live-page-header-standalone-helpmeplay] {
     .link-navbar-more .search-bar-ctnr {
         margin: 0 auto !important;
     }
-    #prehold-nav-vm .nav-item:has(
-        a[href="//live.bilibili.com/p/eden/area-tags?parentAreaId=301&areaId=0"],
-        a[href^="//live.bilibili.com/p/html/play-together-area/"]
-    ) {
+    #prehold-nav-vm
+        .nav-item:has(
+            a[href='#{$area-url}301&areaId=0'],
+            a[href^='//live.bilibili.com/p/html/play-together-area/']
+        ) {
         display: none !important;
     }
 }
@@ -205,8 +194,7 @@ html[live-page-header-standalone-interact] {
     .link-navbar-more .search-bar-ctnr {
         margin: 0 auto !important;
     }
-    #prehold-nav-vm .nav-item:has(a[href="//live.bilibili.com/p/eden/area-tags?parentAreaId=15&areaId=0"])
-    {
+    #prehold-nav-vm .nav-item:has(a[href='#{$area-url}15&areaId=0']) {
         display: none !important;
     }
 }
@@ -219,8 +207,7 @@ html[live-page-header-standalone-shopping] {
     .link-navbar-more .search-bar-ctnr {
         margin: 0 auto !important;
     }
-    #prehold-nav-vm .nav-item:has(a[href="//live.bilibili.com/p/eden/area-tags?parentAreaId=300&areaId=0"])
-    {
+    #prehold-nav-vm .nav-item:has(a[href='#{$area-url}300&areaId=0']) {
         display: none !important;
     }
 }
@@ -237,3 +224,5 @@ html[live-page-header-showmore-link] {
         display: none !important;
     }
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

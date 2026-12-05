@@ -1,7 +1,7 @@
 import { unsafeWindow } from '$'
-import { Item } from '@/types/item'
-import { isEditableEvent, playerGoTo, waitForEle } from '@/utils/tool'
-import { wideScreenManager } from '@/utils/widePlayer'
+import { Item } from '@src/types/item'
+import { isEditableEvent, playerGoTo, waitForEle } from '@src/utils/tool'
+import { wideScreenManager } from '@src/utils/widePlayer'
 import { useEventListener } from '@vueuse/core'
 
 // 禁用滚动调音量
@@ -31,7 +31,10 @@ for (const eventName of ['mousewheel', 'DOMMouseScroll', 'wheel']) {
         (e: WheelEvent) => {
             // 选集区域允许滚动
             const target = e.target as HTMLElement
-            if (target instanceof Element && target.closest('.bpx-player-ctrl-eplist')) {
+            if (
+                target instanceof Element &&
+                target.closest('.bpx-player-ctrl-eplist')
+            ) {
                 return
             }
             if (preventVolumeTune && isWebScreen() && !isMiniScreen()) {
@@ -48,7 +51,10 @@ const toggleFullScreen = () => {
         if (document.fullscreenElement) {
             return 'ele' // 由元素申请的全屏
         }
-        if (window.innerWidth === screen.width && window.innerHeight === screen.height) {
+        if (
+            window.innerWidth === screen.width &&
+            window.innerHeight === screen.height
+        ) {
             return 'f11' // 用户F11的全屏
         }
         return 'not' // 非全屏
@@ -79,7 +85,8 @@ const handleFullScreenClick = (e: MouseEvent) => {
     const target = e.target as HTMLElement
     if (
         target.closest('#bilibili-player .bpx-player-ctrl-full') ||
-        (target.classList.contains('bpx-player-ctrl-full') && target.classList.contains('#bilibili-player'))
+        (target.classList.contains('bpx-player-ctrl-full') &&
+            target.classList.contains('#bilibili-player'))
     ) {
         e.stopImmediatePropagation()
         toggleFullScreen()
@@ -91,17 +98,25 @@ const handleFullScreenDblClick = (e: MouseEvent) => {
     const target = e.target as HTMLElement
     if (
         target.closest('#bilibili-player .bpx-player-video-perch') ||
-        (target.classList.contains('bpx-player-video-perch') && target.closest('#bilibili-player'))
+        (target.classList.contains('bpx-player-video-perch') &&
+            target.closest('#bilibili-player'))
     ) {
         e.stopImmediatePropagation()
-        document.querySelector<HTMLVideoElement>('#bilibili-player video')?.pause()
+        document
+            .querySelector<HTMLVideoElement>('#bilibili-player video')
+            ?.pause()
         toggleFullScreen()
     }
 }
 
 // 拦截 F 键全屏
 const handleKeyFPress = (e: KeyboardEvent) => {
-    if (e.key.toLocaleLowerCase() !== 'f' || e.ctrlKey || e.altKey || e.metaKey) {
+    if (
+        e.key.toLocaleLowerCase() !== 'f' ||
+        e.ctrlKey ||
+        e.altKey ||
+        e.metaKey
+    ) {
         return
     }
     if (isEditableEvent(e)) {
@@ -123,23 +138,32 @@ export const videoPlayerLayoutItems: Item[] = [
             const listener = () => {
                 window.scrollTo(0, 64)
                 // 监听宽屏按钮出现
-                waitForEle(document.body, '.bpx-player-ctrl-wide', (node: HTMLElement): boolean => {
-                    return node.className.includes('bpx-player-ctrl-wide')
-                }).then((wideBtn) => {
+                waitForEle(
+                    document.body,
+                    '.bpx-player-ctrl-wide',
+                    (node: HTMLElement): boolean => {
+                        return node.className.includes('bpx-player-ctrl-wide')
+                    },
+                ).then((wideBtn) => {
                     if (wideBtn) {
                         wideBtn.click()
                         wideScreenManager.unlock() // 解锁，允许修改宽屏模式
                     }
                 })
             }
-            document.readyState !== 'loading' ? listener() : document.addEventListener('DOMContentLoaded', listener)
+            document.readyState !== 'loading'
+                ? listener()
+                : document.addEventListener('DOMContentLoaded', listener)
         },
     },
     {
         type: 'switch',
         id: 'default-webscreen',
         name: '自动网页全屏播放',
-        description: ['实验功能，不要与自动宽屏同时启用', '偶尔会出现载入时闪屏'],
+        description: [
+            '实验功能，不要与自动宽屏同时启用',
+            '偶尔会出现载入时闪屏',
+        ],
         enableFn: () => {
             const id = setInterval(() => {
                 if (typeof unsafeWindow.player?.requestStatue === 'function') {
@@ -149,18 +173,39 @@ export const videoPlayerLayoutItems: Item[] = [
                             clearInterval(id)
                             // 播放器占满屏幕时隐藏临时样式
                             const id2 = setInterval(() => {
-                                const container = document.querySelector<HTMLElement>(
-                                    '#bilibili-player .bpx-player-container',
-                                )
-                                const video = document.querySelector<HTMLElement>('#bilibili-player video')
-                                if (container && video && container.getAttribute('data-screen') === 'web') {
-                                    const a = container.offsetHeight / innerHeight
-                                    const b = container.offsetWidth / innerWidth
+                                const container =
+                                    document.querySelector<HTMLElement>(
+                                        '#bilibili-player ' +
+                                            '.bpx-player-container',
+                                    )
+                                const video =
+                                    document.querySelector<HTMLElement>(
+                                        '#bilibili-player video',
+                                    )
+                                if (
+                                    container &&
+                                    video &&
+                                    container.getAttribute('data-screen') ===
+                                        'web'
+                                ) {
+                                    const a =
+                                        container.offsetHeight / innerHeight
+                                    const b =
+                                        container.offsetWidth / innerWidth
                                     const c = video.offsetHeight / innerHeight
-                                    if (a > 0.9 && a < 1.1 && b > 0.9 && b < 1.1 && c > 0.9 && c < 1.1) {
+                                    if (
+                                        a > 0.9 &&
+                                        a < 1.1 &&
+                                        b > 0.9 &&
+                                        b < 1.1 &&
+                                        c > 0.9 &&
+                                        c < 1.1
+                                    ) {
                                         clearInterval(id2)
                                         setTimeout(() => {
-                                            document.documentElement.classList.add('webscreen-loaded')
+                                            document.documentElement.classList.add(
+                                                'webscreen-loaded',
+                                            )
                                         }, 1000)
                                     }
                                 }
@@ -173,15 +218,24 @@ export const videoPlayerLayoutItems: Item[] = [
             document.addEventListener(
                 'keydown',
                 (e) => {
-                    if (isWebScreen() && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+                    if (
+                        isWebScreen() &&
+                        (e.key === 'ArrowUp' || e.key === 'ArrowDown')
+                    ) {
                         const target = e.target as HTMLElement
                         if (
                             target &&
-                            (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)
+                            (target.tagName === 'INPUT' ||
+                                target.tagName === 'TEXTAREA' ||
+                                target.isContentEditable)
                         ) {
                             return
                         }
-                        document.querySelector<HTMLElement>('#bilibili-player .bpx-player-dm-root')?.click()
+                        document
+                            .querySelector<HTMLElement>(
+                                '#bilibili-player .bpx-player-dm-root',
+                            )
+                            ?.click()
                     }
                 },
                 true,
@@ -209,12 +263,20 @@ export const videoPlayerLayoutItems: Item[] = [
         enableFn: () => {
             preventVolumeTune = true
             document.addEventListener('click', handleFullScreenClick, true)
-            document.addEventListener('dblclick', handleFullScreenDblClick, true)
+            document.addEventListener(
+                'dblclick',
+                handleFullScreenDblClick,
+                true,
+            )
         },
         disableFn: () => {
             preventVolumeTune = false
             document.removeEventListener('click', handleFullScreenClick, true)
-            document.removeEventListener('dblclick', handleFullScreenDblClick, true)
+            document.removeEventListener(
+                'dblclick',
+                handleFullScreenDblClick,
+                true,
+            )
         },
     },
     {
@@ -233,7 +295,10 @@ export const videoPlayerLayoutItems: Item[] = [
         type: 'switch',
         id: 'screen-scrollable-enable-mini-player',
         name: '网页全屏滚动时 启用小窗播放器',
-        description: ['会导致播放器内选集列表滚动失效', '实验功能，不支持真全屏'],
+        description: [
+            '会导致播放器内选集列表滚动失效',
+            '实验功能，不支持真全屏',
+        ],
         enableFn: () => {
             // 劫持 getBoundingClientRect
             // 网页全屏滚动时，对小窗触发元素强行返回 top=999999
@@ -241,12 +306,15 @@ export const videoPlayerLayoutItems: Item[] = [
                 if (
                     !document.fullscreenElement &&
                     isWebScreen() &&
-                    (this.id === 'arc_toolbar_report' || this.id === 'playlistToolbar')
+                    (this.id === 'arc_toolbar_report' ||
+                        this.id === 'playlistToolbar')
                 ) {
                     const rect = origGetBoundingClientRect.call(this)
                     return new Proxy(rect, {
                         get(target, prop) {
-                            return prop === 'top' ? 999999 : target[prop as keyof DOMRect]
+                            return prop === 'top'
+                                ? 999999
+                                : target[prop as keyof DOMRect]
                         },
                     })
                 }
@@ -262,7 +330,10 @@ export const videoPlayerLayoutItems: Item[] = [
                         playerGoTo('mini')
                     }
                     // 向上滚动进入第一屏，恢复网页全屏
-                    else if (currIsMiniScreen && scrollY < innerHeight * 1.05) {
+                    else if (
+                        currIsMiniScreen &&
+                        scrollY < innerHeight * 1.05
+                    ) {
                         playerGoTo('web')
                     }
                 }
@@ -295,7 +366,12 @@ export const videoPlayerLayoutItems: Item[] = [
         disableValue: -1,
         addonText: 'vw',
         fn: (value: number) => {
-            document.documentElement.style.setProperty('--normalscreen-width', `${value}vw`)
+            document.documentElement.style.setProperty(
+                '--normalscreen-width',
+                `${value}vw`,
+            )
         },
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

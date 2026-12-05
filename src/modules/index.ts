@@ -1,9 +1,20 @@
-import { IListItem, INumberItem, IStringItem, ISwitchItem } from '@/types/item'
-import { waitForHead } from '@/utils/init'
-import { logger } from '@/utils/logger'
+import {
+    IListItem,
+    INumberItem,
+    IStringItem,
+    ISwitchItem,
+} from '@src/types/item'
+import { waitForHead } from '@src/utils/init'
+import { logger } from '@src/utils/logger'
 import { GM_getValue } from '$'
 import { useMagicKeys } from '@vueuse/core'
-import { articleFilters, commentFilters, dynamicFilters, loadFilterStyle, videoFilters } from './filters'
+import {
+    articleFilters,
+    commentFilters,
+    dynamicFilters,
+    loadFilterStyle,
+    videoFilters,
+} from './filters'
 import { loadRuleStyle, rules } from './rules'
 
 const loadSwitchItem = (item: ISwitchItem) => {
@@ -13,7 +24,10 @@ const loadSwitchItem = (item: ISwitchItem) => {
             document.documentElement.setAttribute(item.attrName ?? item.id, '')
         }
         if (item.enableFn) {
-            if (item.enableFnRunAt === 'document-end' && document.readyState === 'loading') {
+            if (
+                item.enableFnRunAt === 'document-end' &&
+                document.readyState === 'loading'
+            ) {
                 document.addEventListener('DOMContentLoaded', () => {
                     item.enableFn!()?.catch(() => {})
                 })
@@ -79,7 +93,8 @@ const loadRules = () => {
                         }
                     } catch (err) {
                         logger.error(
-                            `loadRules load item failed, id=${item.id}, name=${item.name}, type=${item.type}`,
+                            `loadRules load item failed, id=${item.id}, ` +
+                                `name=${item.name}, type=${item.type}`,
                             err,
                         )
                     }
@@ -91,7 +106,12 @@ const loadRules = () => {
 
 /** 载入过滤器 */
 const loadFilters = () => {
-    const filters = [...videoFilters, ...commentFilters, ...dynamicFilters, ...articleFilters]
+    const filters = [
+        ...videoFilters,
+        ...commentFilters,
+        ...dynamicFilters,
+        ...articleFilters,
+    ]
     for (const filter of filters) {
         if (filter.checkFn()) {
             try {
@@ -127,10 +147,19 @@ const loadRulesHotKey = () => {
         useMagicKeys({
             passive: false,
             onEventFired(e) {
-                if (e.type === 'keydown' && e.altKey && e.key.toLocaleLowerCase() === 'b') {
+                if (
+                    e.type === 'keydown' &&
+                    e.altKey &&
+                    e.key.toLocaleLowerCase() === 'b'
+                ) {
                     e.preventDefault()
-                    const styleNodes = document.querySelectorAll<HTMLStyleElement>('style.bili-cleaner-css')
-                    styleNodes.forEach((node) => (node.disabled = !node.disabled))
+                    const styleNodes =
+                        document.querySelectorAll<HTMLStyleElement>(
+                            'style.bili-cleaner-css',
+                        )
+                    styleNodes.forEach(
+                        (node) => (node.disabled = !node.disabled),
+                    )
                 }
             },
         })
@@ -153,3 +182,5 @@ export const loadModules = () => {
     loadFilters()
     logger.info('loadFilters done')
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

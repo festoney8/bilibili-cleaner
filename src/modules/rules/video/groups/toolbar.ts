@@ -1,4 +1,4 @@
-import { Item } from '@/types/item'
+import { Item } from '@src/types/item'
 
 export const videoToolbarItems: Item[] = [
     {
@@ -11,7 +11,8 @@ export const videoToolbarItems: Item[] = [
                 let counter = 0
                 const timer = setInterval(() => {
                     const checkbox = document.querySelector(
-                        'body > .bili-dialog-m .bili-dialog-bomb .like-checkbox input',
+                        'body > .bili-dialog-m .bili-dialog-bomb ' +
+                            '.like-checkbox input',
                     ) as HTMLInputElement
                     if (checkbox) {
                         checkbox.checked && checkbox.click()
@@ -32,7 +33,8 @@ export const videoToolbarItems: Item[] = [
             } else {
                 document.addEventListener('DOMContentLoaded', () => {
                     const coinBtn = document.querySelector(
-                        '#arc_toolbar_report .video-coin.video-toolbar-left-item',
+                        '#arc_toolbar_report ' +
+                            '.video-coin.video-toolbar-left-item',
                     ) as HTMLElement | null
                     coinBtn?.addEventListener('click', disableAutoLike)
                 })
@@ -105,3 +107,5 @@ export const videoToolbarItems: Item[] = [
         defaultEnable: true,
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

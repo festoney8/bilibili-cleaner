@@ -1,5 +1,5 @@
-import config from '@/config'
-import { Filter } from '@/types/collection'
+import config from '@src/config'
+import { Filter } from '@src/types/collection'
 import {
     isPageBangumi,
     isPageChannel,
@@ -12,7 +12,7 @@ import {
     isPageSearch,
     isPageSpace,
     isPageVideo,
-} from '@/utils/pageType'
+} from '@src/utils/pageType'
 import {
     commentFilterCommonEntry,
     commentFilterCommonGroups,
@@ -24,7 +24,10 @@ import {
     dynamicFilterDynamicHandler,
 } from './variety/dynamic/pages/dynamic'
 import { dynamicFilterHeaderEntry } from './variety/dynamic/pages/header'
-import { dynamicFilterSpaceEntry, dynamicFilterSpaceGroups } from './variety/dynamic/pages/space'
+import {
+    dynamicFilterSpaceEntry,
+    dynamicFilterSpaceGroups,
+} from './variety/dynamic/pages/space'
 import {
     videoFilterChannelEntry,
     videoFilterChannelGroups,
@@ -40,10 +43,26 @@ import {
     videoFilterPopularGroups,
     videoFilterPopularHandler,
 } from './variety/video/pages/popular'
-import { videoFilterSearchEntry, videoFilterSearchGroups, videoFilterSearchHandler } from './variety/video/pages/search'
-import { videoFilterSpaceEntry, videoFilterSpaceGroups, videoFilterSpaceHandler } from './variety/video/pages/space'
-import { videoFilterVideoEntry, videoFilterVideoGroups, videoFilterVideoHandler } from './variety/video/pages/video'
-import { articleFilterEntry, articleFilterGroups, articleFilterHandler } from './variety/article'
+import {
+    videoFilterSearchEntry,
+    videoFilterSearchGroups,
+    videoFilterSearchHandler,
+} from './variety/video/pages/search'
+import {
+    videoFilterSpaceEntry,
+    videoFilterSpaceGroups,
+    videoFilterSpaceHandler,
+} from './variety/video/pages/space'
+import {
+    videoFilterVideoEntry,
+    videoFilterVideoGroups,
+    videoFilterVideoHandler,
+} from './variety/video/pages/video'
+import {
+    articleFilterEntry,
+    articleFilterGroups,
+    articleFilterHandler,
+} from './variety/article'
 
 /** 视频过滤器 */
 export const videoFilters: Filter[] = [
@@ -137,7 +156,9 @@ export const articleFilters: Filter[] = [
 export const loadFilterStyle = () => {
     const style = document.createElement('style')
     style.className = `bili-cleaner-css filter`
-    style.textContent = `:is(body, #app, #i_cecream) [${config.filterHideSign}] {display: none !important;}`
+    style.textContent =
+        `:is(body, #app, #i_cecream) [${config.filterHideSign}] ` +
+        '{display: none !important;}'
     document.documentElement?.appendChild(style)
 }
 
@@ -153,3 +174,5 @@ export const filterContextMenuHandlers = [
     commentFilterCommonHandler,
     articleFilterHandler,
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

@@ -1,4 +1,4 @@
-import { Item } from '@/types/item'
+import { Item } from '@src/types/item'
 
 export const dynamicRightItems: Item[] = [
     {
@@ -24,3 +24,5 @@ export const dynamicRightItems: Item[] = [
         name: '隐藏 右栏',
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

@@ -66,12 +66,18 @@ html[video-page-hide-bpx-player-sending-area] {
 
 // 全屏时 关闭弹幕输入框
 html[video-page-hide-bpx-player-video-inputbar] {
-    .bpx-player-container[data-screen='full'] .bpx-player-control-bottom-center .bpx-player-video-inputbar,
-    .bpx-player-container[data-screen='web'] .bpx-player-control-bottom-center .bpx-player-video-inputbar {
+    .bpx-player-container[data-screen='full']
+        .bpx-player-control-bottom-center
+        .bpx-player-video-inputbar,
+    .bpx-player-container[data-screen='web']
+        .bpx-player-control-bottom-center
+        .bpx-player-video-inputbar {
         display: none !important;
     }
-    .bpx-player-container[data-screen='full'] .bpx-player-control-bottom-center,
-    .bpx-player-container[data-screen='web'] .bpx-player-control-bottom-center {
+    .bpx-player-container[data-screen='full']
+        .bpx-player-control-bottom-center,
+    .bpx-player-container[data-screen='web']
+        .bpx-player-control-bottom-center {
         padding: 0 15px !important;
     }
 
@@ -112,3 +118,5 @@ html[video-page-show-fullscreen-bpx-player-video-info-online] {
         }
     }
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

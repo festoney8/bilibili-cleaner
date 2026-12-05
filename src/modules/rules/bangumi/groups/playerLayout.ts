@@ -1,6 +1,6 @@
 import { unsafeWindow } from '$'
-import { Item } from '@/types/item'
-import { isEditableEvent, playerGoTo } from '@/utils/tool'
+import { Item } from '@src/types/item'
+import { isEditableEvent, playerGoTo } from '@src/utils/tool'
 import { useEventListener } from '@vueuse/core'
 
 // 禁用滚动调音量
@@ -14,7 +14,9 @@ const isWebScreen = (): boolean => {
     if (unsafeWindow.player?.getManifest()?.screenKind === 2) {
         return true
     }
-    return !!document.querySelector('#bilibili-player-wrap[class^=video_playerFullScreen]')
+    return !!document.querySelector(
+        '#bilibili-player-wrap[class^=video_playerFullScreen]',
+    )
 }
 
 // 当前是否是mini模式
@@ -30,7 +32,10 @@ for (const eventName of ['mousewheel', 'DOMMouseScroll', 'wheel']) {
         (e: WheelEvent) => {
             // 选集区域允许滚动
             const target = e.target as HTMLElement
-            if (typeof target.className === 'string' && target.className.startsWith('bpx-player-ctrl-eplist')) {
+            if (
+                typeof target.className === 'string' &&
+                target.className.startsWith('bpx-player-ctrl-eplist')
+            ) {
                 return
             }
             if (preventVolumeTune && isWebScreen() && !isMiniScreen()) {
@@ -47,7 +52,10 @@ const toggleFullScreen = () => {
         if (document.fullscreenElement) {
             return 'ele' // 由元素申请的全屏
         }
-        if (window.innerWidth === screen.width && window.innerHeight === screen.height) {
+        if (
+            window.innerWidth === screen.width &&
+            window.innerHeight === screen.height
+        ) {
             return 'f11' // 用户F11的全屏
         }
         return 'not' // 非全屏
@@ -78,7 +86,8 @@ const handleFullScreenClick = (e: MouseEvent) => {
     const target = e.target as HTMLElement
     if (
         target.closest('#bilibili-player .bpx-player-ctrl-full') ||
-        (target.classList.contains('bpx-player-ctrl-full') && target.classList.contains('#bilibili-player'))
+        (target.classList.contains('bpx-player-ctrl-full') &&
+            target.classList.contains('#bilibili-player'))
     ) {
         e.stopImmediatePropagation()
         toggleFullScreen()
@@ -90,17 +99,25 @@ const handleFullScreenDblClick = (e: MouseEvent) => {
     const target = e.target as HTMLElement
     if (
         target.closest('#bilibili-player .bpx-player-video-perch') ||
-        (target.classList.contains('bpx-player-video-perch') && target.closest('#bilibili-player'))
+        (target.classList.contains('bpx-player-video-perch') &&
+            target.closest('#bilibili-player'))
     ) {
         e.stopImmediatePropagation()
-        document.querySelector<HTMLVideoElement>('#bilibili-player video')?.pause()
+        document
+            .querySelector<HTMLVideoElement>('#bilibili-player video')
+            ?.pause()
         toggleFullScreen()
     }
 }
 
 // 拦截 F 键全屏
 const handleKeyFPress = (e: KeyboardEvent) => {
-    if (e.key.toLocaleLowerCase() !== 'f' || e.ctrlKey || e.altKey || e.metaKey) {
+    if (
+        e.key.toLocaleLowerCase() !== 'f' ||
+        e.ctrlKey ||
+        e.altKey ||
+        e.metaKey
+    ) {
         return
     }
     if (isEditableEvent(e)) {
@@ -119,7 +136,10 @@ export const bangumiPlayerLayoutItems: Item[] = [
         noStyle: true,
         enableFn: () => {
             let origNextData = unsafeWindow.__NEXT_DATA__
-            if (origNextData?.props?.pageProps?.dehydratedState?.queries?.[1]?.state?.data?.show) {
+            if (
+                origNextData?.props?.pageProps?.dehydratedState?.queries?.[1]
+                    ?.state?.data?.show
+            ) {
                 origNextData.props.pageProps.dehydratedState.queries[1].state.data.show.wide_screen = 1
             }
             Object.defineProperty(unsafeWindow, '__NEXT_DATA__', {
@@ -127,7 +147,10 @@ export const bangumiPlayerLayoutItems: Item[] = [
                     return origNextData
                 },
                 set(value) {
-                    if (value.props?.pageProps?.dehydratedState?.queries?.[1]?.state?.data?.show) {
+                    if (
+                        value.props?.pageProps?.dehydratedState?.queries?.[1]
+                            ?.state?.data?.show
+                    ) {
                         value.props.pageProps.dehydratedState.queries[1].state.data.show.wide_screen = 1
                     }
                     origNextData = value
@@ -156,12 +179,20 @@ export const bangumiPlayerLayoutItems: Item[] = [
         enableFn: () => {
             preventVolumeTune = true
             document.addEventListener('click', handleFullScreenClick, true)
-            document.addEventListener('dblclick', handleFullScreenDblClick, true)
+            document.addEventListener(
+                'dblclick',
+                handleFullScreenDblClick,
+                true,
+            )
         },
         disableFn: () => {
             preventVolumeTune = false
             document.removeEventListener('click', handleFullScreenClick, true)
-            document.removeEventListener('dblclick', handleFullScreenDblClick, true)
+            document.removeEventListener(
+                'dblclick',
+                handleFullScreenDblClick,
+                true,
+            )
         },
     },
     {
@@ -216,7 +247,12 @@ export const bangumiPlayerLayoutItems: Item[] = [
         disableValue: -1,
         addonText: 'vw',
         fn: (value: number) => {
-            document.documentElement.style.setProperty('--normalscreen-width', `${value}vw`)
+            document.documentElement.style.setProperty(
+                '--normalscreen-width',
+                `${value}vw`,
+            )
         },
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

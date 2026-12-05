@@ -1,4 +1,4 @@
-import { Item } from '@/types/item'
+import { Item } from '@src/types/item'
 
 export const festivalDanmakuControlItems: Item[] = [
     {
@@ -60,3 +60,5 @@ export const festivalDanmakuControlItems: Item[] = [
         name: '全屏时 显示同时在看人数',
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

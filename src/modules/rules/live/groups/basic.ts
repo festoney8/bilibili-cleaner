@@ -1,8 +1,8 @@
 import { unsafeWindow } from '$'
-import { Item } from '@/types/item'
-import { waitForHead } from '@/utils/init'
-import { logger } from '@/utils/logger'
-import { isPageLive } from '@/utils/pageType'
+import { Item } from '@src/types/item'
+import { waitForHead } from '@src/utils/init'
+import { logger } from '@src/utils/logger'
+import { isPageLive } from '@src/utils/pageType'
 import { once } from 'es-toolkit/function'
 
 let observer: MutationObserver | undefined
@@ -25,14 +25,18 @@ export const liveBasicItems: Item[] = [
         id: 'live-page-default-skin',
         name: '禁用 播放器皮肤',
         enableFn: () => {
-            const style = document.querySelector<HTMLStyleElement>('head #skin-css')
+            const style =
+                document.querySelector<HTMLStyleElement>('head #skin-css')
             if (style) {
                 style.disabled = true
             }
             observer = new MutationObserver((mutations) => {
                 for (const mutation of mutations) {
                     for (const node of mutation.addedNodes) {
-                        if (node instanceof HTMLStyleElement && node.id === 'skin-css') {
+                        if (
+                            node instanceof HTMLStyleElement &&
+                            node.id === 'skin-css'
+                        ) {
                             node.disabled = true
                         }
                     }
@@ -44,7 +48,8 @@ export const liveBasicItems: Item[] = [
         },
         disableFn: () => {
             observer?.disconnect()
-            const style = document.querySelector<HTMLStyleElement>('head #skin-css')
+            const style =
+                document.querySelector<HTMLStyleElement>('head #skin-css')
             if (style) {
                 style.disabled = false
             }
@@ -72,10 +77,15 @@ export const liveBasicItems: Item[] = [
             const id = setInterval(() => {
                 if (
                     document.querySelector(
-                        '.rendererRoot, #main.live-activity-full-main, #internationalHeader, iframe[src*="live.bilibili.com/blanc/"]',
+                        '.rendererRoot, #main.live-activity-full-main, ' +
+                            '#internationalHeader, ' +
+                            'iframe[src*="live.bilibili.com/blanc/"]',
                     )
                 ) {
-                    location.href = location.href.replace('live.bilibili.com/', 'live.bilibili.com/blanc/')
+                    location.href = location.href.replace(
+                        'live.bilibili.com/',
+                        'live.bilibili.com/blanc/',
+                    )
                     clearInterval(id)
                 }
                 ++cnt > 50 && clearInterval(id)
@@ -96,7 +106,9 @@ export const liveBasicItems: Item[] = [
                 return
             }
             const qualityFn = () => {
-                const player = unsafeWindow.livePlayer || unsafeWindow.EmbedPlayer?.instance
+                const player =
+                    unsafeWindow.livePlayer ||
+                    unsafeWindow.EmbedPlayer?.instance
                 if (player) {
                     try {
                         const info = player?.getPlayerInfo()
@@ -108,7 +120,11 @@ export const liveBasicItems: Item[] = [
                                     maxQn = parseInt(v.qn)
                                 }
                             })
-                            if (maxQn && info.quality && maxQn > parseInt(info.quality)) {
+                            if (
+                                maxQn &&
+                                info.quality &&
+                                maxQn > parseInt(info.quality)
+                            ) {
                                 player.switchQuality(`${maxQn}`)
                             }
                         }
@@ -160,7 +176,12 @@ export const liveBasicItems: Item[] = [
         disableValue: 0,
         addonText: 'vw',
         fn: (value: number) => {
-            document.documentElement.style.setProperty('--live-page-width', `${value}vw`)
+            document.documentElement.style.setProperty(
+                '--live-page-width',
+                `${value}vw`,
+            )
         },
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

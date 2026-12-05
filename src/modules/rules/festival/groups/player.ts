@@ -1,4 +1,4 @@
-import { Item } from '@/types/item'
+import { Item } from '@src/types/item'
 
 export const festivalPlayerItems: Item[] = [
     {
@@ -112,3 +112,5 @@ export const festivalPlayerItems: Item[] = [
         name: '普通彩色弹幕 变成白色',
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

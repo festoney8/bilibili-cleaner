@@ -12,12 +12,31 @@
     >
         <div v-for="(group, index) in currPageGroups" :key="index">
             <DisclosureComp v-bind="{ title: group.name, isFold: group.fold }">
-                <div v-for="(item, innerIndex) in group.items" :key="innerIndex">
-                    <SwitchComp v-if="item.type === 'switch'" v-bind="item"></SwitchComp>
-                    <NumberComp v-else-if="item.type === 'number'" v-bind="item"></NumberComp>
-                    <StringComp v-else-if="item.type === 'string'" v-bind="item"></StringComp>
-                    <EditorComp v-else-if="item.type === 'editor'" v-bind="item" @edit="handleEdit"></EditorComp>
-                    <ListComp v-else-if="item.type === 'list'" v-bind="item"></ListComp>
+                <div
+                    v-for="(item, innerIndex) in group.items"
+                    :key="innerIndex"
+                >
+                    <SwitchComp
+                        v-if="item.type === 'switch'"
+                        v-bind="item"
+                    ></SwitchComp>
+                    <NumberComp
+                        v-else-if="item.type === 'number'"
+                        v-bind="item"
+                    ></NumberComp>
+                    <StringComp
+                        v-else-if="item.type === 'string'"
+                        v-bind="item"
+                    ></StringComp>
+                    <EditorComp
+                        v-else-if="item.type === 'editor'"
+                        v-bind="item"
+                        @edit="handleEdit"
+                    ></EditorComp>
+                    <ListComp
+                        v-else-if="item.type === 'list'"
+                        v-bind="item"
+                    ></ListComp>
                 </div>
             </DisclosureComp>
         </div>
@@ -26,18 +45,18 @@
 </template>
 
 <script setup lang="ts">
-import DisclosureComp from '@/components/DisclosureComp.vue'
-import EditorDialog from '@/components/EditorDialog.vue'
-import EditorComp from '@/components/items/EditorComp.vue'
-import ListComp from '@/components/items/ListComp.vue'
-import NumberComp from '@/components/items/NumberComp.vue'
-import StringComp from '@/components/items/StringComp.vue'
-import SwitchComp from '@/components/items/SwitchComp.vue'
-import PanelComp from '@/components/PanelComp.vue'
-import { dynamicFilters } from '@/modules/filters'
-import { useDynamicFilterPanelStore } from '@/stores/view'
-import { Group } from '@/types/collection'
-import { IEditorItem } from '@/types/item'
+import DisclosureComp from '@src/components/DisclosureComp.vue'
+import EditorDialog from '@src/components/EditorDialog.vue'
+import EditorComp from '@src/components/items/EditorComp.vue'
+import ListComp from '@src/components/items/ListComp.vue'
+import NumberComp from '@src/components/items/NumberComp.vue'
+import StringComp from '@src/components/items/StringComp.vue'
+import SwitchComp from '@src/components/items/SwitchComp.vue'
+import PanelComp from '@src/components/PanelComp.vue'
+import { dynamicFilters } from '@src/modules/filters'
+import { useDynamicFilterPanelStore } from '@src/stores/view'
+import { Group } from '@src/types/collection'
+import { IEditorItem } from '@src/types/item'
 import { ref } from 'vue'
 
 const store = useDynamicFilterPanelStore()
@@ -55,3 +74,5 @@ for (const dynamicFilter of dynamicFilters) {
     }
 }
 </script>
+
+<!-- vi: set shiftwidth=4 tabstop=4 expandtab: -->

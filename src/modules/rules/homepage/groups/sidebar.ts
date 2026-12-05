@@ -1,4 +1,4 @@
-import { Item } from '@/types/item'
+import { Item } from '@src/types/item'
 
 export const homepageSidebarItems: Item[] = [
     {
@@ -52,3 +52,5 @@ export const homepageSidebarItems: Item[] = [
         name: '隐藏 回顶部',
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

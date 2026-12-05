@@ -1,6 +1,6 @@
-import config from '@/config'
-import { SubFilterPair } from '@/types/filter'
-import { hideEle, showEle } from '@/utils/tool'
+import config from '@src/config'
+import { SubFilterPair } from '@src/types/filter'
+import { hideEle, showEle } from '@src/utils/tool'
 import { useThrottleFn } from '@vueuse/core'
 import { limitAsync } from 'es-toolkit/promise'
 
@@ -53,8 +53,11 @@ const rawCheck = async (
             // 隐藏元素、标记已访问
             requestAnimationFrame(() => {
                 for (let i = 0; i < elements.length; i++) {
-                    toHideIdx.has(i) ? hideEle(elements[i], hideMode) : showEle(elements[i], hideMode)
-                    enableFilterVisitSign && elements[i].setAttribute(config.filterVisitSign, '')
+                    toHideIdx.has(i)
+                        ? hideEle(elements[i], hideMode)
+                        : showEle(elements[i], hideMode)
+                    enableFilterVisitSign &&
+                        elements[i].setAttribute(config.filterVisitSign, '')
                 }
             })
         })
@@ -84,10 +87,25 @@ export const coreCheck = async (
     noThrottle?: boolean,
 ): Promise<Set<number>> => {
     if (noThrottle) {
-        return rawCheck(elements, enableFilterVisitSign, hideMode, blackPairs, whitePairs, forceBlackPairs)
+        return rawCheck(
+            elements,
+            enableFilterVisitSign,
+            hideMode,
+            blackPairs,
+            whitePairs,
+            forceBlackPairs,
+        )
     }
     return (
-        (await throttledCheck(elements, enableFilterVisitSign, hideMode, blackPairs, whitePairs, forceBlackPairs)) ??
-        new Set<number>()
+        (await throttledCheck(
+            elements,
+            enableFilterVisitSign,
+            hideMode,
+            blackPairs,
+            whitePairs,
+            forceBlackPairs,
+        )) ?? new Set<number>()
     )
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

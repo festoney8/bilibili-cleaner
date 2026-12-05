@@ -1,4 +1,5 @@
-export type Item = ISwitchItem | INumberItem | IListItem | IEditorItem | IStringItem
+export type Item =
+    ISwitchItem | INumberItem | IListItem | IEditorItem | IStringItem
 
 interface IBaseItem<T extends string> {
     type: T
@@ -179,3 +180,5 @@ export interface IEditorItem extends IBaseItem<'editor'> {
     // 保存时运行函数
     saveFn: () => Promise<void> | void
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

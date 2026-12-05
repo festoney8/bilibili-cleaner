@@ -1,4 +1,4 @@
-import { Group } from '@/types/collection'
+import { Group } from '@src/types/collection'
 import { commentBasicItems } from './groups/basic'
 
 export const commentGroups: Group[] = [
@@ -8,3 +8,5 @@ export const commentGroups: Group[] = [
         items: commentBasicItems,
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

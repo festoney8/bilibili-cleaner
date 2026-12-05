@@ -1,5 +1,5 @@
 import { GM_deleteValue, GM_getValue, GM_listValues, GM_setValue } from '$'
-import { logger } from '@/utils/logger'
+import { logger } from '@src/utils/logger'
 
 /**
  * @version 4.4.0
@@ -71,3 +71,5 @@ export const migrate = async () => {
     GM_setValue('__MIGRATED__', '4.4.0')
     logger.info(`Migrate storage complete`)
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

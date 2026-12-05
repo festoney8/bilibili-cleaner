@@ -1,4 +1,4 @@
-import { Item } from '@/types/item'
+import { Item } from '@src/types/item'
 
 export const spaceDynamicItems: Item[] = [
     {
@@ -83,3 +83,5 @@ export const spaceDynamicItems: Item[] = [
         description: ['自动隐藏 展开 按钮', '对专栏文章不生效'],
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

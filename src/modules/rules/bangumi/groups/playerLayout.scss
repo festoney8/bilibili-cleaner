@@ -13,7 +13,10 @@
             margin: 0 auto !important;
             padding-top: calc(100vh + 15px) !important;
             min-width: 900px !important;
-            width: calc(var(--normalscreen-width, calc(177.778vh - 470px)) + 30px + var(--right-bar-width)) !important;
+            width: calc(
+                var(--normalscreen-width, calc(177.778vh - 470px)) + 30px +
+                    var(--right-bar-width)
+            ) !important;
             .plp-left-wrap {
                 padding-top: 0 !important;
             }
@@ -79,7 +82,8 @@ html[fullscreen-scrollable] {
 // 网页全屏滚动时 启用小窗播放器
 html[screen-scrollable-enable-mini-player] {
     // 隐藏小窗右上角叉号，点了会退出全屏
-    #bilibili-player-wrap[class^='video_playerFullScreen'] .bpx-player-mini-close {
+    #bilibili-player-wrap[class^='video_playerFullScreen']
+        .bpx-player-mini-close {
         display: none !important;
     }
 }
@@ -131,3 +135,5 @@ html[normalscreen-width] {
         width: calc(var(--normalscreen-width) + 30px + var(--right-bar-width));
     }
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

@@ -1,4 +1,4 @@
-import config from '@/config'
+import config from '@src/config'
 
 const startTime: number = performance.now()
 let lastTime: number = startTime
@@ -17,7 +17,10 @@ const wrapper = (loggingFunc: (..._args: any[]) => void | undefined) => {
     return (...innerArgs: any[]) => {
         currTime = performance.now()
         const during: string = (currTime - lastTime).toFixed(1)
-        loggingFunc(`[bili-cleaner] ${during} / ${currTime.toFixed(0)} ms |`, ...innerArgs)
+        loggingFunc(
+            `[bili-cleaner] ${during} / ${currTime.toFixed(0)} ms |`,
+            ...innerArgs,
+        )
         lastTime = currTime
     }
 }
@@ -28,3 +31,5 @@ export const logger = {
     error: wrapper(console.error),
     debug: config.isDebugMode ? wrapper(console.debug) : () => {},
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

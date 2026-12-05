@@ -43,9 +43,12 @@ export const useGMValue = <T>(
 
     let listenerId: GmValueListenerId | undefined
     if (syncFromStorage) {
-        listenerId = GM_addValueChangeListener(key, (_name, _oldValue, newValue) => {
-            state.value = newValue as T
-        })
+        listenerId = GM_addValueChangeListener(
+            key,
+            (_name, _oldValue, newValue) => {
+                state.value = newValue as T
+            },
+        )
     }
 
     onScopeDispose(() => {
@@ -56,3 +59,5 @@ export const useGMValue = <T>(
 
     return state
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

@@ -1,4 +1,4 @@
-import { Group } from '@/types/collection'
+import { Group } from '@src/types/collection'
 import { bangumiBasicItems } from './groups/basic'
 import { bangumiDanmakuItems } from './groups/danmaku'
 import { bangumiDanmakuControlItems } from './groups/danmakuControl'
@@ -62,3 +62,5 @@ export const bangumiGroups: Group[] = [
         items: bangumiSidebarItems,
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

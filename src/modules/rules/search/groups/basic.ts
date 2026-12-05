@@ -1,4 +1,4 @@
-import { Item } from '@/types/item'
+import { Item } from '@src/types/item'
 
 export const searchBasicItems: Item[] = [
     {
@@ -44,3 +44,5 @@ export const searchBasicItems: Item[] = [
         name: '隐藏 视频日期',
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

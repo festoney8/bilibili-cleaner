@@ -1,4 +1,4 @@
-import { Item } from '@/types/item'
+import { Item } from '@src/types/item'
 
 export const commonHeaderLeftItems: Item[] = [
     {
@@ -88,3 +88,5 @@ export const commonHeaderLeftItems: Item[] = [
         name: '隐藏 漫画弹出框',
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

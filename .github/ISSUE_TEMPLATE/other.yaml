@@ -8,3 +8,5 @@ body:
       label: 文字说明
     validations:
       required: true
+
+# vi: set shiftwidth=4 tabstop=4 expandtab:

@@ -1,5 +1,5 @@
-import { Item } from '@/types/item'
-import shadow from '@/utils/shadow'
+import { Item } from '@src/types/item'
+import shadow from '@src/utils/shadow'
 
 export const commentBasicItems: Item[] = [
     {
@@ -16,7 +16,10 @@ export const commentBasicItems: Item[] = [
             )
         },
         disableFn: () => {
-            shadow.removeShadowStyle('bili-comments-header-renderer', 'video-page-hide-reply-notice')
+            shadow.removeShadowStyle(
+                'bili-comments-header-renderer',
+                'video-page-hide-reply-notice',
+            )
         },
     },
     {
@@ -33,7 +36,10 @@ export const commentBasicItems: Item[] = [
             )
         },
         disableFn: () => {
-            shadow.removeShadowStyle('bili-comments-header-renderer', 'video-page-hide-main-reply-box')
+            shadow.removeShadowStyle(
+                'bili-comments-header-renderer',
+                'video-page-hide-main-reply-box',
+            )
         },
     },
     {
@@ -46,7 +52,10 @@ export const commentBasicItems: Item[] = [
             shadow.addShadowStyle(
                 'bili-comment-textarea',
                 'video-page-hide-reply-box-textarea-placeholder',
-                `textarea:not([placeholder^="回复"])::placeholder {color: transparent !important; user-select: none;}`,
+                `textarea:not([placeholder^="回复"])::placeholder {
+                    color: transparent !important;
+                    user-select: none;
+                }`,
             )
             shadow.addShadowStyle(
                 'bili-comment-rich-textarea',
@@ -55,8 +64,14 @@ export const commentBasicItems: Item[] = [
             )
         },
         disableFn: () => {
-            shadow.removeShadowStyle('bili-comment-textarea', 'video-page-hide-reply-box-textarea-placeholder')
-            shadow.removeShadowStyle('bili-comment-rich-textarea', 'video-page-hide-reply-box-textarea-placeholder')
+            shadow.removeShadowStyle(
+                'bili-comment-textarea',
+                'video-page-hide-reply-box-textarea-placeholder',
+            )
+            shadow.removeShadowStyle(
+                'bili-comment-rich-textarea',
+                'video-page-hide-reply-box-textarea-placeholder',
+            )
         },
     },
     {
@@ -69,11 +84,16 @@ export const commentBasicItems: Item[] = [
             shadow.addShadowStyle(
                 'bili-comments-header-renderer',
                 'video-page-hide-fixed-reply-box',
-                `.bili-comments-bottom-fixed-wrapper {display: none !important;}`,
+                `.bili-comments-bottom-fixed-wrapper {
+                    display: none !important;
+                }`,
             )
         },
         disableFn: () => {
-            shadow.removeShadowStyle('bili-comments-header-renderer', 'video-page-hide-fixed-reply-box')
+            shadow.removeShadowStyle(
+                'bili-comments-header-renderer',
+                'video-page-hide-fixed-reply-box',
+            )
         },
     },
     {
@@ -90,7 +110,10 @@ export const commentBasicItems: Item[] = [
             )
         },
         disableFn: () => {
-            shadow.removeShadowStyle('bili-comments-header-renderer', 'video-page-hide-top-vote-card')
+            shadow.removeShadowStyle(
+                'bili-comments-header-renderer',
+                'video-page-hide-top-vote-card',
+            )
         },
     },
     {
@@ -107,7 +130,10 @@ export const commentBasicItems: Item[] = [
             )
         },
         disableFn: () => {
-            shadow.removeShadowStyle('bili-user-profile', 'video-page-hide-comment-user-card')
+            shadow.removeShadowStyle(
+                'bili-user-profile',
+                'video-page-hide-comment-user-card',
+            )
         },
     },
     {
@@ -123,7 +149,10 @@ export const commentBasicItems: Item[] = [
             )
         },
         disableFn: () => {
-            shadow.removeShadowStyle('bili-comment-renderer', 'video-page-hide-reply-decorate')
+            shadow.removeShadowStyle(
+                'bili-comment-renderer',
+                'video-page-hide-reply-decorate',
+            )
         },
     },
     {
@@ -139,7 +168,10 @@ export const commentBasicItems: Item[] = [
             )
         },
         disableFn: () => {
-            shadow.removeShadowStyle('bili-comment-user-medal', 'video-page-hide-fan-badge')
+            shadow.removeShadowStyle(
+                'bili-comment-user-medal',
+                'video-page-hide-fan-badge',
+            )
         },
     },
     {
@@ -155,7 +187,10 @@ export const commentBasicItems: Item[] = [
             )
         },
         disableFn: () => {
-            shadow.removeShadowStyle('bili-comment-user-medal', 'video-page-hide-contractor-box')
+            shadow.removeShadowStyle(
+                'bili-comment-user-medal',
+                'video-page-hide-contractor-box',
+            )
         },
     },
     {
@@ -172,7 +207,10 @@ export const commentBasicItems: Item[] = [
             )
         },
         disableFn: () => {
-            shadow.removeShadowStyle('bili-comment-user-info', 'video-page-hide-user-level')
+            shadow.removeShadowStyle(
+                'bili-comment-user-info',
+                'video-page-hide-user-level',
+            )
         },
     },
     {
@@ -184,16 +222,27 @@ export const commentBasicItems: Item[] = [
             shadow.addShadowStyle(
                 'bili-avatar',
                 'video-page-hide-bili-avatar-pendent-dom',
-                `picture:has(img[src*="/bfs/garb/"]) {display: none !important;}
-                .layer-res[style*="bfs/garb/"] {display: none !important;}
-                .layer.center[style^="width: 66px"] {display: none !important;}
+                `picture:has(img[src*="/bfs/garb/"]) {
+                    display: none !important;
+                }
+                .layer-res[style*="bfs/garb/"] {
+                    display: none !important;
+                }
+                .layer.center[style^="width: 66px"] {
+                    display: none !important;
+                }
                 /* 统一头像大小 */
-                .layer.center {width: 48px !important; height: 48px !important;}
-                `,
+                .layer.center {
+                    width: 48px !important;
+                    height: 48px !important;
+                }`,
             )
         },
         disableFn: () => {
-            shadow.removeShadowStyle('bili-avatar', 'video-page-hide-bili-avatar-pendent-dom')
+            shadow.removeShadowStyle(
+                'bili-avatar',
+                'video-page-hide-bili-avatar-pendent-dom',
+            )
         },
     },
     {
@@ -209,7 +258,10 @@ export const commentBasicItems: Item[] = [
             )
         },
         disableFn: () => {
-            shadow.removeShadowStyle('bili-avatar', 'video-page-hide-bili-avatar-nft-icon')
+            shadow.removeShadowStyle(
+                'bili-avatar',
+                'video-page-hide-bili-avatar-nft-icon',
+            )
         },
     },
     {
@@ -226,7 +278,10 @@ export const commentBasicItems: Item[] = [
             )
         },
         disableFn: () => {
-            shadow.removeShadowStyle('bili-comment-renderer', 'video-page-hide-vote-info')
+            shadow.removeShadowStyle(
+                'bili-comment-renderer',
+                'video-page-hide-vote-info',
+            )
         },
     },
     {
@@ -243,7 +298,10 @@ export const commentBasicItems: Item[] = [
             )
         },
         disableFn: () => {
-            shadow.removeShadowStyle('bili-comment-renderer', 'video-page-hide-reply-tag-list')
+            shadow.removeShadowStyle(
+                'bili-comment-renderer',
+                'video-page-hide-reply-tag-list',
+            )
         },
     },
     {
@@ -260,7 +318,10 @@ export const commentBasicItems: Item[] = [
             )
         },
         disableFn: () => {
-            shadow.removeShadowStyle('bili-comment-renderer', 'video-page-hide-note-prefix')
+            shadow.removeShadowStyle(
+                'bili-comment-renderer',
+                'video-page-hide-note-prefix',
+            )
         },
     },
     {
@@ -278,7 +339,10 @@ export const commentBasicItems: Item[] = [
             )
         },
         disableFn: () => {
-            shadow.removeShadowStyle('bili-comment-pictures-renderer', 'video-page-fix-note-thumbnail-scale')
+            shadow.removeShadowStyle(
+                'bili-comment-pictures-renderer',
+                'video-page-fix-note-thumbnail-scale',
+            )
         },
     },
     {
@@ -296,13 +360,19 @@ export const commentBasicItems: Item[] = [
                     pointer-events: none !important;
                     cursor: text !important;
                 }
-                #contents a[href*="search.bilibili.com"]:hover {color: inherit !important;}
-                #contents a[href*="search.bilibili.com"] img {display: none !important;}
-                `,
+                #contents a[href*="search.bilibili.com"]:hover {
+                    color: inherit !important;
+                }
+                #contents a[href*="search.bilibili.com"] img {
+                    display: none !important;
+                }`,
             )
         },
         disableFn: () => {
-            shadow.removeShadowStyle('bili-rich-text', 'video-page-hide-jump-link-search-word')
+            shadow.removeShadowStyle(
+                'bili-rich-text',
+                'video-page-hide-jump-link-search-word',
+            )
         },
     },
     {
@@ -314,13 +384,19 @@ export const commentBasicItems: Item[] = [
             shadow.addShadowStyle(
                 'bili-rich-text',
                 'video-page-hide-reply-content-user-highlight',
-                `#contents a[href*="space.bilibili.com"] {color: inherit !important;}
-                #contents a[href*="space.bilibili.com"]:hover {color: #008AC5 !important;}
-                `,
+                `#contents a[href*="space.bilibili.com"] {
+                    color: inherit !important;
+                }
+                #contents a[href*="space.bilibili.com"]:hover {
+                    color: #008ac5 !important;
+                }`,
             )
         },
         disableFn: () => {
-            shadow.removeShadowStyle('bili-rich-text', 'video-page-hide-reply-content-user-highlight')
+            shadow.removeShadowStyle(
+                'bili-rich-text',
+                'video-page-hide-reply-content-user-highlight',
+            )
         },
     },
     {
@@ -355,7 +431,12 @@ export const commentBasicItems: Item[] = [
             shadow.addShadowStyle(
                 'bili-comment-action-buttons-renderer',
                 'video-page-hide-root-reply-dislike-reply-btn',
-                `#dislike button:not(:has(bili-icon[icon="BDC/hand_thumbsdown_fill/2"])), #reply button, #more button {
+                `#dislike
+                    button:not(
+                        :has(bili-icon[icon="BDC/hand_thumbsdown_fill/2"])
+                    ),
+                #reply button,
+                #more button {
                     display: block !important;
                     opacity: var(--bili-comment-action-buttons-more-display);
                     transition: opacity 0.2s 0.3s;
@@ -363,8 +444,14 @@ export const commentBasicItems: Item[] = [
             )
         },
         disableFn: () => {
-            shadow.removeShadowStyle('bili-comment-renderer', 'video-page-hide-root-reply-dislike-reply-btn')
-            shadow.removeShadowStyle('bili-comment-reply-renderer', 'video-page-hide-sub-reply-dislike-reply-btn')
+            shadow.removeShadowStyle(
+                'bili-comment-renderer',
+                'video-page-hide-root-reply-dislike-reply-btn',
+            )
+            shadow.removeShadowStyle(
+                'bili-comment-reply-renderer',
+                'video-page-hide-sub-reply-dislike-reply-btn',
+            )
             shadow.removeShadowStyle(
                 'bili-comment-action-buttons-renderer',
                 'video-page-hide-root-reply-dislike-reply-btn',
@@ -386,13 +473,19 @@ export const commentBasicItems: Item[] = [
             shadow.addShadowStyle(
                 'bili-rich-text',
                 'video-page-hide-emoji-small',
-                `#contents img[style^="width:1.4em"] { display: none !important; }
-                #contents img[style^="width:1.4em"]:not(:first-child) + span { margin-left: 0.5em; }
-                `,
+                `#contents img[style^="width:1.4em"] {
+                    display: none !important;
+                }
+                #contents img[style^="width:1.4em"]:not(:first-child) + span {
+                    margin-left: 0.5em;
+                }`,
             )
         },
         disableFn: () => {
-            shadow.removeShadowStyle('bili-rich-text', 'video-page-hide-emoji-small')
+            shadow.removeShadowStyle(
+                'bili-rich-text',
+                'video-page-hide-emoji-small',
+            )
         },
     },
     {
@@ -404,13 +497,19 @@ export const commentBasicItems: Item[] = [
             shadow.addShadowStyle(
                 'bili-rich-text',
                 'video-page-hide-emoji-large',
-                `#contents img[style^="width:50px"] {display: none !important; }
-                #contents img[style^="width:50px"] + span {margin-left: 0.5em; }
-                `,
+                `#contents img[style^="width:50px"] {
+                    display: none !important;
+                }
+                #contents img[style^="width:50px"] + span {
+                    margin-left: 0.5em;
+                }`,
             )
         },
         disableFn: () => {
-            shadow.removeShadowStyle('bili-rich-text', 'video-page-hide-emoji-large')
+            shadow.removeShadowStyle(
+                'bili-rich-text',
+                'video-page-hide-emoji-large',
+            )
         },
     },
     {
@@ -426,7 +525,10 @@ export const commentBasicItems: Item[] = [
             )
         },
         disableFn: () => {
-            shadow.removeShadowStyle('bili-rich-text', 'video-page-hide-emoji-large-zoom')
+            shadow.removeShadowStyle(
+                'bili-rich-text',
+                'video-page-hide-emoji-large-zoom',
+            )
         },
     },
     {
@@ -443,7 +545,10 @@ export const commentBasicItems: Item[] = [
             )
         },
         disableFn: () => {
-            shadow.removeShadowStyle('bili-comment-user-info', 'video-page-reply-user-name-color-pink')
+            shadow.removeShadowStyle(
+                'bili-comment-user-info',
+                'video-page-reply-user-name-color-pink',
+            )
         },
     },
     {
@@ -460,7 +565,10 @@ export const commentBasicItems: Item[] = [
             )
         },
         disableFn: () => {
-            shadow.removeShadowStyle('bili-comment-user-info', 'video-page-reply-user-name-color-default')
+            shadow.removeShadowStyle(
+                'bili-comment-user-info',
+                'video-page-reply-user-name-color-default',
+            )
         },
     },
     {
@@ -474,3 +582,5 @@ export const commentBasicItems: Item[] = [
         name: '隐藏 动态评论区 (动态页/空间页)',
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

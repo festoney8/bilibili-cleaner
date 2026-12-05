@@ -1,4 +1,4 @@
-import { Group } from '@/types/collection'
+import { Group } from '@src/types/collection'
 import { liveBasicItems } from './groups/basic'
 import { liveBelowItems } from './groups/below'
 import { liveHeaderCenterItems } from './groups/headerCenter'
@@ -56,3 +56,5 @@ export const liveGroups: Group[] = [
         items: liveHeaderRightItems,
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

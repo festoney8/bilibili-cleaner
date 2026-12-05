@@ -1,11 +1,17 @@
 <template>
     <div
         v-if="show"
-        class="fixed z-100000 block cursor-pointer overflow-hidden rounded-md bg-white text-[15px] text-black shadow-lg shadow-black/20"
+        :class="[
+            'fixed z-100000 block cursor-pointer overflow-hidden rounded-md',
+            'bg-white text-[15px] text-black shadow-lg shadow-black/20',
+        ]"
         :style="{ left: pos.left + 'px', top: pos.top + 'px' }"
     >
         <div v-for="(menu, index) in menuList" :key="index">
-            <div @click="menu.fn()?.catch(() => {})" class="px-2.5 py-1 hover:bg-[#00aeec] hover:text-white">
+            <div
+                @click="menu.fn()?.catch(() => {})"
+                class="px-2.5 py-1 hover:bg-[#00aeec] hover:text-white"
+            >
                 <span class="mr-0.5">◎</span>
                 {{ menu.name }}
             </div>
@@ -14,9 +20,9 @@
     </div>
 </template>
 <script setup lang="ts">
-import { filterContextMenuHandlers } from '@/modules/filters'
-import { FilterContextMenu } from '@/types/filter'
-import { logger } from '@/utils/logger'
+import { filterContextMenuHandlers } from '@src/modules/filters'
+import { FilterContextMenu } from '@src/types/filter'
+import { logger } from '@src/utils/logger'
 import { useEventListener } from '@vueuse/core'
 import { reactive, ref } from 'vue'
 
@@ -64,3 +70,5 @@ const handleTarget = (target: HTMLElement) => {
     }
 }
 </script>
+
+<!-- vi: set shiftwidth=4 tabstop=4 expandtab: -->

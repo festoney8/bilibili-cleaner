@@ -1,4 +1,4 @@
-import { Rule } from '@/types/collection'
+import { Rule } from '@src/types/collection'
 import {
     isPageBangumi,
     isPageChannel,
@@ -12,9 +12,9 @@ import {
     isPageSpace,
     isPageVideo,
     isPageWatchlater,
-} from '@/utils/pageType'
+} from '@src/utils/pageType'
 
-import { logger } from '@/utils/logger'
+import { logger } from '@src/utils/logger'
 
 import { bangumiGroups } from './bangumi'
 import { channelGroups } from './channel'
@@ -155,3 +155,5 @@ export const loadRuleStyle = () => {
         }
     }
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

@@ -27,7 +27,9 @@ html[video-page-subtitle-text-stroke-color] {
     .bili-subtitle-x-subtitle-panel-text,
     .bpx-player-subtitle-panel-text {
         background: unset !important;
-        background-color: var(--video-page-subtitle-text-stroke-color) !important;
+        background-color: var(
+            --video-page-subtitle-text-stroke-color
+        ) !important;
         background-clip: text !important;
     }
 }
@@ -37,17 +39,31 @@ html[video-page-subtitle-text-stroke-width] {
     .bpx-player-container:where([data-screen='normal'], [data-screen='wide']) {
         .bili-subtitle-x-subtitle-panel-text,
         .bpx-player-subtitle-panel-text {
-            -webkit-text-stroke: calc(0.6 * var(--video-page-subtitle-text-stroke-width)) transparent !important;
-            -moz-text-stroke: calc(0.6 * var(--video-page-subtitle-text-stroke-width)) transparent !important;
-            -ms-text-stroke: calc(0.6 * var(--video-page-subtitle-text-stroke-width)) transparent !important;
+            -webkit-text-stroke: calc(
+                    0.6 * var(--video-page-subtitle-text-stroke-width)
+                )
+                transparent !important;
+            -moz-text-stroke: calc(
+                    0.6 * var(--video-page-subtitle-text-stroke-width)
+                )
+                transparent !important;
+            -ms-text-stroke: calc(
+                    0.6 * var(--video-page-subtitle-text-stroke-width)
+                )
+                transparent !important;
         }
     }
     .bpx-player-container:where([data-screen='web'], [data-screen='full']) {
         .bili-subtitle-x-subtitle-panel-text,
         .bpx-player-subtitle-panel-text {
-            -webkit-text-stroke: var(--video-page-subtitle-text-stroke-width) transparent !important;
-            -moz-text-stroke: var(--video-page-subtitle-text-stroke-width) transparent !important;
-            -ms-text-stroke: var(--video-page-subtitle-text-stroke-width) transparent !important;
+            -webkit-text-stroke: var(--video-page-subtitle-text-stroke-width)
+                transparent !important;
+            -moz-text-stroke: var(--video-page-subtitle-text-stroke-width)
+                transparent !important;
+            -ms-text-stroke: var(--video-page-subtitle-text-stroke-width)
+                transparent !important;
         }
     }
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

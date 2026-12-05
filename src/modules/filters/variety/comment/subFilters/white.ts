@@ -1,5 +1,7 @@
-import { BooleanFilter } from '@/modules/filters/core/subFilters/booleanFilter'
-import { NumberMaxFilter } from '@/modules/filters/core/subFilters/numberMaxFilter'
+import {
+    BooleanFilter,
+    NumberMaxFilter,
+} from '@src/modules/filters/core/subFilters'
 
 export class CommentIsUpFilter extends BooleanFilter {}
 
@@ -14,3 +16,5 @@ export class CommentIsMeFilter extends BooleanFilter {}
 export class CommentLikeWhiteFilter extends NumberMaxFilter {}
 
 export class CommentRcountWhiteFilter extends NumberMaxFilter {}
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

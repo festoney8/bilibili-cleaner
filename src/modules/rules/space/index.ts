@@ -1,4 +1,4 @@
-import { Group } from '@/types/collection'
+import { Group } from '@src/types/collection'
 import { spaceBasicItems } from './groups/basic'
 import { spaceDynamicItems } from './groups/dynamic'
 import { spaceSidebarItems } from './groups/sidebar'
@@ -18,3 +18,5 @@ export const spaceGroups: Group[] = [
         fold: true,
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

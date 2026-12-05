@@ -1,9 +1,15 @@
-import { coreCheck } from '@/modules/filters/core/core'
-import config from '@/config'
+import { coreCheck } from '@src/modules/filters/core/core'
+import config from '@src/config'
 import emojiRegex from 'emoji-regex-xs'
-import { Group } from '@/types/collection'
-import { ContextMenuTargetHandler, FilterContextMenu, IMainFilter, SelectorResult, SubFilterPair } from '@/types/filter'
-import { logger } from '@/utils/logger'
+import { Group } from '@src/types/collection'
+import {
+    ContextMenuTargetHandler,
+    FilterContextMenu,
+    IMainFilter,
+    SelectorResult,
+    SubFilterPair,
+} from '@src/types/filter'
+import { logger } from '@src/utils/logger'
 import {
     isPageBangumi,
     isPageDynamic,
@@ -11,10 +17,10 @@ import {
     isPagePlaylist,
     isPageSpace,
     isPageVideo,
-} from '@/utils/pageType'
-import ShadowInstance from '@/utils/shadow'
+} from '@src/utils/pageType'
+import ShadowInstance from '@src/utils/shadow'
 import { GM_getValue, GM_setValue } from '$'
-import { showEle } from '@/utils/tool'
+import { showEle } from '@src/utils/tool'
 import { uniq } from 'es-toolkit/array'
 import { clamp } from 'es-toolkit/math'
 import { bots, botsSet } from '../extra/bots'
@@ -127,7 +133,9 @@ const emojiPattern = emojiRegex()
 
 // 获取被回复用户的用户名（回复 @XXX : xxxxxxxxx）
 const getReplyUserName = (comment: HTMLElement): string | undefined => {
-    const replyUserName = (comment as any).__data?.parent_reply_member?.name?.trim()
+    const replyUserName = (
+        comment as any
+    ).__data?.parent_reply_member?.name?.trim()
     if (replyUserName) {
         return replyUserName
     }
@@ -159,20 +167,28 @@ const atUserNameRegExp = /@[\p{L}\p{M}\p{N}_-]{2,30}(?![\p{L}\p{M}\p{N}_-])/gu
 const getPureCommentMessage = (comment: HTMLElement): string => {
     const replyUserName = getReplyUserName(comment)
     const atUserNames = getAtUserNames(comment)
-    let message = ((comment as any).__data?.content?.message ?? '').trim() as string
+    let message = (
+        (comment as any).__data?.content?.message ?? ''
+    ).trim() as string
     // 去除回复前缀
     if (replyUserName) {
         try {
-            const re = new RegExp(String.raw`^回复\s*@${escapeRegExp(replyUserName)}\s*:`)
+            const re = new RegExp(
+                String.raw`^回复\s*@${escapeRegExp(replyUserName)}\s*:`,
+            )
             message = message.replace(re, '').trim()
         } catch (err) {
-            logger.error('getPureCommentMessage remove replyUserName error', err)
+            logger.error(
+                'getPureCommentMessage remove replyUserName error',
+                err,
+            )
         }
     }
     // 去除多个 @XXXX 内容
     if (atUserNames.length > 0) {
         try {
-            const re = new RegExp(String.raw`\s*@(?:${atUserNames.map(escapeRegExp).join('|')})\s*`, 'g')
+            const names = atUserNames.map(escapeRegExp).join('|')
+            const re = new RegExp(String.raw`\s*@(?:${names})\s*`, 'g')
             message = message.replace(re, ' ')
         } catch (err) {
             logger.error('getPureCommentMessage remove atUserNames error', err)
@@ -208,7 +224,10 @@ const selectorFns = {
         return getAtUserNames(comment).length > 0
     },
     callUserOnly: (comment: HTMLElement): SelectorResult => {
-        return getAtUserNames(comment).length > 0 && getPureCommentMessage(comment) === ''
+        return (
+            getAtUserNames(comment).length > 0 &&
+            getPureCommentMessage(comment) === ''
+        )
     },
     level: (comment: HTMLElement): SelectorResult => {
         return (comment as any).__data?.member?.level_info?.current_level
@@ -247,7 +266,10 @@ const selectorFns = {
         if (!me) {
             return false
         }
-        if ((comment as any).__data?.member?.uname === me || getAtUserNames(comment).includes(me)) {
+        if (
+            (comment as any).__data?.member?.uname === me ||
+            getAtUserNames(comment).includes(me)
+        ) {
             return true
         }
         return false
@@ -279,7 +301,11 @@ const selectorFns = {
     },
 }
 
-const updateCommentRpidLevelMap = (comments: HTMLElement[], hiddenIndexes: Set<number>, initial: boolean) => {
+const updateCommentRpidLevelMap = (
+    comments: HTMLElement[],
+    hiddenIndexes: Set<number>,
+    initial: boolean,
+) => {
     hiddenIndexes.forEach((index) => {
         const comment = comments[index]
         const rpid = selectorFns.rpid(comment)
@@ -344,22 +370,43 @@ class CommentFilterCommon implements IMainFilter {
 
     init() {
         // 黑名单
-        this.commentUsernameFilter.setParam(GM_getValue(GM_KEYS.black.username.valueKey, []))
-        this.commentUsernameKeywordFilter.setParam(GM_getValue(GM_KEYS.black.usernameKeyword.valueKey, []))
-        this.commentContentFilter.setParam(GM_getValue(GM_KEYS.black.content.valueKey, []))
-        this.commentLevelFilter.setParam(GM_getValue(GM_KEYS.black.level.valueKey, 0))
+        this.commentUsernameFilter.setParam(
+            GM_getValue(GM_KEYS.black.username.valueKey, []),
+        )
+        this.commentUsernameKeywordFilter.setParam(
+            GM_getValue(GM_KEYS.black.usernameKeyword.valueKey, []),
+        )
+        this.commentContentFilter.setParam(
+            GM_getValue(GM_KEYS.black.content.valueKey, []),
+        )
+        this.commentLevelFilter.setParam(
+            GM_getValue(GM_KEYS.black.level.valueKey, 0),
+        )
         const chainLevel = GM_getValue(GM_KEYS.black.chain.valueKey, 1)
-        this.commentChainLevel = typeof chainLevel === 'number' ? clamp(chainLevel, 0, 10) : 1
+        this.commentChainLevel =
+            typeof chainLevel === 'number' ? clamp(chainLevel, 0, 10) : 1
         this.commentBotFilter.setParam(bots)
-        this.commentAdFilter.setParam([`/(bili2233\\.cn|b23\\.tv)\\/(mall-|cm-)|领券|gaoneng\\.bilibili\\.com/`])
+        this.commentAdFilter.setParam([
+            '/(bili2233\\.cn|b23\\.tv)\\/(mall-|cm-)|' +
+                '领券|gaoneng\\.bilibili\\.com/',
+        ])
         // 白名单
         const likeWhiteThreshold = GM_getValue(GM_KEYS.white.like.valueKey, -1)
-        if (typeof likeWhiteThreshold === 'number' && likeWhiteThreshold >= 0) {
+        if (
+            typeof likeWhiteThreshold === 'number' &&
+            likeWhiteThreshold >= 0
+        ) {
             this.commentLikeWhiteFilter.setParam(likeWhiteThreshold)
             this.commentLikeWhiteFilter.enable()
         }
-        const rcountWhiteThreshold = GM_getValue(GM_KEYS.white.rcount.valueKey, -1)
-        if (typeof rcountWhiteThreshold === 'number' && rcountWhiteThreshold >= 0) {
+        const rcountWhiteThreshold = GM_getValue(
+            GM_KEYS.white.rcount.valueKey,
+            -1,
+        )
+        if (
+            typeof rcountWhiteThreshold === 'number' &&
+            rcountWhiteThreshold >= 0
+        ) {
             this.commentRcountWhiteFilter.setParam(rcountWhiteThreshold)
             this.commentRcountWhiteFilter.enable()
         }
@@ -391,11 +438,15 @@ class CommentFilterCommon implements IMainFilter {
 
         let rootComments: HTMLElement[] = []
         if (ShadowInstance.shadowStore.has('BILI-COMMENT-THREAD-RENDERER')) {
-            rootComments = Array.from(ShadowInstance.shadowStore.get('BILI-COMMENT-THREAD-RENDERER')!).map(
-                (v) => v.host as HTMLElement,
-            )
+            rootComments = Array.from(
+                ShadowInstance.shadowStore.get(
+                    'BILI-COMMENT-THREAD-RENDERER',
+                )!,
+            ).map((v) => v.host as HTMLElement)
             if (mode === 'incr') {
-                rootComments = rootComments.filter((v) => !v.hasAttribute(config.filterVisitSign))
+                rootComments = rootComments.filter(
+                    (v) => !v.hasAttribute(config.filterVisitSign),
+                )
             }
         }
         if (!rootComments.length) {
@@ -432,30 +483,58 @@ class CommentFilterCommon implements IMainFilter {
         }
 
         const blackPairs: SubFilterPair[] = []
-        this.commentUsernameFilter.isEnable && blackPairs.push([this.commentUsernameFilter, selectorFns.username])
+        this.commentUsernameFilter.isEnable &&
+            blackPairs.push([this.commentUsernameFilter, selectorFns.username])
         this.commentUsernameKeywordFilter.isEnable &&
-            blackPairs.push([this.commentUsernameKeywordFilter, selectorFns.username])
-        this.commentContentFilter.isEnable && blackPairs.push([this.commentContentFilter, selectorFns.content])
-        this.commentLevelFilter.isEnable && blackPairs.push([this.commentLevelFilter, selectorFns.level])
-        this.commentNoFaceFilter.isEnable && blackPairs.push([this.commentNoFaceFilter, selectorFns.noface])
-        this.commentCallBotFilter.isEnable && blackPairs.push([this.commentCallBotFilter, selectorFns.callBot])
-        this.commentCallUserFilter.isEnable && blackPairs.push([this.commentCallUserFilter, selectorFns.callUser])
+            blackPairs.push([
+                this.commentUsernameKeywordFilter,
+                selectorFns.username,
+            ])
+        this.commentContentFilter.isEnable &&
+            blackPairs.push([this.commentContentFilter, selectorFns.content])
+        this.commentLevelFilter.isEnable &&
+            blackPairs.push([this.commentLevelFilter, selectorFns.level])
+        this.commentNoFaceFilter.isEnable &&
+            blackPairs.push([this.commentNoFaceFilter, selectorFns.noface])
+        this.commentCallBotFilter.isEnable &&
+            blackPairs.push([this.commentCallBotFilter, selectorFns.callBot])
+        this.commentCallUserFilter.isEnable &&
+            blackPairs.push([this.commentCallUserFilter, selectorFns.callUser])
         this.commentCallUserOnlyFilter.isEnable &&
-            blackPairs.push([this.commentCallUserOnlyFilter, selectorFns.callUserOnly])
-        this.commentEmojiOnlyFilter.isEnable && blackPairs.push([this.commentEmojiOnlyFilter, selectorFns.emojiOnly])
+            blackPairs.push([
+                this.commentCallUserOnlyFilter,
+                selectorFns.callUserOnly,
+            ])
+        this.commentEmojiOnlyFilter.isEnable &&
+            blackPairs.push([
+                this.commentEmojiOnlyFilter,
+                selectorFns.emojiOnly,
+            ])
 
         const whitePairs: SubFilterPair[] = []
-        this.commentIsUpFilter.isEnable && whitePairs.push([this.commentIsUpFilter, selectorFns.isUp])
-        this.commentIsPinFilter.isEnable && whitePairs.push([this.commentIsPinFilter, selectorFns.isPin])
-        this.commentIsNoteFilter.isEnable && whitePairs.push([this.commentIsNoteFilter, selectorFns.isNote])
-        this.commentIsLinkFilter.isEnable && whitePairs.push([this.commentIsLinkFilter, selectorFns.isLink])
-        this.commentIsMeFilter.isEnable && whitePairs.push([this.commentIsMeFilter, selectorFns.isMe])
-        this.commentLikeWhiteFilter.isEnable && whitePairs.push([this.commentLikeWhiteFilter, selectorFns.like])
-        this.commentRcountWhiteFilter.isEnable && whitePairs.push([this.commentRcountWhiteFilter, selectorFns.rcount])
+        this.commentIsUpFilter.isEnable &&
+            whitePairs.push([this.commentIsUpFilter, selectorFns.isUp])
+        this.commentIsPinFilter.isEnable &&
+            whitePairs.push([this.commentIsPinFilter, selectorFns.isPin])
+        this.commentIsNoteFilter.isEnable &&
+            whitePairs.push([this.commentIsNoteFilter, selectorFns.isNote])
+        this.commentIsLinkFilter.isEnable &&
+            whitePairs.push([this.commentIsLinkFilter, selectorFns.isLink])
+        this.commentIsMeFilter.isEnable &&
+            whitePairs.push([this.commentIsMeFilter, selectorFns.isMe])
+        this.commentLikeWhiteFilter.isEnable &&
+            whitePairs.push([this.commentLikeWhiteFilter, selectorFns.like])
+        this.commentRcountWhiteFilter.isEnable &&
+            whitePairs.push([
+                this.commentRcountWhiteFilter,
+                selectorFns.rcount,
+            ])
 
         const forceBlackPairs: SubFilterPair[] = []
-        this.commentAdFilter.isEnable && forceBlackPairs.push([this.commentAdFilter, selectorFns.content])
-        this.commentBotFilter.isEnable && forceBlackPairs.push([this.commentBotFilter, selectorFns.username])
+        this.commentAdFilter.isEnable &&
+            forceBlackPairs.push([this.commentAdFilter, selectorFns.content])
+        this.commentBotFilter.isEnable &&
+            forceBlackPairs.push([this.commentBotFilter, selectorFns.username])
 
         const rootBlackIdxSet = await coreCheck(
             rootComments,
@@ -468,7 +547,9 @@ class CommentFilterCommon implements IMainFilter {
         )
         const time = (performance.now() - timer).toFixed(1)
         logger.debug(
-            `CommentFilterCommon hide ${rootBlackIdxSet.size} in ${rootComments.length} root comments, mode=${mode}, time=${time}`,
+            `CommentFilterCommon hide ${rootBlackIdxSet.size} ` +
+                `in ${rootComments.length} root comments, ` +
+                `mode=${mode}, time=${time}`,
         )
     }
 
@@ -502,11 +583,13 @@ class CommentFilterCommon implements IMainFilter {
 
         let subComments: HTMLElement[] = []
         if (ShadowInstance.shadowStore.has('BILI-COMMENT-REPLY-RENDERER')) {
-            subComments = Array.from(ShadowInstance.shadowStore.get('BILI-COMMENT-REPLY-RENDERER')!).map(
-                (v) => v.host as HTMLElement,
-            )
+            subComments = Array.from(
+                ShadowInstance.shadowStore.get('BILI-COMMENT-REPLY-RENDERER')!,
+            ).map((v) => v.host as HTMLElement)
             if (mode === 'incr') {
-                subComments = subComments.filter((v) => !v.hasAttribute(config.filterVisitSign))
+                subComments = subComments.filter(
+                    (v) => !v.hasAttribute(config.filterVisitSign),
+                )
             }
         }
         if (!subComments.length) {
@@ -540,27 +623,49 @@ class CommentFilterCommon implements IMainFilter {
         }
 
         const blackPairs: SubFilterPair[] = []
-        this.commentUsernameFilter.isEnable && blackPairs.push([this.commentUsernameFilter, selectorFns.username])
+        this.commentUsernameFilter.isEnable &&
+            blackPairs.push([this.commentUsernameFilter, selectorFns.username])
         this.commentUsernameKeywordFilter.isEnable &&
-            blackPairs.push([this.commentUsernameKeywordFilter, selectorFns.username])
-        this.commentContentFilter.isEnable && blackPairs.push([this.commentContentFilter, selectorFns.content])
-        this.commentLevelFilter.isEnable && blackPairs.push([this.commentLevelFilter, selectorFns.level])
-        this.commentNoFaceFilter.isEnable && blackPairs.push([this.commentNoFaceFilter, selectorFns.noface])
-        this.commentBotFilter.isEnable && blackPairs.push([this.commentBotFilter, selectorFns.username])
-        this.commentCallBotFilter.isEnable && blackPairs.push([this.commentCallBotFilter, selectorFns.callBot])
-        this.commentCallUserFilter.isEnable && blackPairs.push([this.commentCallUserFilter, selectorFns.callUser])
+            blackPairs.push([
+                this.commentUsernameKeywordFilter,
+                selectorFns.username,
+            ])
+        this.commentContentFilter.isEnable &&
+            blackPairs.push([this.commentContentFilter, selectorFns.content])
+        this.commentLevelFilter.isEnable &&
+            blackPairs.push([this.commentLevelFilter, selectorFns.level])
+        this.commentNoFaceFilter.isEnable &&
+            blackPairs.push([this.commentNoFaceFilter, selectorFns.noface])
+        this.commentBotFilter.isEnable &&
+            blackPairs.push([this.commentBotFilter, selectorFns.username])
+        this.commentCallBotFilter.isEnable &&
+            blackPairs.push([this.commentCallBotFilter, selectorFns.callBot])
+        this.commentCallUserFilter.isEnable &&
+            blackPairs.push([this.commentCallUserFilter, selectorFns.callUser])
         this.commentCallUserOnlyFilter.isEnable &&
-            blackPairs.push([this.commentCallUserOnlyFilter, selectorFns.callUserOnly])
-        this.commentEmojiOnlyFilter.isEnable && blackPairs.push([this.commentEmojiOnlyFilter, selectorFns.emojiOnly])
+            blackPairs.push([
+                this.commentCallUserOnlyFilter,
+                selectorFns.callUserOnly,
+            ])
+        this.commentEmojiOnlyFilter.isEnable &&
+            blackPairs.push([
+                this.commentEmojiOnlyFilter,
+                selectorFns.emojiOnly,
+            ])
 
         const whitePairs: SubFilterPair[] = []
-        this.commentIsUpFilter.isEnable && whitePairs.push([this.commentIsUpFilter, selectorFns.isUp])
-        this.commentIsLinkFilter.isEnable && whitePairs.push([this.commentIsLinkFilter, selectorFns.isLink])
-        this.commentIsMeFilter.isEnable && whitePairs.push([this.commentIsMeFilter, selectorFns.isMe])
-        this.commentLikeWhiteFilter.isEnable && whitePairs.push([this.commentLikeWhiteFilter, selectorFns.like])
+        this.commentIsUpFilter.isEnable &&
+            whitePairs.push([this.commentIsUpFilter, selectorFns.isUp])
+        this.commentIsLinkFilter.isEnable &&
+            whitePairs.push([this.commentIsLinkFilter, selectorFns.isLink])
+        this.commentIsMeFilter.isEnable &&
+            whitePairs.push([this.commentIsMeFilter, selectorFns.isMe])
+        this.commentLikeWhiteFilter.isEnable &&
+            whitePairs.push([this.commentLikeWhiteFilter, selectorFns.like])
 
         const forceBlackPairs: SubFilterPair[] = []
-        this.commentAdFilter.isEnable && forceBlackPairs.push([this.commentAdFilter, selectorFns.content])
+        this.commentAdFilter.isEnable &&
+            forceBlackPairs.push([this.commentAdFilter, selectorFns.content])
 
         const subBlackIdxSet = await coreCheck(
             subComments,
@@ -579,7 +684,10 @@ class CommentFilterCommon implements IMainFilter {
             for (let round = 1; round <= this.commentChainLevel; round++) {
                 const chainBlackPairs = [
                     ...blackPairs,
-                    [this.commentChainFilter, selectorFns.isReplyToFiltered] as SubFilterPair,
+                    [
+                        this.commentChainFilter,
+                        selectorFns.isReplyToFiltered,
+                    ] as SubFilterPair,
                 ]
                 chainBlackIdxSet = await coreCheck(
                     subComments,
@@ -594,17 +702,27 @@ class CommentFilterCommon implements IMainFilter {
             }
         }
         const time = (performance.now() - timer).toFixed(1)
+        const hiddenCount = new Set([...subBlackIdxSet, ...chainBlackIdxSet])
+            .size
         logger.debug(
-            `CommentFilterCommon hide ${new Set([...subBlackIdxSet, ...chainBlackIdxSet]).size} in ${subComments.length} sub comments, mode=${mode}, time=${time}`,
+            `CommentFilterCommon hide ${hiddenCount} ` +
+                `in ${subComments.length} sub comments, ` +
+                `mode=${mode}, time=${time}`,
         )
     }
 
     check(mode?: 'full' | 'incr') {
         this.checkRoot(mode).catch((err) => {
-            logger.error(`CommentFilterCommon checkRoot mode=${mode} error`, err)
+            logger.error(
+                `CommentFilterCommon checkRoot mode=${mode} error`,
+                err,
+            )
         })
         this.checkSub(mode).catch((err) => {
-            logger.error(`CommentFilterCommon checkSub mode=${mode} error`, err)
+            logger.error(
+                `CommentFilterCommon checkSub mode=${mode} error`,
+                err,
+            )
         })
     }
 
@@ -669,11 +787,16 @@ export const commentFilterCommonGroups: Group[] = [
                 type: 'editor',
                 id: GM_KEYS.black.username.valueKey,
                 name: '编辑 评论用户黑名单',
-                description: ['本黑名单与UP主黑名单互不影响', '右键屏蔽的用户会出现在首行'],
+                description: [
+                    '本黑名单与UP主黑名单互不影响',
+                    '右键屏蔽的用户会出现在首行',
+                ],
                 editorTitle: '评论区 用户黑名单',
                 editorDescription: ['每行一个用户名，保存时自动去重'],
                 saveFn: async () => {
-                    mainFilter.commentUsernameFilter.setParam(GM_getValue(GM_KEYS.black.username.valueKey, []))
+                    mainFilter.commentUsernameFilter.setParam(
+                        GM_getValue(GM_KEYS.black.username.valueKey, []),
+                    )
                     mainFilter.check('full')
                 },
             },
@@ -703,7 +826,10 @@ export const commentFilterCommonGroups: Group[] = [
                 ],
                 saveFn: async () => {
                     mainFilter.commentUsernameKeywordFilter.setParam(
-                        GM_getValue(GM_KEYS.black.usernameKeyword.valueKey, []),
+                        GM_getValue(
+                            GM_KEYS.black.usernameKeyword.valueKey,
+                            [],
+                        ),
                     )
                     mainFilter.check('full')
                 },
@@ -740,7 +866,9 @@ export const commentFilterCommonGroups: Group[] = [
                     '鼠标划选评论内容并复制，即可得到表情包原文',
                 ],
                 saveFn: async () => {
-                    mainFilter.commentContentFilter.setParam(GM_getValue(GM_KEYS.black.content.valueKey, []))
+                    mainFilter.commentContentFilter.setParam(
+                        GM_getValue(GM_KEYS.black.content.valueKey, []),
+                    )
                     mainFilter.check('full')
                 },
             },
@@ -890,7 +1018,11 @@ export const commentFilterCommonGroups: Group[] = [
                 type: 'switch',
                 id: GM_KEYS.black.chain.statusKey,
                 name: '启用 链式过滤（实验功能）',
-                description: ['连坐机制，回复评论一并被过滤', '只对二级评论生效', '轻微影响过滤性能'],
+                description: [
+                    '连坐机制，回复评论一并被过滤',
+                    '只对二级评论生效',
+                    '轻微影响过滤性能',
+                ],
                 noStyle: true,
                 enableFn: () => {
                     mainFilter.commentChainFilter.enable()
@@ -1061,7 +1193,9 @@ export const commentFilterCommonGroups: Group[] = [
 ]
 
 // 右键菜单handler
-export const commentFilterCommonHandler: ContextMenuTargetHandler = (target: HTMLElement): FilterContextMenu[] => {
+export const commentFilterCommonHandler: ContextMenuTargetHandler = (
+    target: HTMLElement,
+): FilterContextMenu[] => {
     if (!(
         isPageVideo() ||
         isPagePlaylist() ||
@@ -1087,11 +1221,18 @@ export const commentFilterCommonHandler: ContextMenuTargetHandler = (target: HTM
                     try {
                         mainFilter.commentUsernameFilter.addParam(username)
                         mainFilter.check('full')
-                        const arr: string[] = GM_getValue(GM_KEYS.black.username.valueKey, [])
+                        const arr: string[] = GM_getValue(
+                            GM_KEYS.black.username.valueKey,
+                            [],
+                        )
                         arr.unshift(username)
                         GM_setValue(GM_KEYS.black.username.valueKey, uniq(arr))
                     } catch (err) {
-                        logger.error(`commentFilterCommonHandler add username ${username} failed`, err)
+                        logger.error(
+                            'commentFilterCommonHandler add username ' +
+                                `${username} failed`,
+                            err,
+                        )
                     }
                 },
             })
@@ -1099,3 +1240,5 @@ export const commentFilterCommonHandler: ContextMenuTargetHandler = (target: HTM
     }
     return menus
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

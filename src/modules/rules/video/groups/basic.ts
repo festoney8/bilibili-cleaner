@@ -1,7 +1,7 @@
-import { Item } from '@/types/item'
+import { Item } from '@src/types/item'
 import { GM_getValue } from '$'
-import { matchAvidBvid, matchBvid } from '@/utils/tool'
-import URLHandlerInstance from '@/utils/urlHandler'
+import { matchAvidBvid, matchBvid } from '@src/utils/tool'
+import URLHandlerInstance from '@src/utils/urlHandler'
 
 export const videoBasicItems: Item[] = [
     {
@@ -27,13 +27,19 @@ export const videoBasicItems: Item[] = [
                 const XOR_CODE = 23442827791579n
                 const MASK_CODE = 2251799813685247n
                 const BASE = 58n
-                const data = 'FcwAPNKTMug3GV5Lj7EJnHpWsx4tb8haYeviqBz6rkCy12mUSDQX9RdoZf'
+                const data =
+                    'FcwAPNKTMug3GV5Lj7EJnHpWsx4tb' +
+                    '8haYeviqBz6rkCy12mUSDQX9RdoZf'
                 const dec = (bvid: string): number => {
                     const bvidArr = Array.from<string>(bvid)
                     ;[bvidArr[3], bvidArr[9]] = [bvidArr[9], bvidArr[3]]
                     ;[bvidArr[4], bvidArr[7]] = [bvidArr[7], bvidArr[4]]
                     bvidArr.splice(0, 3)
-                    const tmp = bvidArr.reduce((pre, bvidChar) => pre * BASE + BigInt(data.indexOf(bvidChar)), 0n)
+                    const tmp = bvidArr.reduce(
+                        (pre, bvidChar) =>
+                            pre * BASE + BigInt(data.indexOf(bvidChar)),
+                        0n,
+                    )
                     return Number((tmp & MASK_CODE) ^ XOR_CODE)
                 }
 
@@ -49,10 +55,12 @@ export const videoBasicItems: Item[] = [
                                 partNum += `?p=${params.get('p')}`
                             }
                             const aid = dec(bvid)
+                            const baseUrl =
+                                'https://www.bilibili.com/video/av' + aid
                             if (partNum || urlObj.hash) {
-                                return `https://www.bilibili.com/video/av${aid}/${partNum}${urlObj.hash}`
+                                return `${baseUrl}/${partNum}${urlObj.hash}`
                             }
-                            return `https://www.bilibili.com/video/av${aid}`
+                            return baseUrl
                         }
                     }
                     return url
@@ -82,28 +90,43 @@ export const videoBasicItems: Item[] = [
                     // 若replace element, 会在切换视频后无法更新视频分享数量, 故直接新增click事件覆盖剪贴板
                     shareBtn.addEventListener('click', () => {
                         let title = document.querySelector(
-                            '.video-info-title .video-title, #viewbox_report > h1, .video-title-href',
+                            '.video-info-title .video-title, ' +
+                                '#viewbox_report > h1, .video-title-href',
                         )?.textContent
-                        const prefix = document.querySelector('#categoryPill')?.textContent
+                        const prefix =
+                            document.querySelector(
+                                '#categoryPill',
+                            )?.textContent
                         if (prefix && title && title.startsWith(prefix)) {
                             title = title.slice(prefix.length).trim()
                         }
-                        if (title && !title.match(/^[（【［《「＜｛〔〖〈『].*|.*[）】］》」＞｝〕〗〉』]$/)) {
+                        if (
+                            title &&
+                            !title.match(
+                                /^[（【［《「＜｛〔〖〈『].*|.*[）】］》」＞｝〕〗〉』]$/,
+                            )
+                        ) {
                             title = `【${title}】`
                         }
                         // 匹配av号, BV号, 分P号
                         const avbv = matchAvidBvid(location.href)
-                        let domain = GM_getValue('video-page-simple-share-domain')
+                        let domain = GM_getValue(
+                            'video-page-simple-share-domain',
+                        )
                         if (!domain || domain === 'disable') {
                             domain = 'www.bilibili.com/video'
                         }
-                        let shareText = title ? `${title} \nhttps://${domain}/${avbv}` : `https://${domain}/${avbv}`
+                        let shareText = title
+                            ? `${title} \nhttps://${domain}/${avbv}`
+                            : `https://${domain}/${avbv}`
                         const urlObj = new URL(location.href)
                         const params = new URLSearchParams(urlObj.search)
                         if (params.has('p')) {
                             shareText += `?p=${params.get('p')}`
                         }
-                        navigator.clipboard.writeText(shareText).catch(() => {})
+                        navigator.clipboard
+                            .writeText(shareText)
+                            .catch(() => {})
                     })
                     clearInterval(id)
                 } else if (counter > 50) {
@@ -151,3 +174,5 @@ export const videoBasicItems: Item[] = [
         ],
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

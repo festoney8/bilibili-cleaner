@@ -1,4 +1,4 @@
-import { Group } from '@/types/collection'
+import { Group } from '@src/types/collection'
 import { watchlaterBasicItems } from './groups/basic'
 
 export const watchlaterGroups: Group[] = [
@@ -7,3 +7,5 @@ export const watchlaterGroups: Group[] = [
         items: watchlaterBasicItems,
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

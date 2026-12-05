@@ -18,3 +18,5 @@ import ArticleFilterPanelView from './views/ArticleFilterPanelView.vue'
 import SideBtnView from './views/SideBtnView.vue'
 import VideoFilterPanelView from './views/VideoFilterPanelView.vue'
 </script>
+
+<!-- vi: set shiftwidth=4 tabstop=4 expandtab: -->

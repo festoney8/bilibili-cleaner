@@ -1,4 +1,4 @@
-import { Item } from '@/types/item'
+import { Item } from '@src/types/item'
 
 export const dynamicBasicItems: Item[] = [
     {
@@ -12,3 +12,5 @@ export const dynamicBasicItems: Item[] = [
         name: '交换 左栏与右栏位置',
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

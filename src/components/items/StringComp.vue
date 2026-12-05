@@ -5,15 +5,22 @@
             type="text"
             v-model="currValue"
             @keydown.stop
-            class="ml-4 block flex-1 rounded-md border border-gray-300 bg-white p-1.5 text-sm outline-hidden invalid:border-red-500 focus:border-gray-500 focus:invalid:border-red-500"
+            :class="[
+                'ml-4 block flex-1 rounded-md border border-gray-300 bg-white',
+                'p-1.5 text-sm outline-hidden invalid:border-red-500',
+                'focus:border-gray-500 focus:invalid:border-red-500',
+            ]"
         />
     </div>
-    <DescriptionComp v-if="description?.length" :description="description"></DescriptionComp>
+    <DescriptionComp
+        v-if="description?.length"
+        :description="description"
+    ></DescriptionComp>
 </template>
 
 <script setup lang="ts">
-import { IStringItem } from '@/types/item'
-import { logger } from '@/utils/logger'
+import { IStringItem } from '@src/types/item'
+import { logger } from '@src/utils/logger'
 import { GM_getValue, GM_setValue } from '$'
 import { watchThrottled } from '@vueuse/core'
 import { ref } from 'vue'
@@ -30,12 +37,17 @@ watchThrottled(
             // 样式生效、失效
             if (oldValue === item.disableValue) {
                 if (!item.noStyle) {
-                    document.documentElement.setAttribute(item.attrName ?? item.id, '')
+                    document.documentElement.setAttribute(
+                        item.attrName ?? item.id,
+                        '',
+                    )
                 }
             }
             if (newValue === item.disableValue) {
                 if (!item.noStyle) {
-                    document.documentElement.removeAttribute(item.attrName ?? item.id)
+                    document.documentElement.removeAttribute(
+                        item.attrName ?? item.id,
+                    )
                 }
             } else if (currValue.value !== oldValue) {
                 item.fn(currValue.value)?.catch((err) => {
@@ -50,3 +62,5 @@ watchThrottled(
     { throttle: 250, trailing: true },
 )
 </script>
+
+<!-- vi: set shiftwidth=4 tabstop=4 expandtab: -->

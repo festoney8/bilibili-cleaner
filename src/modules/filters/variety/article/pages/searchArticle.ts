@@ -1,13 +1,26 @@
-import { coreCheck } from '@/modules/filters/core/core'
-import config from '@/config'
-import { Group } from '@/types/collection'
-import { ContextMenuTargetHandler, FilterContextMenu, IMainFilter, SelectorResult, SubFilterPair } from '@/types/filter'
-import { logger } from '@/utils/logger'
+import { coreCheck } from '@src/modules/filters/core/core'
+import config from '@src/config'
+import { Group } from '@src/types/collection'
+import {
+    ContextMenuTargetHandler,
+    FilterContextMenu,
+    IMainFilter,
+    SelectorResult,
+    SubFilterPair,
+} from '@src/types/filter'
+import { logger } from '@src/utils/logger'
 import { GM_getValue, GM_setValue } from '$'
 import { uniq } from 'es-toolkit/array'
-import { showEle, waitForEle } from '@/utils/tool'
-import { ArticleAuthorFilter, ArticleAuthorKeywordFilter, ArticleTitleKeywordFilter } from '../subFilters/black'
-import { ArticleAuthorWhiteFilter, ArticleTitleKeywordWhiteFilter } from '../subFilters/white'
+import { showEle, waitForEle } from '@src/utils/tool'
+import {
+    ArticleAuthorFilter,
+    ArticleAuthorKeywordFilter,
+    ArticleTitleKeywordFilter,
+} from '../subFilters/black'
+import {
+    ArticleAuthorWhiteFilter,
+    ArticleTitleKeywordWhiteFilter,
+} from '../subFilters/white'
 
 const GM_KEYS = {
     black: {
@@ -41,7 +54,10 @@ const selectorFns = {
         return card.querySelector('.atc-author .lh_xs')?.textContent?.trim()
     },
     title: (card: HTMLElement): SelectorResult => {
-        return card.querySelector('.i_card_title a')?.getAttribute('title')?.trim()
+        return card
+            .querySelector('.i_card_title a')
+            ?.getAttribute('title')
+            ?.trim()
     },
 }
 
@@ -54,11 +70,26 @@ class ArticleFilterSearch implements IMainFilter {
     articleTitleKeywordWhiteFilter = new ArticleTitleKeywordWhiteFilter()
 
     init() {
-        const blacklist = GM_getValue<string[]>(GM_KEYS.black.author.valueKey, [])
-        const keywordBlacklist = GM_getValue<string[]>(GM_KEYS.black.authorKeyword.valueKey, [])
-        const titleKeywordBlacklist = GM_getValue<string[]>(GM_KEYS.black.title.valueKey, [])
-        const whitelist = GM_getValue<string[]>(GM_KEYS.white.author.valueKey, [])
-        const titleKeywordWhitelist = GM_getValue<string[]>(GM_KEYS.white.title.valueKey, [])
+        const blacklist = GM_getValue<string[]>(
+            GM_KEYS.black.author.valueKey,
+            [],
+        )
+        const keywordBlacklist = GM_getValue<string[]>(
+            GM_KEYS.black.authorKeyword.valueKey,
+            [],
+        )
+        const titleKeywordBlacklist = GM_getValue<string[]>(
+            GM_KEYS.black.title.valueKey,
+            [],
+        )
+        const whitelist = GM_getValue<string[]>(
+            GM_KEYS.white.author.valueKey,
+            [],
+        )
+        const titleKeywordWhitelist = GM_getValue<string[]>(
+            GM_KEYS.white.title.valueKey,
+            [],
+        )
         this.articleAuthorFilter.setParam(blacklist)
         this.articleAuthorKeywordFilter.setParam(keywordBlacklist)
         this.articleTitleKeywordFilter.setParam(titleKeywordBlacklist)
@@ -72,7 +103,8 @@ class ArticleFilterSearch implements IMainFilter {
             return
         }
 
-        const mediaList = this.target.querySelector<HTMLElement>('div.media-list')
+        const mediaList =
+            this.target.querySelector<HTMLElement>('div.media-list')
         if (!mediaList) {
             return
         }
@@ -101,34 +133,66 @@ class ArticleFilterSearch implements IMainFilter {
         if (config.isDebugMode) {
             cards.forEach((c) => {
                 logger.debug(
-                    [`ArticleFilterSearch`, `author: ${selectorFns.author(c)}`, `title: ${selectorFns.title(c)}`].join(
-                        '\n',
-                    ),
+                    [
+                        `ArticleFilterSearch`,
+                        `author: ${selectorFns.author(c)}`,
+                        `title: ${selectorFns.title(c)}`,
+                    ].join('\n'),
                 )
             })
         }
 
         const blackPairs: SubFilterPair[] = []
-        this.articleAuthorFilter.isEnable && blackPairs.push([this.articleAuthorFilter, selectorFns.author])
+        this.articleAuthorFilter.isEnable &&
+            blackPairs.push([this.articleAuthorFilter, selectorFns.author])
         this.articleAuthorKeywordFilter.isEnable &&
-            blackPairs.push([this.articleAuthorKeywordFilter, selectorFns.author])
-        this.articleTitleKeywordFilter.isEnable && blackPairs.push([this.articleTitleKeywordFilter, selectorFns.title])
+            blackPairs.push([
+                this.articleAuthorKeywordFilter,
+                selectorFns.author,
+            ])
+        this.articleTitleKeywordFilter.isEnable &&
+            blackPairs.push([
+                this.articleTitleKeywordFilter,
+                selectorFns.title,
+            ])
 
         const whitePairs: SubFilterPair[] = []
-        this.articleAuthorWhiteFilter.isEnable && whitePairs.push([this.articleAuthorWhiteFilter, selectorFns.author])
+        this.articleAuthorWhiteFilter.isEnable &&
+            whitePairs.push([
+                this.articleAuthorWhiteFilter,
+                selectorFns.author,
+            ])
         this.articleTitleKeywordWhiteFilter.isEnable &&
-            whitePairs.push([this.articleTitleKeywordWhiteFilter, selectorFns.title])
+            whitePairs.push([
+                this.articleTitleKeywordWhiteFilter,
+                selectorFns.title,
+            ])
 
-        const blackIdxSet = await coreCheck(cards, true, 'sign', blackPairs, whitePairs)
+        const blackIdxSet = await coreCheck(
+            cards,
+            true,
+            'sign',
+            blackPairs,
+            whitePairs,
+        )
         const time = (performance.now() - timer).toFixed(1)
-        logger.debug(`ArticleFilterSearch hide ${blackIdxSet.size} in ${cards.length} cards, time=${time}`)
+        logger.debug(
+            `ArticleFilterSearch hide ${blackIdxSet.size} ` +
+                `in ${cards.length} cards, time=${time}`,
+        )
     }
 
     observe() {
         logger.log('ArticleFilterSearch observe')
-        waitForEle(document, 'div.search-content', (node: HTMLElement): boolean => {
-            return node.classList && node.classList.contains('search-content')
-        }).then((ele) => {
+        waitForEle(
+            document,
+            'div.search-content',
+            (node: HTMLElement): boolean => {
+                return (
+                    node.classList && node.classList.contains('search-content')
+                )
+            },
+        ).then((ele) => {
             if (!ele) {
                 return
             }
@@ -187,7 +251,9 @@ export const articleFilterGroups: Group[] = [
                 editorTitle: '专栏作者 黑名单',
                 editorDescription: ['每行一个专栏作者昵称，保存时自动去重'],
                 saveFn: async () => {
-                    mainFilter.articleAuthorFilter.setParam(GM_getValue(GM_KEYS.black.author.valueKey, []))
+                    mainFilter.articleAuthorFilter.setParam(
+                        GM_getValue(GM_KEYS.black.author.valueKey, []),
+                    )
                     mainFilter.checkFull()
                 },
             },
@@ -252,7 +318,9 @@ export const articleFilterGroups: Group[] = [
                     '正则默认 ius 模式，无需 flag，语法：/abc|\\d+/',
                 ],
                 saveFn: async () => {
-                    mainFilter.articleTitleKeywordFilter.setParam(GM_getValue(GM_KEYS.black.title.valueKey, []))
+                    mainFilter.articleTitleKeywordFilter.setParam(
+                        GM_getValue(GM_KEYS.black.title.valueKey, []),
+                    )
                     mainFilter.checkFull()
                 },
             },
@@ -283,7 +351,9 @@ export const articleFilterGroups: Group[] = [
                 editorTitle: '专栏作者 白名单',
                 editorDescription: ['每行一个专栏作者昵称，保存时自动去重'],
                 saveFn: async () => {
-                    mainFilter.articleAuthorWhiteFilter.setParam(GM_getValue(GM_KEYS.white.author.valueKey, []))
+                    mainFilter.articleAuthorWhiteFilter.setParam(
+                        GM_getValue(GM_KEYS.white.author.valueKey, []),
+                    )
                     mainFilter.checkFull()
                 },
             },
@@ -311,7 +381,9 @@ export const articleFilterGroups: Group[] = [
                     '正则默认 ius 模式，无需 flag，语法：/abc|\\d+/',
                 ],
                 saveFn: async () => {
-                    mainFilter.articleTitleKeywordWhiteFilter.setParam(GM_getValue(GM_KEYS.white.title.valueKey, []))
+                    mainFilter.articleTitleKeywordWhiteFilter.setParam(
+                        GM_getValue(GM_KEYS.white.title.valueKey, []),
+                    )
                     mainFilter.checkFull()
                 },
             },
@@ -319,7 +391,9 @@ export const articleFilterGroups: Group[] = [
     },
 ]
 
-export const articleFilterHandler: ContextMenuTargetHandler = (target: HTMLElement): FilterContextMenu[] => {
+export const articleFilterHandler: ContextMenuTargetHandler = (
+    target: HTMLElement,
+): FilterContextMenu[] => {
     if (location.host !== 'search.bilibili.com') {
         return []
     }
@@ -328,7 +402,9 @@ export const articleFilterHandler: ContextMenuTargetHandler = (target: HTMLEleme
     const authorEl = target.closest('.atc-author')
     if (authorEl) {
         const author = authorEl.querySelector('.lh_xs')?.textContent?.trim()
-        const url = authorEl.querySelector<HTMLAnchorElement>('a')?.href?.trim()
+        const url = authorEl
+            .querySelector<HTMLAnchorElement>('a')
+            ?.href?.trim()
         const spaceUrl = url?.match(/space\.bilibili\.com\/\d+/)?.[0]
 
         if (author) {
@@ -339,11 +415,21 @@ export const articleFilterHandler: ContextMenuTargetHandler = (target: HTMLEleme
                         try {
                             mainFilter.articleAuthorFilter.addParam(author)
                             mainFilter.checkFull()
-                            const arr: string[] = GM_getValue(GM_KEYS.black.author.valueKey, [])
+                            const arr: string[] = GM_getValue(
+                                GM_KEYS.black.author.valueKey,
+                                [],
+                            )
                             arr.unshift(author)
-                            GM_setValue(GM_KEYS.black.author.valueKey, uniq(arr))
+                            GM_setValue(
+                                GM_KEYS.black.author.valueKey,
+                                uniq(arr),
+                            )
                         } catch (err) {
-                            logger.error(`articleFilterHandler add author ${author} failed`, err)
+                            logger.error(
+                                'articleFilterHandler add author ' +
+                                    `${author} failed`,
+                                err,
+                            )
                         }
                     },
                 })
@@ -353,19 +439,35 @@ export const articleFilterHandler: ContextMenuTargetHandler = (target: HTMLEleme
                     name: `将专栏作者加入白名单`,
                     fn: async () => {
                         try {
-                            mainFilter.articleAuthorWhiteFilter.addParam(author)
+                            mainFilter.articleAuthorWhiteFilter.addParam(
+                                author,
+                            )
                             mainFilter.checkFull()
-                            const arr: string[] = GM_getValue(GM_KEYS.white.author.valueKey, [])
+                            const arr: string[] = GM_getValue(
+                                GM_KEYS.white.author.valueKey,
+                                [],
+                            )
                             arr.unshift(author)
-                            GM_setValue(GM_KEYS.white.author.valueKey, uniq(arr))
+                            GM_setValue(
+                                GM_KEYS.white.author.valueKey,
+                                uniq(arr),
+                            )
                         } catch (err) {
-                            logger.error(`articleFilterHandler add white author ${author} failed`, err)
+                            logger.error(
+                                'articleFilterHandler add white author ' +
+                                    `${author} failed`,
+                                err,
+                            )
                         }
                     },
                 })
             }
         }
-        if (spaceUrl && (mainFilter.articleAuthorFilter.isEnable || mainFilter.articleAuthorWhiteFilter.isEnable)) {
+        if (
+            spaceUrl &&
+            (mainFilter.articleAuthorFilter.isEnable ||
+                mainFilter.articleAuthorWhiteFilter.isEnable)
+        ) {
             menus.push({
                 name: `复制主页链接`,
                 fn: () => navigator.clipboard.writeText(`https://${spaceUrl}`),
@@ -375,3 +477,5 @@ export const articleFilterHandler: ContextMenuTargetHandler = (target: HTMLEleme
 
     return menus
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

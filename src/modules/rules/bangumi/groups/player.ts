@@ -1,4 +1,4 @@
-import { Item } from '@/types/item'
+import { Item } from '@src/types/item'
 
 export const bangumiPlayerItems: Item[] = [
     {
@@ -108,3 +108,5 @@ export const bangumiPlayerItems: Item[] = [
         name: '普通彩色弹幕 变成白色',
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

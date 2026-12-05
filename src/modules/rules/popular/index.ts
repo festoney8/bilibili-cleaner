@@ -1,4 +1,4 @@
-import { Group } from '@/types/collection'
+import { Group } from '@src/types/collection'
 import { popularBasicItems } from './groups/basic'
 import { popularLayoutItems } from './groups/layout'
 import { popularOtherItems } from './groups/other'
@@ -18,3 +18,5 @@ export const popularGroups: Group[] = [
         fold: true,
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

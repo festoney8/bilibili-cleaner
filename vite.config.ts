@@ -5,6 +5,10 @@ import monkey, { cdn } from 'vite-plugin-monkey'
 import tailwindcss from '@tailwindcss/vite'
 import tailwindShadowDOM from 'vite-plugin-tailwind-shadowdom'
 
+const updateUrlBase =
+    'https://update.greasyfork.org/scripts/479861/bilibili%20' +
+    '%E9%A1%B5%E9%9D%A2%E5%87%80%E5%8C%96%E5%A4%A7%E5%B8%88'
+
 // https://vitejs.dev/config/
 export default defineConfig({
     plugins: [
@@ -18,7 +22,9 @@ export default defineConfig({
                 namespace: 'http://tampermonkey.net/',
                 version: '4.5.18',
                 description:
-                    '净化 B站/哔哩哔哩 页面，支持「精简功能、播放器净化、过滤视频、过滤评论、全站黑白名单」，提供 300+ 功能，定制自己的 B 站',
+                    '净化 B站/哔哩哔哩 页面，支持「精简功能、播放器净化、' +
+                    '过滤视频、过滤评论、全站黑白名单」，' +
+                    '提供 300+ 功能，定制自己的 B 站',
                 author: 'festoney8',
                 homepage: 'https://github.com/festoney8/bilibili-cleaner',
                 supportURL: 'https://github.com/festoney8/bilibili-cleaner',
@@ -48,10 +54,8 @@ export default defineConfig({
                 ],
                 icon: 'https://www.bilibili.com/favicon.ico',
                 'run-at': 'document-start',
-                downloadURL:
-                    'https://update.greasyfork.org/scripts/479861/bilibili%20%E9%A1%B5%E9%9D%A2%E5%87%80%E5%8C%96%E5%A4%A7%E5%B8%88.user.js',
-                updateURL:
-                    'https://update.greasyfork.org/scripts/479861/bilibili%20%E9%A1%B5%E9%9D%A2%E5%87%80%E5%8C%96%E5%A4%A7%E5%B8%88.meta.js',
+                downloadURL: updateUrlBase + '.user.js',
+                updateURL: updateUrlBase + '.meta.js',
             },
             build: {
                 externalGlobals: {
@@ -62,10 +66,14 @@ export default defineConfig({
     ],
     resolve: {
         alias: {
-            '@': fileURLToPath(new URL('./src', import.meta.url)),
+            '@': fileURLToPath(new URL('.', import.meta.url)),
+            '@src': fileURLToPath(new URL('./src', import.meta.url)),
+            '@images': fileURLToPath(new URL('./images', import.meta.url)),
         },
     },
     css: {
         postcss: './postcss.config.js',
     },
 })
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

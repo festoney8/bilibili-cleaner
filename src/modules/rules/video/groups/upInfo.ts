@@ -1,4 +1,4 @@
-import { Item } from '@/types/item'
+import { Item } from '@src/types/item'
 
 export const videoUpInfoItems: Item[] = [
     {
@@ -39,3 +39,5 @@ export const videoUpInfoItems: Item[] = [
         name: '隐藏 UP主用户卡片',
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

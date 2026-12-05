@@ -1,4 +1,4 @@
-import { Item } from '@/types/item'
+import { Item } from '@src/types/item'
 
 export const liveBelowItems: Item[] = [
     {
@@ -28,3 +28,5 @@ export const liveBelowItems: Item[] = [
         name: '隐藏 直播下方全部内容',
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

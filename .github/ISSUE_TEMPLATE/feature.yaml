@@ -17,3 +17,5 @@ body:
       description: 在此介绍需要的功能
     validations:
       required: true
+
+# vi: set shiftwidth=4 tabstop=4 expandtab:

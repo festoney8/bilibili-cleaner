@@ -39,3 +39,5 @@ export declare global {
         }
     }
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

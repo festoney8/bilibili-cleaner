@@ -1,4 +1,4 @@
-import { Group } from '@/types/collection'
+import { Group } from '@src/types/collection'
 import { videoBasicItems } from './groups/basic'
 import { videoDanmakuItems } from './groups/danmaku'
 import { videoDanmakuControlItems } from './groups/danmakuControl'
@@ -80,3 +80,5 @@ export const videoGroups: Group[] = [
         items: videoSidebarItems,
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

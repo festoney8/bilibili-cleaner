@@ -109,7 +109,13 @@ html[border-radius-video] {
     .action-list-container,
     .actionlist-item-inner .main .cover,
     .recommend-video-card .card-box .pic-box,
-    .recommend-video-card .card-box .pic-box .rcmd-cover .rcmd-cover-img .b-img__inner img,
+    .recommend-video-card
+        .card-box
+        .pic-box
+        .rcmd-cover
+        .rcmd-cover-img
+        .b-img__inner
+        img,
     .actionlist-item-inner .main .cover .cover-img .b-img__inner img,
     .card-box .pic-box .pic,
     .bui-collapse-header,
@@ -130,8 +136,13 @@ html[border-radius-video] {
     .reply-box-send::after {
         border-radius: 3px !important;
     }
-    .bpx-player-container .bpx-player-sending-bar .bpx-player-video-inputbar .bpx-player-dm-btn-send,
-    .bpx-player-container .bpx-player-sending-bar .bpx-player-video-inputbar-wrap {
+    .bpx-player-container
+        .bpx-player-sending-bar
+        .bpx-player-video-inputbar
+        .bpx-player-dm-btn-send,
+    .bpx-player-container
+        .bpx-player-sending-bar
+        .bpx-player-video-inputbar-wrap {
         border-radius: 0 3px 3px 0 !important;
     }
     .bpx-player-dm-btn-send .bui-button {
@@ -173,8 +184,13 @@ html[border-radius-bangumi] {
     .reply-box-send::after {
         border-radius: 3px !important;
     }
-    .bpx-player-container .bpx-player-sending-bar .bpx-player-video-inputbar .bpx-player-dm-btn-send,
-    .bpx-player-container .bpx-player-sending-bar .bpx-player-video-inputbar-wrap {
+    .bpx-player-container
+        .bpx-player-sending-bar
+        .bpx-player-video-inputbar
+        .bpx-player-dm-btn-send,
+    .bpx-player-container
+        .bpx-player-sending-bar
+        .bpx-player-video-inputbar-wrap {
         border-radius: 0 3px 3px 0 !important;
     }
     .bpx-player-dm-btn-send .bui-button {
@@ -376,18 +392,24 @@ html[common-unify-font-live] {
     .feed-card,
     .bb-comment,
     .comment-bilibili-fold {
-        font-family: 'PingFang SC', 'HarmonyOS_Regular', 'Helvetica Neue', 'Microsoft YaHei', sans-serif !important;
+        font-family:
+            'PingFang SC', 'HarmonyOS_Regular', 'Helvetica Neue',
+            'Microsoft YaHei', sans-serif !important;
         font-weight: 400;
     }
 }
 html[common-unify-font-dynamic] {
     .reply-item .root-reply-container .content-warp .user-info .user-name {
-        font-family: 'PingFang SC', 'HarmonyOS_Medium', 'Helvetica Neue', 'Microsoft YaHei', sans-serif !important;
+        font-family:
+            'PingFang SC', 'HarmonyOS_Medium', 'Helvetica Neue',
+            'Microsoft YaHei', sans-serif !important;
         font-weight: 500 !important;
         font-size: 14px !important;
     }
     body {
-        font-family: 'PingFang SC', 'HarmonyOS_Regular', 'Helvetica Neue', 'Microsoft YaHei', sans-serif !important;
+        font-family:
+            'PingFang SC', 'HarmonyOS_Regular', 'Helvetica Neue',
+            'Microsoft YaHei', sans-serif !important;
         font-weight: 400;
     }
 }
@@ -397,18 +419,24 @@ html[common-unify-font-popular] {
     #biliMainHeader,
     .suggest-wrap,
     .van-popover {
-        font-family: 'PingFang SC', 'HarmonyOS_Regular', 'Helvetica Neue', 'Microsoft YaHei', sans-serif !important;
+        font-family:
+            'PingFang SC', 'HarmonyOS_Regular', 'Helvetica Neue',
+            'Microsoft YaHei', sans-serif !important;
         font-weight: 400 !important;
     }
     #app,
     .video-card .video-name {
-        font-family: 'PingFang SC', 'HarmonyOS_Medium', 'Helvetica Neue', 'Microsoft YaHei', sans-serif !important;
+        font-family:
+            'PingFang SC', 'HarmonyOS_Medium', 'Helvetica Neue',
+            'Microsoft YaHei', sans-serif !important;
         font-weight: 500 !important;
     }
 }
 html[common-unify-font-watchlater] {
     body {
-        font-family: 'PingFang SC', 'HarmonyOS_Regular', 'Helvetica Neue', 'Microsoft YaHei', sans-serif !important;
+        font-family:
+            'PingFang SC', 'HarmonyOS_Regular', 'Helvetica Neue',
+            'Microsoft YaHei', sans-serif !important;
         font-weight: 400;
     }
 }
@@ -417,7 +445,9 @@ html[common-unify-font-space] {
     .h .h-sign,
     .reply-item .root-reply-container .content-warp .user-info .user-name,
     .bili-comment.browser-pc * {
-        font-family: 'PingFang SC', 'HarmonyOS_Regular', 'Helvetica Neue', 'Microsoft YaHei', sans-serif !important;
+        font-family:
+            'PingFang SC', 'HarmonyOS_Regular', 'Helvetica Neue',
+            'Microsoft YaHei', sans-serif !important;
         font-weight: 400;
     }
     body,
@@ -433,7 +463,11 @@ html[common-unify-font-space] {
 }
 html[common-unify-font-festival] {
     *:not(.iconfont, .bili-danmaku-x-high-text, .bili-danmaku-x-dm) {
-        font-family: 'PingFang SC', 'HarmonyOS_Regular', 'Helvetica Neue', 'Microsoft YaHei', sans-serif !important;
+        font-family:
+            'PingFang SC', 'HarmonyOS_Regular', 'Helvetica Neue',
+            'Microsoft YaHei', sans-serif !important;
         font-weight: 400;
     }
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

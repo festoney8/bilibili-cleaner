@@ -1,5 +1,5 @@
-import { Item } from '@/types/item'
-import fetchHook from '@/utils/fetch'
+import { Item } from '@src/types/item'
+import fetchHook from '@src/utils/fetch'
 
 export const homepageRcmdItems: Item[] = [
     {
@@ -12,7 +12,10 @@ export const homepageRcmdItems: Item[] = [
         id: 'homepage-move-no-interest',
         name: '移动 负反馈按钮 恢复标题宽度',
         defaultEnable: true,
-        description: ['负反馈报文可能被其他插件阻断而失效', '可 F12 检查负反馈时有无报错'],
+        description: [
+            '负反馈报文可能被其他插件阻断而失效',
+            '可 F12 检查负反馈时有无报错',
+        ],
     },
     {
         type: 'switch',
@@ -91,28 +94,39 @@ export const homepageRcmdItems: Item[] = [
         id: 'homepage-increase-rcmd-load-size',
         name: '增大 视频载入 视频数量',
         enableFn: () => {
-            fetchHook.addPreFn((input: RequestInfo | URL, init: RequestInit | undefined): RequestInfo | URL => {
-                if (
-                    typeof input === 'string' &&
-                    input.includes('api.bilibili.com') &&
-                    input.includes('feed/rcmd') &&
-                    init?.method?.toUpperCase() === 'GET'
-                ) {
-                    input = input.replace('&ps=12&', '&ps=24&')
-                }
-                return input
-            })
+            fetchHook.addPreFn(
+                (
+                    input: RequestInfo | URL,
+                    init: RequestInit | undefined,
+                ): RequestInfo | URL => {
+                    if (
+                        typeof input === 'string' &&
+                        input.includes('api.bilibili.com') &&
+                        input.includes('feed/rcmd') &&
+                        init?.method?.toUpperCase() === 'GET'
+                    ) {
+                        input = input.replace('&ps=12&', '&ps=24&')
+                    }
+                    return input
+                },
+            )
         },
     },
     {
         type: 'switch',
         id: 'homepage-rcmd-video-preload',
         name: '启用 视频列表预加载 (不稳定功能)',
-        description: ['会默认隐藏分区视频', '建议开启 "增大视频载入数量"', '若影响视频载入或造成卡顿，请关闭本功能'],
+        description: [
+            '会默认隐藏分区视频',
+            '建议开启 "增大视频载入数量"',
+            '若影响视频载入或造成卡顿，请关闭本功能',
+        ],
         enableFn: async () => {
             let cnt = 0
             const id = setInterval(() => {
-                const anchor = document.querySelector('.load-more-anchor') as HTMLElement
+                const anchor = document.querySelector(
+                    '.load-more-anchor',
+                ) as HTMLElement
                 if (anchor) {
                     clearInterval(id)
 
@@ -120,9 +134,13 @@ export const homepageRcmdItems: Item[] = [
                     let lastScrollTop = 0
                     let isPreload = false
                     window.addEventListener('scroll', function () {
-                        const scrollTop = window.scrollY || document.documentElement.scrollTop
+                        const scrollTop =
+                            window.scrollY ||
+                            document.documentElement.scrollTop
                         if (scrollTop > lastScrollTop) {
-                            const gap = innerHeight - anchor.getBoundingClientRect().top
+                            const gap =
+                                innerHeight -
+                                anchor.getBoundingClientRect().top
                             if (gap > -innerHeight * 0.75 && !isPreload) {
                                 anchor.classList.add('preload')
                                 isPreload = true
@@ -145,3 +163,5 @@ export const homepageRcmdItems: Item[] = [
         enableFnRunAt: 'document-end',
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

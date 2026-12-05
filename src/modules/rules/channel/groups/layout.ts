@@ -1,11 +1,14 @@
-import { Item } from '@/types/item'
+import { Item } from '@src/types/item'
 
 export const channelLayoutItems: Item[] = [
     {
         type: 'list',
         id: 'channel-layout',
         name: '修改 视频列表列数',
-        description: ['未启用时，B 站自动判断列数', '分区页与首页统一视频间距'],
+        description: [
+            '未启用时，B 站自动判断列数',
+            '分区页与首页统一视频间距',
+        ],
         defaultValue: '0',
         disableValue: '0',
         options: [
@@ -46,7 +49,12 @@ export const channelLayoutItems: Item[] = [
         disableValue: -1,
         addonText: 'px',
         fn: (value: number) => {
-            document.documentElement.style.setProperty('--channel-layout-padding', `${value}px`)
+            document.documentElement.style.setProperty(
+                '--channel-layout-padding',
+                `${value}px`,
+            )
         },
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

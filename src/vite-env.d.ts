@@ -8,3 +8,5 @@ declare module '*.vue' {
     const component: DefineComponent<{}, {}, any>
     export default component
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

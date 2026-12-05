@@ -13,3 +13,5 @@ defineProps<{
     description: string[] | undefined
 }>()
 </script>
+
+<!-- vi: set shiftwidth=4 tabstop=4 expandtab: -->

@@ -23,21 +23,39 @@ html[video-page-subtitle-font-weight] {
 html[video-page-subtitle-text-stroke-color] {
     .bpx-player-subtitle-panel-text {
         background: unset !important;
-        background-color: var(--video-page-subtitle-text-stroke-color) !important;
+        background-color: var(
+            --video-page-subtitle-text-stroke-color
+        ) !important;
         background-clip: text !important;
     }
 }
 
 // 描边宽度
 html[video-page-subtitle-text-stroke-width] {
-    .bpx-player-container:where([data-screen='normal'], [data-screen='wide']) .bpx-player-subtitle-panel-text {
-        -webkit-text-stroke: calc(0.6 * var(--video-page-subtitle-text-stroke-width)) transparent !important;
-        -moz-text-stroke: calc(0.6 * var(--video-page-subtitle-text-stroke-width)) transparent !important;
-        -ms-text-stroke: calc(0.6 * var(--video-page-subtitle-text-stroke-width)) transparent !important;
+    .bpx-player-container:where([data-screen='normal'], [data-screen='wide'])
+        .bpx-player-subtitle-panel-text {
+        -webkit-text-stroke: calc(
+                0.6 * var(--video-page-subtitle-text-stroke-width)
+            )
+            transparent !important;
+        -moz-text-stroke: calc(
+                0.6 * var(--video-page-subtitle-text-stroke-width)
+            )
+            transparent !important;
+        -ms-text-stroke: calc(
+                0.6 * var(--video-page-subtitle-text-stroke-width)
+            )
+            transparent !important;
     }
-    .bpx-player-container:where([data-screen='web'], [data-screen='full']) .bpx-player-subtitle-panel-text {
-        -webkit-text-stroke: var(--video-page-subtitle-text-stroke-width) transparent !important;
-        -moz-text-stroke: var(--video-page-subtitle-text-stroke-width) transparent !important;
-        -ms-text-stroke: var(--video-page-subtitle-text-stroke-width) transparent !important;
+    .bpx-player-container:where([data-screen='web'], [data-screen='full'])
+        .bpx-player-subtitle-panel-text {
+        -webkit-text-stroke: var(--video-page-subtitle-text-stroke-width)
+            transparent !important;
+        -moz-text-stroke: var(--video-page-subtitle-text-stroke-width)
+            transparent !important;
+        -ms-text-stroke: var(--video-page-subtitle-text-stroke-width)
+            transparent !important;
     }
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

@@ -1,4 +1,4 @@
-import { Group } from '@/types/collection'
+import { Group } from '@src/types/collection'
 import { debugBasicItems } from './groups/basic'
 
 export const debugGroups: Group[] = [
@@ -8,3 +8,5 @@ export const debugGroups: Group[] = [
         items: debugBasicItems,
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

@@ -1,4 +1,4 @@
-import { Item } from '@/types/item'
+import { Item } from '@src/types/item'
 
 export const searchSidebarItems: Item[] = [
     {
@@ -13,3 +13,5 @@ export const searchSidebarItems: Item[] = [
         name: '隐藏 回顶部',
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

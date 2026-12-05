@@ -1,4 +1,4 @@
-import { Item } from '@/types/item'
+import { Item } from '@src/types/item'
 
 export const festivalPlayerControlItems: Item[] = [
     {
@@ -60,7 +60,10 @@ export const festivalPlayerControlItems: Item[] = [
         type: 'switch',
         id: 'video-page-hide-bpx-player-ctrl-pip',
         name: '隐藏 画中画',
-        description: ['Chrome / Edge 浏览器可用', 'Firefox 可在浏览器设置中关闭'],
+        description: [
+            'Chrome / Edge 浏览器可用',
+            'Firefox 可在浏览器设置中关闭',
+        ],
     },
     {
         type: 'switch',
@@ -99,3 +102,5 @@ export const festivalPlayerControlItems: Item[] = [
         name: '控制栏收起时 显示高能进度条',
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

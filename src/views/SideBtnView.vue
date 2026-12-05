@@ -1,45 +1,66 @@
 <template>
     <div
-        class="group fixed flex flex-col justify-end will-change-[right,bottom]"
+        :class="[
+            'group fixed flex flex-col justify-end will-change-[right,bottom]',
+            isDarkMode
+                ? 'text-white/50 hover:text-white'
+                : 'text-black/50 hover:text-black',
+            isPageBangumi() || isPageVideo() ? 'z-100' : 'z-2000',
+        ]"
         v-if="sideBtnStore.isShow"
         ref="target"
         :style="{ right: btnPos.right + 'px', bottom: btnPos.bottom + 'px' }"
-        :class="[
-            isDarkMode ? 'text-white/50 hover:text-white' : 'text-black/50 hover:text-black',
-            isPageBangumi() || isPageVideo() ? 'z-100' : 'z-2000',
-        ]"
     >
         <div
-            class="mt-1 h-10 w-10 cursor-pointer items-center justify-center rounded-lg border transition-colors hover:border-none hover:bg-[#00AEEC] hover:text-white"
+            :class="[
+                'mt-1 h-10 w-10 cursor-pointer items-center justify-center',
+                'rounded-lg border transition-colors hover:border-none',
+                'hover:bg-[#00AEEC] hover:text-white',
+                // 主题
+                isDarkMode
+                    ? 'border-[#2f3134] bg-[#242628]'
+                    : 'border-gray-200 bg-white',
+                // 显示
+                btn.defaultHidden && !isDragging
+                    ? 'hidden group-hover:flex'
+                    : 'flex',
+            ]"
             v-for="(btn, index) in buttons.filter((btn) => btn.isValid)"
             :key="index"
-            :class="[
-                // 主题
-                isDarkMode ? 'border-[#2f3134] bg-[#242628]' : 'border-gray-200 bg-white',
-                // 显示
-                btn.defaultHidden && !isDragging ? 'hidden group-hover:flex' : 'flex',
-            ]"
             @click="btn.click()"
         >
             <div>
-                <p class="text-center text-[13px] leading-4 select-none">{{ btn.text.value.substring(0, 2) }}</p>
-                <p class="text-center text-[13px] leading-4 select-none">{{ btn.text.value.substring(2, 4) }}</p>
+                <p class="text-center text-[13px] leading-4 select-none">
+                    {{ btn.text.value.substring(0, 2) }}
+                </p>
+                <p class="text-center text-[13px] leading-4 select-none">
+                    {{ btn.text.value.substring(2, 4) }}
+                </p>
             </div>
         </div>
     </div>
 </template>
 
 <script setup lang="ts">
-import { isDarkMode, toggleDarkMode } from '@/modules/rules/common/groups/theme'
+import {
+    isDarkMode,
+    toggleDarkMode,
+} from '@src/modules/rules/common/groups/theme'
 import {
     useCommentFilterPanelStore,
     useDynamicFilterPanelStore,
     useRulePanelStore,
     useSideBtnStore,
     useVideoFilterPanelStore,
-} from '@/stores/view'
-import { isPageBangumi, isPageVideo } from '@/utils/pageType'
-import { Position, useDraggable, useElementBounding, useStorage, useWindowSize } from '@vueuse/core'
+} from '@src/stores/view'
+import { isPageBangumi, isPageVideo } from '@src/utils/pageType'
+import {
+    Position,
+    useDraggable,
+    useElementBounding,
+    useStorage,
+    useWindowSize,
+} from '@vueuse/core'
 import { computed, Ref, ref } from 'vue'
 
 const ruleStore = useRulePanelStore()
@@ -51,7 +72,11 @@ const sideBtnStore = useSideBtnStore()
 const target = ref<HTMLElement | null>(null)
 const { width, height } = useElementBounding(target, { windowScroll: false })
 
-const btnPos = useStorage('bili-cleaner-side-btn-pos', { right: 10, bottom: 180 }, localStorage)
+const btnPos = useStorage(
+    'bili-cleaner-side-btn-pos',
+    { right: 10, bottom: 180 },
+    localStorage,
+)
 
 const isDragging = ref(false)
 
@@ -144,3 +169,5 @@ useDraggable(target, {
     },
 })
 </script>
+
+<!-- vi: set shiftwidth=4 tabstop=4 expandtab: -->

@@ -1,4 +1,4 @@
-import { ISubFilter, SelectorFn } from '@/types/filter'
+import { ISubFilter, SelectorFn } from '@src/types/filter'
 
 export class StringFilter implements ISubFilter {
     isEnable = false
@@ -25,7 +25,10 @@ export class StringFilter implements ISubFilter {
         return new Promise<void>((resolve, reject) => {
             if (this.isEnable) {
                 const value = selectorFn(el)
-                if (typeof value === 'string' && this.strSet.has(value.trim())) {
+                if (
+                    typeof value === 'string' &&
+                    this.strSet.has(value.trim())
+                ) {
                     reject()
                     return
                 }
@@ -34,3 +37,5 @@ export class StringFilter implements ISubFilter {
         })
     }
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

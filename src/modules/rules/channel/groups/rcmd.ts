@@ -1,4 +1,4 @@
-import { Item } from '@/types/item'
+import { Item } from '@src/types/item'
 
 export const channelRcmdItems: Item[] = [
     {
@@ -13,3 +13,5 @@ export const channelRcmdItems: Item[] = [
         name: '增大 视频信息字号',
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

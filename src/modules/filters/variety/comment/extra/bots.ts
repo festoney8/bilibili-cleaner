@@ -31,3 +31,5 @@ export const bots = [
 ]
 
 export const botsSet = new Set(bots)
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

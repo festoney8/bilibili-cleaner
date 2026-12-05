@@ -34,10 +34,12 @@ html[video-page-hide-right-container-danmaku] {
 
 // 隐藏 视频列表 会员/限免标记 ★
 html[bangumi-page-hide-eplist-badge] {
-    [class^='eplist_ep_list_wrapper'] [class^='imageListItem_badge']:not([style*='#00C0FF']) {
+    [class^='eplist_ep_list_wrapper']
+        [class^='imageListItem_badge']:not([style*='#00C0FF']) {
         display: none !important;
     }
-    [class^='eplist_ep_list_wrapper'] [class^='numberListItem_badge']:not([style*='#00C0FF']) {
+    [class^='eplist_ep_list_wrapper']
+        [class^='numberListItem_badge']:not([style*='#00C0FF']) {
         display: none !important;
     }
 }
@@ -48,3 +50,5 @@ html[bangumi-page-hide-recommend] {
         display: none !important;
     }
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

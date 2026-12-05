@@ -2,11 +2,16 @@
     <div class="mx-auto w-full bg-white p-1.5">
         <Disclosure v-slot="{ open }" :default-open="!isFold">
             <DisclosureButton
-                class="flex w-full justify-between rounded-lg px-4 py-1.5 text-left font-bold outline-hidden"
-                :class="{
-                    'bg-blue-100/60 text-blue-900 hover:bg-blue-100': !isSpecial,
-                    'bg-purple-100/60 text-purple-900 hover:bg-purple-100': isSpecial,
-                }"
+                :class="[
+                    'flex w-full justify-between rounded-lg px-4 py-1.5',
+                    'text-left font-bold outline-hidden',
+                    {
+                        'bg-blue-100/60 text-blue-900 hover:bg-blue-100':
+                            !isSpecial,
+                        'bg-purple-100/60 text-purple-900 hover:bg-purple-100':
+                            isSpecial,
+                    },
+                ]"
             >
                 <span>{{ title || 'Disclosure Title' }}</span>
                 <ChevronUpIcon
@@ -19,7 +24,10 @@
                     class="h-6 w-6"
                 />
             </DisclosureButton>
-            <DisclosurePanel :unmount="false" class="pt-2 pr-2 pl-3 text-gray-500">
+            <DisclosurePanel
+                :unmount="false"
+                class="pt-2 pr-2 pl-3 text-gray-500"
+            >
                 <slot />
             </DisclosurePanel>
         </Disclosure>
@@ -41,3 +49,5 @@ defineProps<{
     isSpecial?: boolean
 }>()
 </script>
+
+<!-- vi: set shiftwidth=4 tabstop=4 expandtab: -->

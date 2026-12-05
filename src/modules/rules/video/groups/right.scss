@@ -124,7 +124,8 @@ html[video-page-hide-right-container-multi-page-add-counter] {
                     color: var(--brand_blue);
                 }
             }
-            &:has(.video-pod__item:nth-child(10)) .video-pod__item:nth-child(-n + 9)::before {
+            &:has(.video-pod__item:nth-child(10))
+                .video-pod__item:nth-child(-n + 9)::before {
                 content: 'P0' counter(section-counter) !important;
             }
         }
@@ -223,13 +224,21 @@ html[video-page-hide-right-container-section-subscribe] {
 
 // 相关视频 视频信息置底
 html[video-page-right-container-set-info-bottom] {
-    :is(.video-page-card-small, .video-page-operator-card-small, .recommend-list-container .video-card)
+    :is(
+            .video-page-card-small,
+            .video-page-operator-card-small,
+            .recommend-list-container .video-card
+        )
         .card-box
         .info {
         display: flex !important;
         flex-direction: column !important;
     }
-    :is(.video-page-card-small, .video-page-operator-card-small, .recommend-list-container .video-card)
+    :is(
+            .video-page-card-small,
+            .video-page-operator-card-small,
+            .recommend-list-container .video-card
+        )
         .card-box
         .info
         .upname {
@@ -352,3 +361,5 @@ html[video-page-hide-right-container] {
         display: none !important;
     }
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

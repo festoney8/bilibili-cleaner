@@ -1,4 +1,4 @@
-import { Item } from '@/types/item'
+import { Item } from '@src/types/item'
 
 export const watchlaterBasicItems: Item[] = [
     {
@@ -35,3 +35,5 @@ export const watchlaterBasicItems: Item[] = [
         defaultEnable: true,
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

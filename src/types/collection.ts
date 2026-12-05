@@ -41,3 +41,5 @@ export type Filter = {
     // 检测当前是否生效
     checkFn: () => boolean
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

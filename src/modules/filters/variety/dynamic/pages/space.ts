@@ -1,10 +1,10 @@
-import { coreCheck } from '@/modules/filters/core/core'
-import config from '@/config'
-import { Group } from '@/types/collection'
-import { IMainFilter, SelectorResult, SubFilterPair } from '@/types/filter'
-import { logger } from '@/utils/logger'
+import { coreCheck } from '@src/modules/filters/core/core'
+import config from '@src/config'
+import { Group } from '@src/types/collection'
+import { IMainFilter, SelectorResult, SubFilterPair } from '@src/types/filter'
+import { logger } from '@src/utils/logger'
 import { GM_getValue } from '$'
-import { convertTimeToSec, showEle, waitForEle } from '@/utils/tool'
+import { convertTimeToSec, showEle, waitForEle } from '@src/utils/tool'
 import {
     DynContentFilter,
     DynDurationFilter,
@@ -12,7 +12,10 @@ import {
     DynPlaybackFilter,
     DynVideoTitleFilter,
 } from '../subFilters/black'
-import { DynContentWhiteFilter, DynVideoTitleWhiteFilter } from '../subFilters/white'
+import {
+    DynContentWhiteFilter,
+    DynVideoTitleWhiteFilter,
+} from '../subFilters/white'
 
 const GM_KEYS = {
     black: {
@@ -52,18 +55,23 @@ const GM_KEYS = {
 // 动态信息提取
 const selectorFns = {
     duration: (dyn: HTMLElement): SelectorResult => {
-        const time = dyn.querySelector('.bili-dyn-card-video__cover-shadow .duration-time')?.textContent?.trim()
+        const time = dyn
+            .querySelector('.bili-dyn-card-video__cover-shadow .duration-time')
+            ?.textContent?.trim()
         return time ? convertTimeToSec(time) : undefined
     },
     title: (dyn: HTMLElement): SelectorResult => {
-        return dyn.querySelector('.bili-dyn-card-video__title')?.textContent?.trim()
+        return dyn
+            .querySelector('.bili-dyn-card-video__title')
+            ?.textContent?.trim()
     },
     content: (dyn: HTMLElement): SelectorResult => {
         return Array.from(
             dyn.querySelectorAll(
                 `.bili-dyn-content :is(
                     .dyn-card-opus__title,
-                    .bili-rich-text__content > span:not(.bili-rich-text-module.at),
+                    .bili-rich-text__content >
+                        span:not(.bili-rich-text-module.at),
                     .dyn-card-opus__summary span
                 )`,
             ),
@@ -73,10 +81,14 @@ const selectorFns = {
             .join('\n')
     },
     dynVideo: (dyn: HTMLElement): SelectorResult => {
-        return !!dyn.querySelector('.bili-dyn-time')?.textContent?.includes('动态视频')
+        return !!dyn
+            .querySelector('.bili-dyn-time')
+            ?.textContent?.includes('动态视频')
     },
     playback: (dyn: HTMLElement): SelectorResult => {
-        return !!dyn.querySelector('.bili-dyn-time')?.textContent?.includes('直播回放')
+        return !!dyn
+            .querySelector('.bili-dyn-time')
+            ?.textContent?.includes('直播回放')
     },
 }
 
@@ -95,19 +107,31 @@ class DynamicFilterSpace implements IMainFilter {
 
     init() {
         // 黑名单
-        this.dynDurationFilter.setParam(GM_getValue(GM_KEYS.black.duration.valueKey, 0))
-        this.dynVideoTitleFilter.setParam(GM_getValue(GM_KEYS.black.title.valueKey, []))
-        this.dynContentFilter.setParam(GM_getValue(GM_KEYS.black.content.valueKey, []))
+        this.dynDurationFilter.setParam(
+            GM_getValue(GM_KEYS.black.duration.valueKey, 0),
+        )
+        this.dynVideoTitleFilter.setParam(
+            GM_getValue(GM_KEYS.black.title.valueKey, []),
+        )
+        this.dynContentFilter.setParam(
+            GM_getValue(GM_KEYS.black.content.valueKey, []),
+        )
         // 白名单
-        this.dynVideoTitleWhiteFilter.setParam(GM_getValue(GM_KEYS.white.title.valueKey, []))
-        this.dynContentWhiteFilter.setParam(GM_getValue(GM_KEYS.white.content.valueKey, []))
+        this.dynVideoTitleWhiteFilter.setParam(
+            GM_getValue(GM_KEYS.white.title.valueKey, []),
+        )
+        this.dynContentWhiteFilter.setParam(
+            GM_getValue(GM_KEYS.white.content.valueKey, []),
+        )
     }
 
     async check(mode?: 'full' | 'incr') {
         if (!this.target) {
             return
         }
-        if (!/https:\/\/space.bilibili.com\/\d+\/dynamic/.test(location.href)) {
+        if (
+            !/https:\/\/space.bilibili.com\/\d+\/dynamic/.test(location.href)
+        ) {
             return
         }
         let revertAll = false
@@ -127,7 +151,9 @@ class DynamicFilterSpace implements IMainFilter {
         if (mode === 'incr') {
             selector += `:not([${config.filterVisitSign}])`
         }
-        const dyns = Array.from(this.target.querySelectorAll<HTMLElement>(selector))
+        const dyns = Array.from(
+            this.target.querySelectorAll<HTMLElement>(selector),
+        )
         if (!dyns.length) {
             return
         }
@@ -137,7 +163,12 @@ class DynamicFilterSpace implements IMainFilter {
         }
 
         // #318
-        const filteredDyns = dyns.filter((dyn) => !!dyn.querySelector('.bili-dyn-item__body, .bili-dyn-item__header'))
+        const filteredDyns = dyns.filter(
+            (dyn) =>
+                !!dyn.querySelector(
+                    '.bili-dyn-item__body, .bili-dyn-item__header',
+                ),
+        )
 
         if (config.isDebugMode) {
             dyns.forEach((v) => {
@@ -156,21 +187,36 @@ class DynamicFilterSpace implements IMainFilter {
 
         // 构建黑白检测任务
         const blackPairs: SubFilterPair[] = []
-        this.dynDurationFilter.isEnable && blackPairs.push([this.dynDurationFilter, selectorFns.duration])
-        this.dynVideoTitleFilter.isEnable && blackPairs.push([this.dynVideoTitleFilter, selectorFns.title])
-        this.dynContentFilter.isEnable && blackPairs.push([this.dynContentFilter, selectorFns.content])
-        this.dynDynVideoFilter.isEnable && blackPairs.push([this.dynDynVideoFilter, selectorFns.dynVideo])
-        this.dynPlaybackFilter.isEnable && blackPairs.push([this.dynPlaybackFilter, selectorFns.playback])
+        this.dynDurationFilter.isEnable &&
+            blackPairs.push([this.dynDurationFilter, selectorFns.duration])
+        this.dynVideoTitleFilter.isEnable &&
+            blackPairs.push([this.dynVideoTitleFilter, selectorFns.title])
+        this.dynContentFilter.isEnable &&
+            blackPairs.push([this.dynContentFilter, selectorFns.content])
+        this.dynDynVideoFilter.isEnable &&
+            blackPairs.push([this.dynDynVideoFilter, selectorFns.dynVideo])
+        this.dynPlaybackFilter.isEnable &&
+            blackPairs.push([this.dynPlaybackFilter, selectorFns.playback])
         // 构建白名单检测任务
         const whitePairs: SubFilterPair[] = []
-        this.dynVideoTitleWhiteFilter.isEnable && whitePairs.push([this.dynVideoTitleWhiteFilter, selectorFns.title])
-        this.dynContentWhiteFilter.isEnable && whitePairs.push([this.dynContentWhiteFilter, selectorFns.content])
+        this.dynVideoTitleWhiteFilter.isEnable &&
+            whitePairs.push([this.dynVideoTitleWhiteFilter, selectorFns.title])
+        this.dynContentWhiteFilter.isEnable &&
+            whitePairs.push([this.dynContentWhiteFilter, selectorFns.content])
 
         // 检测
-        const blackIdxSet = await coreCheck(filteredDyns, true, 'sign', blackPairs, whitePairs)
+        const blackIdxSet = await coreCheck(
+            filteredDyns,
+            true,
+            'sign',
+            blackPairs,
+            whitePairs,
+        )
         const time = (performance.now() - timer).toFixed(1)
         logger.debug(
-            `DynamicFilterSpace hide ${blackIdxSet.size} in ${filteredDyns.length} dyns, mode=${mode}, time=${time}`,
+            `DynamicFilterSpace hide ${blackIdxSet.size} ` +
+                `in ${filteredDyns.length} dyns, ` +
+                `mode=${mode}, time=${time}`,
         )
     }
 
@@ -187,7 +233,11 @@ class DynamicFilterSpace implements IMainFilter {
     }
 
     observe() {
-        waitForEle(document, '#app', (node: HTMLElement): boolean => node.id === 'app').then((ele) => {
+        waitForEle(
+            document,
+            '#app',
+            (node: HTMLElement): boolean => node.id === 'app',
+        ).then((ele) => {
             if (!ele) {
                 return
             }
@@ -276,7 +326,9 @@ export const dynamicFilterSpaceGroups: Group[] = [
                     '正则默认 ius 模式，无需 flag，语法：/abc|\\d+/',
                 ],
                 saveFn: async () => {
-                    mainFilter.dynVideoTitleFilter.setParam(GM_getValue(GM_KEYS.black.title.valueKey, []))
+                    mainFilter.dynVideoTitleFilter.setParam(
+                        GM_getValue(GM_KEYS.black.title.valueKey, []),
+                    )
                     mainFilter.checkFull()
                 },
             },
@@ -311,7 +363,9 @@ export const dynamicFilterSpaceGroups: Group[] = [
                     '正则默认 ius 模式，无需 flag，语法：/abc|\\d+/',
                 ],
                 saveFn: async () => {
-                    mainFilter.dynContentFilter.setParam(GM_getValue(GM_KEYS.black.content.valueKey, []))
+                    mainFilter.dynContentFilter.setParam(
+                        GM_getValue(GM_KEYS.black.content.valueKey, []),
+                    )
                     mainFilter.checkFull()
                 },
             },
@@ -378,7 +432,9 @@ export const dynamicFilterSpaceGroups: Group[] = [
                     '正则默认 ius 模式，无需 flag，语法：/abc|\\d+/',
                 ],
                 saveFn: async () => {
-                    mainFilter.dynVideoTitleWhiteFilter.setParam(GM_getValue(GM_KEYS.white.title.valueKey, []))
+                    mainFilter.dynVideoTitleWhiteFilter.setParam(
+                        GM_getValue(GM_KEYS.white.title.valueKey, []),
+                    )
                     mainFilter.checkFull()
                 },
             },
@@ -408,10 +464,14 @@ export const dynamicFilterSpaceGroups: Group[] = [
                     '正则默认 ius 模式，无需 flag，语法：/abc|\\d+/',
                 ],
                 saveFn: async () => {
-                    mainFilter.dynContentWhiteFilter.setParam(GM_getValue(GM_KEYS.white.content.valueKey, []))
+                    mainFilter.dynContentWhiteFilter.setParam(
+                        GM_getValue(GM_KEYS.white.content.valueKey, []),
+                    )
                     mainFilter.checkFull()
                 },
             },
         ],
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

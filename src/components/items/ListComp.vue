@@ -4,11 +4,26 @@
         <Listbox v-model="selectedOption">
             <div class="relative w-2/5">
                 <ListboxButton
-                    class="relative w-full cursor-pointer rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-left outline-hidden focus-visible:border-indigo-500 sm:text-sm"
+                    :class="[
+                        'relative w-full cursor-pointer rounded-lg border',
+                        'border-gray-300 bg-white px-3 py-1.5 text-left',
+                        'outline-hidden focus-visible:border-indigo-500',
+                        'sm:text-sm',
+                    ]"
                 >
-                    <span class="block truncate text-gray-800">{{ selectedOption.name }}</span>
-                    <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
-                        <ChevronUpDownIcon class="h-5 w-5 text-gray-400" aria-hidden="true" />
+                    <span class="block truncate text-gray-800">{{
+                        selectedOption.name
+                    }}</span>
+                    <span
+                        :class="[
+                            'pointer-events-none absolute inset-y-0 right-0',
+                            'flex items-center pr-2',
+                        ]"
+                    >
+                        <ChevronUpDownIcon
+                            class="h-5 w-5 text-gray-400"
+                            aria-hidden="true"
+                        />
                     </span>
                 </ListboxButton>
 
@@ -18,7 +33,12 @@
                     leave-to-class="opacity-0"
                 >
                     <ListboxOptions
-                        class="no-scrollbar absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 shadow-lg ring-1 ring-black/5 focus:outline-hidden sm:text-sm"
+                        :class="[
+                            'no-scrollbar absolute z-10 mt-1 max-h-60 w-full',
+                            'overflow-auto rounded-md bg-white py-1 shadow-lg',
+                            'ring-1 ring-black/5 focus:outline-hidden',
+                            'sm:text-sm',
+                        ]"
                     >
                         <ListboxOption
                             v-slot="{ active, selected }"
@@ -29,18 +49,33 @@
                         >
                             <li
                                 :class="[
-                                    active ? 'bg-purple-100 text-black' : 'text-gray-900',
-                                    'relative cursor-default py-2 pr-4 pl-10 transition-colors duration-200',
+                                    active
+                                        ? 'bg-purple-100 text-black'
+                                        : 'text-gray-900',
+                                    'relative cursor-default py-2 pr-4 pl-10',
+                                    'transition-colors duration-200',
                                 ]"
                             >
-                                <span :class="[selected ? 'font-medium' : 'font-normal', 'block truncate']">{{
-                                    option.name
-                                }}</span>
+                                <span
+                                    :class="[
+                                        selected
+                                            ? 'font-medium'
+                                            : 'font-normal',
+                                        'block truncate',
+                                    ]"
+                                    >{{ option.name }}</span
+                                >
                                 <span
                                     v-if="selected"
-                                    class="absolute inset-y-0 left-0 flex items-center pl-3 text-purple-600"
+                                    :class="[
+                                        'absolute inset-y-0 left-0 flex',
+                                        'items-center pl-3 text-purple-600',
+                                    ]"
                                 >
-                                    <CheckIcon class="h-5 w-5" aria-hidden="true" />
+                                    <CheckIcon
+                                        class="h-5 w-5"
+                                        aria-hidden="true"
+                                    />
                                 </span>
                             </li>
                         </ListboxOption>
@@ -49,13 +84,22 @@
             </div>
         </Listbox>
     </div>
-    <DescriptionComp class="pl-1" v-if="description?.length" :description="description"></DescriptionComp>
+    <DescriptionComp
+        class="pl-1"
+        v-if="description?.length"
+        :description="description"
+    ></DescriptionComp>
 </template>
 
 <script setup lang="ts">
-import { IListItem } from '@/types/item'
+import { IListItem } from '@src/types/item'
 import { GM_getValue, GM_setValue } from '$'
-import { Listbox, ListboxButton, ListboxOption, ListboxOptions } from '@headlessui/vue'
+import {
+    Listbox,
+    ListboxButton,
+    ListboxOption,
+    ListboxOptions,
+} from '@headlessui/vue'
 import { CheckIcon, ChevronUpDownIcon } from '@heroicons/vue/20/solid'
 import { ref, watch } from 'vue'
 import DescriptionComp from './DescriptionComp.vue'
@@ -81,3 +125,5 @@ watch(selectedOption, (newSelected) => {
     GM_setValue(item.id, value)
 })
 </script>
+
+<!-- vi: set shiftwidth=4 tabstop=4 expandtab: -->

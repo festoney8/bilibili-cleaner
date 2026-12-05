@@ -1,4 +1,4 @@
-import { Item } from '@/types/item'
+import { Item } from '@src/types/item'
 
 export const liveRightItems: Item[] = [
     {
@@ -13,7 +13,10 @@ export const liveRightItems: Item[] = [
         disableValue: 0,
         addonText: 'px',
         fn: (value: number) => {
-            document.documentElement.style.setProperty('--live-page-danmaku-font-size', `${value}px`)
+            document.documentElement.style.setProperty(
+                '--live-page-danmaku-font-size',
+                `${value}px`,
+            )
         },
     },
     {
@@ -114,3 +117,5 @@ export const liveRightItems: Item[] = [
         name: '隐藏 弹幕栏底部全部功能',
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

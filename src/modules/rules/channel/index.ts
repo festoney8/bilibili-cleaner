@@ -1,4 +1,4 @@
-import { Group } from '@/types/collection'
+import { Group } from '@src/types/collection'
 import { channelBasicItems } from './groups/basic'
 import { channelLayoutItems } from './groups/layout'
 import { channelRcmdItems } from './groups/rcmd'
@@ -17,3 +17,5 @@ export const channelGroups: Group[] = [
         items: channelRcmdItems,
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

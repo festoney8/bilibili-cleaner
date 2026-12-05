@@ -53,7 +53,9 @@ html[bangumi-page-simple-media-info] {
     [class^='mediainfo_score'] {
         font-size: 25px !important;
     }
-    [class^='mediainfo_mediaDesc']:has(+ [class^='mediainfo_media_desc_section']) {
+    [class^='mediainfo_mediaDesc']:has(
+        + [class^='mediainfo_media_desc_section']
+    ) {
         visibility: hidden !important;
         height: 0 !important;
         margin-bottom: 8px !important;
@@ -69,3 +71,5 @@ html[bangumi-page-hide-sponsor-module] {
         display: none !important;
     }
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

@@ -1,6 +1,8 @@
 // 隐藏 视频信息 弹幕数
 html[hide-space-page-video-card-danmaku-count] {
-    .bili-video-card .bili-cover-card__stats .bili-cover-card__stat:nth-child(2):not(:last-child) {
+    .bili-video-card
+        .bili-cover-card__stats
+        .bili-cover-card__stat:nth-child(2):not(:last-child) {
         display: none !important;
     }
 }
@@ -26,3 +28,5 @@ html[hide-space-page-video-card-charge] {
         display: none !important;
     }
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

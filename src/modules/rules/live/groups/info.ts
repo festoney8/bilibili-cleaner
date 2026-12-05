@@ -1,9 +1,14 @@
-import { Item } from '@/types/item'
-import { isEditableEvent } from '@/utils/tool'
+import { Item } from '@src/types/item'
+import { isEditableEvent } from '@src/utils/tool'
 
 // 拦截 G 键关注
 const handleKeyGPress = (e: KeyboardEvent) => {
-    if (e.key.toLocaleLowerCase() !== 'g' || e.ctrlKey || e.altKey || e.metaKey) {
+    if (
+        e.key.toLocaleLowerCase() !== 'g' ||
+        e.ctrlKey ||
+        e.altKey ||
+        e.metaKey
+    ) {
         return
     }
     if (isEditableEvent(e)) {
@@ -50,3 +55,5 @@ export const liveInfoItems: Item[] = [
         name: '隐藏 信息栏',
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

@@ -1,7 +1,9 @@
-import { BooleanFilter } from '@/modules/filters/core/subFilters/booleanFilter'
-import { KeywordFilter } from '@/modules/filters/core/subFilters/keywordFilter'
-import { NumberMinFilter } from '@/modules/filters/core/subFilters/numberMinFilter'
-import { StringFilter } from '@/modules/filters/core/subFilters/stringFilter'
+import {
+    BooleanFilter,
+    KeywordFilter,
+    NumberMinFilter,
+    StringFilter,
+} from '@src/modules/filters/core/subFilters'
 
 export class DynUploaderFilter extends StringFilter {}
 
@@ -14,3 +16,5 @@ export class DynContentFilter extends KeywordFilter {}
 export class DynDynVideoFilter extends BooleanFilter {}
 
 export class DynPlaybackFilter extends BooleanFilter {}
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

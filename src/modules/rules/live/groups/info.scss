@@ -26,9 +26,12 @@ html[live-page-head-info-vm] {
     }
 
     // 补齐圆角
-    body.pure_room_root:not(.player-full-win) .fullscreen-container-paddingbox {
+    body.pure_room_root:not(.player-full-win)
+        .fullscreen-container-paddingbox {
         border-top-left-radius: 16px;
         border-top-right-radius: 16px;
         overflow: hidden;
     }
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

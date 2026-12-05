@@ -1,5 +1,5 @@
-import { commonThemeItems } from '@/modules/rules/common/groups/theme.ts'
-import { Group } from '@/types/collection'
+import { commonThemeItems } from '@src/modules/rules/common/groups/theme.ts'
+import { Group } from '@src/types/collection'
 import { commonBasicItems } from './groups/basic'
 import { commonHeaderCenterItems } from './groups/headerCenter'
 import { commonHeaderLeftItems } from './groups/headerLeft'
@@ -38,3 +38,5 @@ export const commonGroups: Group[] = [
         items: commonHeaderWidthItems,
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

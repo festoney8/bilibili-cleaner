@@ -1,5 +1,4 @@
-// vi: set tabstop=4:expandtab:shiftwidth=4
-import { Item } from '@/types/item'
+import { Item } from '@src/types/item'
 let loginPopupObserver: MutationObserver | undefined
 
 export const videoPlayerItems: Item[] = [
@@ -7,7 +6,10 @@ export const videoPlayerItems: Item[] = [
         type: 'switch',
         id: 'video-page-auto-close-login-popup',
         name: '自动关闭 登录弹窗并续播',
-        description: ['自动关闭播放过程中出现的登录弹窗', '恢复因登录弹窗而暂停的视频'],
+        description: [
+            '自动关闭播放过程中出现的登录弹窗',
+            '恢复因登录弹窗而暂停的视频',
+        ],
         defaultEnable: false,
 
         enableFnRunAt: 'document-end',
@@ -18,7 +20,10 @@ export const videoPlayerItems: Item[] = [
                 return
             }
 
-            const isEnabled = () => document.documentElement.hasAttribute('video-page-auto-close-login-popup')
+            const isEnabled = () =>
+                document.documentElement.hasAttribute(
+                    'video-page-auto-close-login-popup',
+                )
 
             let lastPausedVideo: HTMLVideoElement | null = null
             let lastPauseTime = -Infinity
@@ -29,7 +34,9 @@ export const videoPlayerItems: Item[] = [
                 }
 
                 // Find the login popup's close button
-                const closeButton = document.querySelector<HTMLElement>('.bili-mini-content-wp .bili-mini-close-icon')
+                const closeButton = document.querySelector<HTMLElement>(
+                    '.bili-mini-content-wp .bili-mini-close-icon',
+                )
 
                 // Ignore missing or hidden popups
                 if (!closeButton || !closeButton.getClientRects().length) {
@@ -37,7 +44,9 @@ export const videoPlayerItems: Item[] = [
                 }
 
                 // Find the video inside the player
-                const video = document.querySelector<HTMLVideoElement>('.bpx-player-container video')
+                const video = document.querySelector<HTMLVideoElement>(
+                    '.bpx-player-container video',
+                )
 
                 // Only handle recent playback interruptions
                 if (
@@ -60,9 +69,17 @@ export const videoPlayerItems: Item[] = [
 
                 // Allow the popup to finish closing
                 window.setTimeout(() => {
-                    if (isEnabled() && video.isConnected && video.paused && !video.ended) {
+                    if (
+                        isEnabled() &&
+                        video.isConnected &&
+                        video.paused &&
+                        !video.ended
+                    ) {
                         video.play().catch((error) => {
-                            console.warn('[Cleaner] Failed to resume video:', error)
+                            console.warn(
+                                '[Cleaner] Failed to resume video:',
+                                error,
+                            )
                         })
                     }
                 }, 300)
@@ -225,3 +242,5 @@ export const videoPlayerItems: Item[] = [
         name: '普通彩色弹幕 变成白色',
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

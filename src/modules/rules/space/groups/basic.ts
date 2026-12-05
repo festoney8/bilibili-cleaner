@@ -1,4 +1,4 @@
-import { Item } from '@/types/item'
+import { Item } from '@src/types/item'
 
 export const spaceBasicItems: Item[] = [
     {
@@ -10,7 +10,9 @@ export const spaceBasicItems: Item[] = [
             if (/\/\d+\/?($|\?)/.test(location.pathname)) {
                 const userid = location.pathname.match(/\d+/)?.[0]
                 if (userid) {
-                    location.href = `https://space.bilibili.com/${userid}/upload/video`
+                    location.href =
+                        'https://space.bilibili.com/' +
+                        `${userid}/upload/video`
                 }
             }
         },
@@ -33,3 +35,5 @@ export const spaceBasicItems: Item[] = [
         name: '隐藏 充电视频',
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

@@ -1,4 +1,4 @@
-import { Item } from '@/types/item'
+import { Item } from '@src/types/item'
 
 export const homepageLayoutItems: Item[] = [
     {
@@ -46,7 +46,12 @@ export const homepageLayoutItems: Item[] = [
         disableValue: -1,
         addonText: 'px',
         fn: (value: number) => {
-            document.documentElement.style.setProperty('--homepage-layout-padding', `${value}px`)
+            document.documentElement.style.setProperty(
+                '--homepage-layout-padding',
+                `${value}px`,
+            )
         },
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

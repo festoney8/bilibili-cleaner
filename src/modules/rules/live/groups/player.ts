@@ -1,4 +1,4 @@
-import { Item } from '@/types/item'
+import { Item } from '@src/types/item'
 
 export const livePlayerItems: Item[] = [
     {
@@ -89,3 +89,5 @@ export const livePlayerItems: Item[] = [
         name: '全屏时 隐藏弹幕发送框',
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

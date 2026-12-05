@@ -1,4 +1,4 @@
-import { Item } from '@/types/item'
+import { Item } from '@src/types/item'
 
 export const festivalSubtitleItems: Item[] = [
     {
@@ -19,8 +19,13 @@ export const festivalSubtitleItems: Item[] = [
         type: 'string',
         id: 'video-page-subtitle-font-family',
         name: '字幕字体',
-        description: ['遵循 CSS font-family 语法，留空为禁用', '确保本地已安装该字体，检查家族名是否正确'],
-        defaultValue: 'PingFang SC,HarmonyOS_Regular,Helvetica Neue,Microsoft YaHei,sans-serif',
+        description: [
+            '遵循 CSS font-family 语法，留空为禁用',
+            '确保本地已安装该字体，检查家族名是否正确',
+        ],
+        defaultValue:
+            'PingFang SC,HarmonyOS_Regular,' +
+            'Helvetica Neue,Microsoft YaHei,sans-serif',
         disableValue: '',
         fn: (value: string) => {
             document.documentElement.style.setProperty(
@@ -33,7 +38,10 @@ export const festivalSubtitleItems: Item[] = [
         type: 'string',
         id: 'video-page-subtitle-font-weight',
         name: '字幕字重',
-        description: ['遵循 CSS font-weight 语法，留空为禁用', '确保本地字体支持该字重'],
+        description: [
+            '遵循 CSS font-weight 语法，留空为禁用',
+            '确保本地字体支持该字重',
+        ],
         defaultValue: '',
         disableValue: '',
         fn: (value: string) => {
@@ -47,7 +55,10 @@ export const festivalSubtitleItems: Item[] = [
         type: 'string',
         id: 'video-page-subtitle-text-stroke-color',
         name: '描边颜色',
-        description: ['遵循 CSS color 语法，留空为禁用', '官方字幕设定需选择 "无描边"'],
+        description: [
+            '遵循 CSS color 语法，留空为禁用',
+            '官方字幕设定需选择 "无描边"',
+        ],
         defaultValue: '',
         disableValue: '',
         fn: (value: string) => {
@@ -68,7 +79,12 @@ export const festivalSubtitleItems: Item[] = [
         disableValue: 0,
         addonText: 'px',
         fn: (value: number) => {
-            document.documentElement.style.setProperty('--video-page-subtitle-text-stroke-width', `${value}px`)
+            document.documentElement.style.setProperty(
+                '--video-page-subtitle-text-stroke-width',
+                `${value}px`,
+            )
         },
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

@@ -1,4 +1,4 @@
-import { Item } from '@/types/item'
+import { Item } from '@src/types/item'
 
 export const bangumiToolbarItems: Item[] = [
     {
@@ -11,7 +11,8 @@ export const bangumiToolbarItems: Item[] = [
                 let counter = 0
                 const timer = setInterval(() => {
                     const checkbox = document.querySelector(
-                        '.main-container [class^="dialogcoin_like_checkbox"] input',
+                        '.main-container ' +
+                            '[class^="dialogcoin_like_checkbox"] input',
                     ) as HTMLInputElement
                     if (checkbox) {
                         checkbox.checked && checkbox.click()
@@ -24,12 +25,16 @@ export const bangumiToolbarItems: Item[] = [
                     }
                 }, 20)
             }
-            const coinBtn = document.querySelector('#ogv_weslie_tool_coin_info') as HTMLElement | null
+            const coinBtn = document.querySelector(
+                '#ogv_weslie_tool_coin_info',
+            ) as HTMLElement | null
             if (coinBtn) {
                 coinBtn.addEventListener('click', disableAutoLike)
             } else {
                 document.addEventListener('DOMContentLoaded', () => {
-                    const coinBtn = document.querySelector('#ogv_weslie_tool_coin_info') as HTMLElement | null
+                    const coinBtn = document.querySelector(
+                        '#ogv_weslie_tool_coin_info',
+                    ) as HTMLElement | null
                     coinBtn?.addEventListener('click', disableAutoLike)
                 })
             }
@@ -76,3 +81,5 @@ export const bangumiToolbarItems: Item[] = [
         defaultEnable: true,
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

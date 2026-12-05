@@ -15,7 +15,9 @@
 
 @layer base {
     :host {
-        font-family: 'PingFang SC', 'HarmonyOS_Regular', 'Helvetica Neue', 'Microsoft YaHei', sans-serif !important;
+        font-family:
+            'PingFang SC', 'HarmonyOS_Regular', 'Helvetica Neue',
+            'Microsoft YaHei', sans-serif !important;
     }
 
     input[type='number']::-webkit-inner-spin-button,
@@ -29,3 +31,5 @@
         -moz-appearance: textfield;
     }
 }
+
+/* vi: set shiftwidth=4 tabstop=4 expandtab: */

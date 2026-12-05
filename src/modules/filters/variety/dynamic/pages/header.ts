@@ -1,10 +1,17 @@
-import { coreCheck } from '@/modules/filters/core/core'
-import config from '@/config'
-import { IMainFilter, SelectorResult, SubFilterPair } from '@/types/filter'
-import { logger } from '@/utils/logger'
+import { coreCheck } from '@src/modules/filters/core/core'
+import config from '@src/config'
+import { IMainFilter, SelectorResult, SubFilterPair } from '@src/types/filter'
+import { logger } from '@src/utils/logger'
 import { GM_getValue } from '$'
-import { DynContentFilter, DynUploaderFilter, DynVideoTitleFilter } from '../subFilters/black'
-import { DynContentWhiteFilter, DynVideoTitleWhiteFilter } from '../subFilters/white'
+import {
+    DynContentFilter,
+    DynUploaderFilter,
+    DynVideoTitleFilter,
+} from '../subFilters/black'
+import {
+    DynContentWhiteFilter,
+    DynVideoTitleWhiteFilter,
+} from '../subFilters/white'
 
 const GM_KEYS = {
     black: {
@@ -39,10 +46,15 @@ const selectorFns = {
         return dyn.querySelector('.user-name')?.textContent?.trim()
     },
     title: (dyn: HTMLElement): SelectorResult => {
-        return dyn.querySelector('.all-in-one-article-title:not(:has(.article-tag))')?.textContent?.trim()
+        return dyn
+            .querySelector('.all-in-one-article-title:not(:has(.article-tag))')
+            ?.textContent?.trim()
     },
     content: (dyn: HTMLElement): SelectorResult => {
-        return dyn.querySelector('.all-in-one-article-title:has(.article-tag)')?.textContent?.replace('专栏', '').trim()
+        return dyn
+            .querySelector('.all-in-one-article-title:has(.article-tag)')
+            ?.textContent?.replace('专栏', '')
+            .trim()
     },
 }
 
@@ -59,12 +71,22 @@ class DynamicFilterHeader implements IMainFilter {
 
     init() {
         // 黑名单
-        this.dynUploaderFilter.setParam(GM_getValue(GM_KEYS.black.uploader.valueKey, []))
-        this.dynVideoTitleFilter.setParam(GM_getValue(GM_KEYS.black.title.valueKey, []))
-        this.dynContentFilter.setParam(GM_getValue(GM_KEYS.black.content.valueKey, []))
+        this.dynUploaderFilter.setParam(
+            GM_getValue(GM_KEYS.black.uploader.valueKey, []),
+        )
+        this.dynVideoTitleFilter.setParam(
+            GM_getValue(GM_KEYS.black.title.valueKey, []),
+        )
+        this.dynContentFilter.setParam(
+            GM_getValue(GM_KEYS.black.content.valueKey, []),
+        )
         // 白名单
-        this.dynVideoTitleWhiteFilter.setParam(GM_getValue(GM_KEYS.white.title.valueKey, []))
-        this.dynContentWhiteFilter.setParam(GM_getValue(GM_KEYS.white.content.valueKey, []))
+        this.dynVideoTitleWhiteFilter.setParam(
+            GM_getValue(GM_KEYS.white.title.valueKey, []),
+        )
+        this.dynContentWhiteFilter.setParam(
+            GM_getValue(GM_KEYS.white.content.valueKey, []),
+        )
     }
 
     async check(mode?: 'full' | 'incr') {
@@ -78,7 +100,9 @@ class DynamicFilterHeader implements IMainFilter {
         if (mode === 'incr') {
             selector += `:not([${config.filterVisitSign}])`
         }
-        const dyns = Array.from(this.target.querySelectorAll<HTMLElement>(selector))
+        const dyns = Array.from(
+            this.target.querySelectorAll<HTMLElement>(selector),
+        )
         if (!dyns.length) {
             return
         }
@@ -98,18 +122,33 @@ class DynamicFilterHeader implements IMainFilter {
 
         // 构建黑白检测任务
         const blackPairs: SubFilterPair[] = []
-        this.dynUploaderFilter.isEnable && blackPairs.push([this.dynUploaderFilter, selectorFns.uploader])
-        this.dynVideoTitleFilter.isEnable && blackPairs.push([this.dynVideoTitleFilter, selectorFns.title])
-        this.dynContentFilter.isEnable && blackPairs.push([this.dynContentFilter, selectorFns.content])
+        this.dynUploaderFilter.isEnable &&
+            blackPairs.push([this.dynUploaderFilter, selectorFns.uploader])
+        this.dynVideoTitleFilter.isEnable &&
+            blackPairs.push([this.dynVideoTitleFilter, selectorFns.title])
+        this.dynContentFilter.isEnable &&
+            blackPairs.push([this.dynContentFilter, selectorFns.content])
         // 构建白名单任务
         const whitePairs: SubFilterPair[] = []
-        this.dynVideoTitleWhiteFilter.isEnable && whitePairs.push([this.dynVideoTitleWhiteFilter, selectorFns.title])
-        this.dynContentWhiteFilter.isEnable && whitePairs.push([this.dynContentWhiteFilter, selectorFns.content])
+        this.dynVideoTitleWhiteFilter.isEnable &&
+            whitePairs.push([this.dynVideoTitleWhiteFilter, selectorFns.title])
+        this.dynContentWhiteFilter.isEnable &&
+            whitePairs.push([this.dynContentWhiteFilter, selectorFns.content])
 
         // 检测
-        const blackIdxSet = await coreCheck(dyns, true, 'style', blackPairs, whitePairs)
+        const blackIdxSet = await coreCheck(
+            dyns,
+            true,
+            'style',
+            blackPairs,
+            whitePairs,
+        )
         const time = (performance.now() - timer).toFixed(1)
-        logger.debug(`DynamicFilterHeader hide ${blackIdxSet.size} in ${dyns.length} dyns, mode=${mode}, time=${time}`)
+        logger.debug(
+            `DynamicFilterHeader hide ${blackIdxSet.size} ` +
+                `in ${dyns.length} dyns, ` +
+                `mode=${mode}, time=${time}`,
+        )
     }
 
     checkFull() {
@@ -166,3 +205,5 @@ export const dynamicFilterHeaderEntry = async () => {
         mainFilter.dynContentWhiteFilter.enable()
     }
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

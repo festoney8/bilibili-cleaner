@@ -1,5 +1,5 @@
 import { unsafeWindow } from '$'
-import { logger } from '@/utils/logger'
+import { logger } from '@src/utils/logger'
 
 class URLHandler {
     private static instance: URLHandler
@@ -26,50 +26,103 @@ class URLHandler {
     }
 
     private hijack() {
-        unsafeWindow.history.replaceState = (data: any, unused: string, url?: string | URL | null): void => {
+        unsafeWindow.history.replaceState = (
+            data: any,
+            unused: string,
+            url?: string | URL | null,
+        ): void => {
             try {
                 if (typeof url === 'string') {
                     // 修补url
-                    if (!url.startsWith(location.origin) && !url.startsWith(location.hostname)) {
-                        url = `${location.origin}${url.startsWith('/') ? '' : '/'}${url}`
+                    if (
+                        !url.startsWith(location.origin) &&
+                        !url.startsWith(location.hostname)
+                    ) {
+                        const slash = url.startsWith('/') ? '' : '/'
+                        url = location.origin + slash + url
                     }
-                    const cleanURL = this.cleanFnArr.reduce((curr, fn) => fn(curr), url)
+                    const cleanURL = this.cleanFnArr.reduce(
+                        (curr, fn) => fn(curr),
+                        url,
+                    )
                     if (location.href.endsWith(cleanURL)) {
                         return
                     }
-                    return this.origReplaceState.apply(unsafeWindow.history, [data, unused, cleanURL])
+                    return this.origReplaceState.apply(unsafeWindow.history, [
+                        data,
+                        unused,
+                        cleanURL,
+                    ])
                 }
-                return this.origReplaceState.apply(unsafeWindow.history, [data, unused, url])
+                return this.origReplaceState.apply(unsafeWindow.history, [
+                    data,
+                    unused,
+                    url,
+                ])
             } catch (err) {
                 logger.error('URLHandler replaceState error', err)
-                return this.origReplaceState.apply(unsafeWindow.history, [data, unused, url])
+                return this.origReplaceState.apply(unsafeWindow.history, [
+                    data,
+                    unused,
+                    url,
+                ])
             }
         }
-        unsafeWindow.history.pushState = (data: any, unused: string, url?: string | URL | null): void => {
+        unsafeWindow.history.pushState = (
+            data: any,
+            unused: string,
+            url?: string | URL | null,
+        ): void => {
             try {
                 if (typeof url === 'string') {
-                    if (!url.startsWith(location.origin) && !url.startsWith(location.hostname)) {
-                        url = `${location.origin}${url.startsWith('/') ? '' : '/'}${url}`
+                    if (
+                        !url.startsWith(location.origin) &&
+                        !url.startsWith(location.hostname)
+                    ) {
+                        const slash = url.startsWith('/') ? '' : '/'
+                        url = location.origin + slash + url
                     }
-                    const cleanURL = this.cleanFnArr.reduce((curr, fn) => fn(curr), url)
+                    const cleanURL = this.cleanFnArr.reduce(
+                        (curr, fn) => fn(curr),
+                        url,
+                    )
                     if (location.href.endsWith(cleanURL)) {
                         return
                     }
-                    return this.origPushState.apply(unsafeWindow.history, [data, unused, cleanURL])
+                    return this.origPushState.apply(unsafeWindow.history, [
+                        data,
+                        unused,
+                        cleanURL,
+                    ])
                 }
-                return this.origPushState.apply(unsafeWindow.history, [data, unused, url])
+                return this.origPushState.apply(unsafeWindow.history, [
+                    data,
+                    unused,
+                    url,
+                ])
             } catch (err) {
                 logger.error('URLHandler pushState error', err)
-                return this.origReplaceState.apply(unsafeWindow.history, [data, unused, url])
+                return this.origReplaceState.apply(unsafeWindow.history, [
+                    data,
+                    unused,
+                    url,
+                ])
             }
         }
     }
 
     clean() {
         try {
-            const cleanURL = this.cleanFnArr.reduce((curr, fn) => fn(curr), location.href)
+            const cleanURL = this.cleanFnArr.reduce(
+                (curr, fn) => fn(curr),
+                location.href,
+            )
             if (location.href !== cleanURL) {
-                this.origReplaceState.apply(unsafeWindow.history, [null, '', cleanURL])
+                this.origReplaceState.apply(unsafeWindow.history, [
+                    null,
+                    '',
+                    cleanURL,
+                ])
             }
         } catch (err) {
             logger.error('init URLHandler error', err)
@@ -79,3 +132,5 @@ class URLHandler {
 
 const URLHandlerInstance = URLHandler.getInstance()
 export default URLHandlerInstance
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

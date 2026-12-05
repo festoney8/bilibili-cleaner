@@ -261,7 +261,11 @@ html[common-hide-nav-download-app] {
     }
 
     // 新版顶栏
-    .left-entry-main .left-entry__item:has(> a[href='//app.bilibili.com/'], > a[href='https://app.bilibili.com/']) {
+    .left-entry-main
+        .left-entry__item:has(
+            > a[href='//app.bilibili.com/'],
+            > a[href='https://app.bilibili.com/']
+        ) {
         display: none !important;
     }
 }
@@ -363,3 +367,5 @@ html[common-hide-nav-manga-popover] {
         display: none !important;
     }
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

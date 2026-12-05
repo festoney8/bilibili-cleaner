@@ -1,7 +1,9 @@
-import { BooleanFilter } from '@/modules/filters/core/subFilters/booleanFilter'
-import { KeywordFilter } from '@/modules/filters/core/subFilters/keywordFilter'
-import { NumberMinFilter } from '@/modules/filters/core/subFilters/numberMinFilter'
-import { StringFilter } from '@/modules/filters/core/subFilters/stringFilter'
+import {
+    BooleanFilter,
+    KeywordFilter,
+    NumberMinFilter,
+    StringFilter,
+} from '@src/modules/filters/core/subFilters'
 
 export class CommentUsernameFilter extends StringFilter {}
 
@@ -26,3 +28,5 @@ export class CommentCallUserOnlyFilter extends BooleanFilter {}
 export class CommentEmojiOnlyFilter extends BooleanFilter {}
 
 export class CommentChainFilter extends BooleanFilter {}
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

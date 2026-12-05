@@ -1,4 +1,4 @@
-import { ISubFilter, SelectorFn } from '@/types/filter'
+import { ISubFilter, SelectorFn } from '@src/types/filter'
 
 export class NumberMaxFilter implements ISubFilter {
     isEnable = false
@@ -29,3 +29,5 @@ export class NumberMaxFilter implements ISubFilter {
         })
     }
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

@@ -5,3 +5,5 @@ export default {
     filterVisitSign: 'bili-cleaner-filtered', // 标记视频过滤器检测过的视频
     filterHideSign: 'bili-cleaner-hide', // 标记视频过滤器隐藏的视频
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

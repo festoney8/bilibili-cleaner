@@ -14,13 +14,16 @@ import {
 } from './stores/view'
 import css from './style.css?style'
 import { waitForBody } from './utils/init'
-import { logger } from '@/utils/logger'
+import { logger } from '@src/utils/logger'
 import { isPageLive } from './utils/pageType'
 import { migrate } from './utils/storage'
 
 // 首页重定向，避免过滤视频失效
 const redirect = () => {
-    if (location.host === 'www.bilibili.com' && location.pathname === '/index.html') {
+    if (
+        location.host === 'www.bilibili.com' &&
+        location.pathname === '/index.html'
+    ) {
         window.location.replace('https://www.bilibili.com/')
     }
 }
@@ -133,3 +136,5 @@ for (const fn of [redirect, loadModules, main, menu]) {
         logger.error(`main.ts ${fn.name} error`, err)
     }
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

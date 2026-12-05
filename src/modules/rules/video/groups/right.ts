@@ -1,5 +1,5 @@
-import { Item } from '@/types/item'
-import { waitForEle } from '@/utils/tool'
+import { Item } from '@src/types/item'
+import { waitForEle } from '@src/utils/tool'
 
 export const videoRightItems: Item[] = [
     {
@@ -32,7 +32,8 @@ export const videoRightItems: Item[] = [
             let cnt = 0
             const id = setInterval(() => {
                 const collapseHeader = document.querySelector(
-                    '#danmukuBox .bui-collapse-wrap-folded .bui-collapse-header',
+                    '#danmukuBox .bui-collapse-wrap-folded ' +
+                        '.bui-collapse-header',
                 ) as HTMLElement
                 if (collapseHeader) {
                     collapseHeader.click()
@@ -120,7 +121,9 @@ export const videoRightItems: Item[] = [
             const fn = () => {
                 let cnt = 0
                 const id = setInterval(() => {
-                    const btn = document.querySelector('.rec-footer') as HTMLElement
+                    const btn = document.querySelector(
+                        '.rec-footer',
+                    ) as HTMLElement
                     if (btn) {
                         if (btn.innerText.includes('展开')) {
                             btn.click()
@@ -135,8 +138,13 @@ export const videoRightItems: Item[] = [
             fn()
 
             // handle soft navigation
-            waitForEle(document, '.recommend-list-v1, .recommend-list-container', (node: HTMLElement): boolean =>
-                ['recommend-list-v1', 'recommend-list-container'].includes(node.className),
+            waitForEle(
+                document,
+                '.recommend-list-v1, .recommend-list-container',
+                (node: HTMLElement): boolean =>
+                    ['recommend-list-v1', 'recommend-list-container'].includes(
+                        node.className,
+                    ),
             ).then((ele) => {
                 if (ele) {
                     let lastURL = location.href
@@ -179,3 +187,5 @@ export const videoRightItems: Item[] = [
         name: '隐藏 右栏 (宽屏模式不适用)',
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

@@ -81,7 +81,12 @@ html[live-page-head-web-player-live-lottery] {
     #anchor-guest-box-id {
         display: none !important;
     }
-    .m-nobar__popup-container:has(iframe[src^='https://live.bilibili.com/p/html/live-lottery/lottery-user.html']) {
+
+    $lottery-dir: 'https://live.bilibili.com/p/html/live-lottery';
+
+    .m-nobar__popup-container:has(
+        iframe[src^='#{$lottery-dir}/lottery-user.html']
+    ) {
         display: none !important;
     }
 }
@@ -175,3 +180,5 @@ html[live-page-fullscreen-danmaku-vm] {
         display: none !important;
     }
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

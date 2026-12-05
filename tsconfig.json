@@ -7,7 +7,9 @@
         "lib": ["DOM", "DOM.Iterable", "ES2021", "ES2022.Intl"],
         "skipLibCheck": true,
         "paths": {
-            "@/*": ["./src/*"]
+            "@/*": ["./*"],
+            "@src/*": ["./src/*"],
+            "@images/*": ["./images/*"]
         },
 
         /* Bundler mode */
@@ -27,3 +29,5 @@
     },
     "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.vue"]
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

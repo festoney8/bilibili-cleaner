@@ -1,5 +1,5 @@
-import { Item } from '@/types/item'
-import { isPageLive } from '@/utils/pageType'
+import { Item } from '@src/types/item'
+import { isPageLive } from '@src/utils/pageType'
 
 let isRcmdHide = false
 
@@ -25,8 +25,12 @@ export const commonHeaderCenterItems: Item[] = [
             isRcmdHide = true
             let cnt = 0
             const id = setInterval(() => {
-                const inputEl = document.querySelector('input.nav-search-input') as HTMLInputElement
-                const btnEl = document.querySelector('.nav-search-btn') as HTMLDivElement
+                const inputEl = document.querySelector(
+                    'input.nav-search-input',
+                ) as HTMLInputElement
+                const btnEl = document.querySelector(
+                    '.nav-search-btn',
+                ) as HTMLDivElement
                 if (inputEl && btnEl) {
                     clearInterval(id)
                     // 清空数据
@@ -36,7 +40,11 @@ export const commonHeaderCenterItems: Item[] = [
                     inputEl.addEventListener(
                         'keydown',
                         (e) => {
-                            if (e.key === 'Enter' && !e.isComposing && inputEl.value.trim() === '') {
+                            if (
+                                e.key === 'Enter' &&
+                                !e.isComposing &&
+                                inputEl.value.trim() === ''
+                            ) {
                                 e.preventDefault()
                                 e.stopPropagation()
                                 e.stopImmediatePropagation()
@@ -52,14 +60,20 @@ export const commonHeaderCenterItems: Item[] = [
                                 e.preventDefault()
                                 e.stopPropagation()
                                 e.stopImmediatePropagation()
-                                window.open('https://search.bilibili.com/all', '_blank')
+                                window.open(
+                                    'https://search.bilibili.com/all',
+                                    '_blank',
+                                )
                             }
                         },
                         true,
                     )
                     // monkey patch title
                     // placeholder 用纯 CSS 隐藏，B 站不使用 setAttribute 修改 title
-                    const desc = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'title')
+                    const desc = Object.getOwnPropertyDescriptor(
+                        HTMLElement.prototype,
+                        'title',
+                    )
                     if (!desc?.get || !desc?.set) {
                         return
                     }
@@ -91,3 +105,5 @@ export const commonHeaderCenterItems: Item[] = [
         description: ['不被搜索框两侧空白影响位置'],
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

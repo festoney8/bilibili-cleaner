@@ -1,4 +1,4 @@
-import { Item } from '@/types/item'
+import { Item } from '@src/types/item'
 
 export const commonHeaderWidthItems: Item[] = [
     {
@@ -12,7 +12,10 @@ export const commonHeaderWidthItems: Item[] = [
         disableValue: -1,
         addonText: 'px',
         fn: (value: number) => {
-            document.documentElement.style.setProperty('--common-header-bar-padding-left', `${value}px`)
+            document.documentElement.style.setProperty(
+                '--common-header-bar-padding-left',
+                `${value}px`,
+            )
         },
     },
     {
@@ -26,7 +29,10 @@ export const commonHeaderWidthItems: Item[] = [
         disableValue: -1,
         addonText: 'px',
         fn: (value: number) => {
-            document.documentElement.style.setProperty('--common-header-bar-search-width', `${value}px`)
+            document.documentElement.style.setProperty(
+                '--common-header-bar-search-width',
+                `${value}px`,
+            )
         },
     },
     {
@@ -40,7 +46,10 @@ export const commonHeaderWidthItems: Item[] = [
         disableValue: -1,
         addonText: 'px',
         fn: (value: number) => {
-            document.documentElement.style.setProperty('--common-header-bar-search-margin-left', `${value}px`)
+            document.documentElement.style.setProperty(
+                '--common-header-bar-search-margin-left',
+                `${value}px`,
+            )
         },
     },
     {
@@ -54,7 +63,12 @@ export const commonHeaderWidthItems: Item[] = [
         disableValue: -1,
         addonText: 'px',
         fn: (value: number) => {
-            document.documentElement.style.setProperty('--common-header-bar-padding-right', `${value}px`)
+            document.documentElement.style.setProperty(
+                '--common-header-bar-padding-right',
+                `${value}px`,
+            )
         },
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

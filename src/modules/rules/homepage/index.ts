@@ -1,4 +1,4 @@
-import { Group } from '@/types/collection'
+import { Group } from '@src/types/collection'
 import { homepageBasicItems } from './groups/basic'
 import { homepageLayoutItems } from './groups/layout'
 import { homepageRcmdItems } from './groups/rcmd'
@@ -22,3 +22,5 @@ export const homepageGroups: Group[] = [
         items: homepageSidebarItems,
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

@@ -1,13 +1,25 @@
-import { coreCheck } from '@/modules/filters/core/core'
-import config from '@/config'
-import { Group } from '@/types/collection'
-import { ContextMenuTargetHandler, FilterContextMenu, IMainFilter, SelectorResult, SubFilterPair } from '@/types/filter'
-import fetchHook from '@/utils/fetch'
-import { logger } from '@/utils/logger'
-import { isPageSearch } from '@/utils/pageType'
+import { coreCheck } from '@src/modules/filters/core/core'
+import config from '@src/config'
+import { Group } from '@src/types/collection'
+import {
+    ContextMenuTargetHandler,
+    FilterContextMenu,
+    IMainFilter,
+    SelectorResult,
+    SubFilterPair,
+} from '@src/types/filter'
+import fetchHook from '@src/utils/fetch'
+import { logger } from '@src/utils/logger'
+import { isPageSearch } from '@src/utils/pageType'
 import { GM_getValue, GM_setValue, unsafeWindow } from '$'
 import { uniq } from 'es-toolkit/array'
-import { calcVideoRelativity, convertTimeToSec, matchBvid, showEle, waitForEle } from '@/utils/tool'
+import {
+    calcVideoRelativity,
+    convertTimeToSec,
+    matchBvid,
+    showEle,
+    waitForEle,
+} from '@src/utils/tool'
 import {
     VideoBvidFilter,
     VideoDurationFilter,
@@ -16,7 +28,10 @@ import {
     VideoUploaderFilter,
     VideoUploaderKeywordFilter,
 } from '../subFilters/black'
-import { VideoTitleWhiteFilter, VideoUploaderWhiteFilter } from '../subFilters/white'
+import {
+    VideoTitleWhiteFilter,
+    VideoUploaderWhiteFilter,
+} from '../subFilters/white'
 
 const GM_KEYS = {
     black: {
@@ -73,8 +88,12 @@ const toRelativityItem = (data: any): RelativityItem | undefined => {
     }
     return {
         // 标题去除搜索高亮em标签
-        title: typeof data.title === 'string' ? data.title.replace(/<[^>]+>/g, '') : '',
-        description: typeof data.description === 'string' ? data.description : '',
+        title:
+            typeof data.title === 'string'
+                ? data.title.replace(/<[^>]+>/g, '')
+                : '',
+        description:
+            typeof data.description === 'string' ? data.description : '',
         author: typeof data.author === 'string' ? data.author : '',
         tag: typeof data.tag === 'string' ? data.tag : '',
         hit_columns: data.hit_columns,
@@ -100,12 +119,23 @@ const registerRelativityFetchHook = () => {
             return
         }
         try {
-            const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
+            const url =
+                typeof input === 'string'
+                    ? input
+                    : input instanceof URL
+                      ? input.href
+                      : input.url
             const method = (init?.method ?? 'GET').toUpperCase()
-            if (method !== 'GET' || !url.includes('api.bilibili.com') || !url.includes('/search/type')) {
+            if (
+                method !== 'GET' ||
+                !url.includes('api.bilibili.com') ||
+                !url.includes('/search/type')
+            ) {
                 return
             }
-            const searchType = new URL(url, location.origin).searchParams.get('search_type')
+            const searchType = new URL(url, location.origin).searchParams.get(
+                'search_type',
+            )
             if (searchType !== 'video') {
                 return
             }
@@ -120,7 +150,10 @@ const registerRelativityFetchHook = () => {
                     relativityMap.set(item.bvid, relativityItem)
                 }
             })
-            logger.debug(`VideoFilterSearch relativityMap updated, size=${relativityMap.size}`)
+            logger.debug(
+                'VideoFilterSearch relativityMap updated, ' +
+                    `size=${relativityMap.size}`,
+            )
         } catch (err) {
             logger.error('VideoFilterSearch relativity fetch hook error', err)
         }
@@ -129,7 +162,8 @@ const registerRelativityFetchHook = () => {
 
 // 首屏数据不经过翻页API, 从pinia中取result_type为video的部分
 const getFirstPageVideoItem = (bvid: string): any | undefined => {
-    const result = (unsafeWindow as any).__pinia?.searchResponse?.searchAllResponse?.result
+    const result = (unsafeWindow as any).__pinia?.searchResponse
+        ?.searchAllResponse?.result
     if (!Array.isArray(result)) {
         return undefined
     }
@@ -144,13 +178,15 @@ const getFirstPageVideoItem = (bvid: string): any | undefined => {
 
 // 卡片元素自身的vue实例兜底, 字段结构与API不同: 作者为对象取name, tag与hit_columns为空
 const getCardVideoItem = (video: HTMLElement): RelativityItem | undefined => {
-    const info = (video.querySelector('.bili-video-card') as any)?.__VUE__?.[0]?.props?.info
+    const info = (video.querySelector('.bili-video-card') as any)?.__VUE__?.[0]
+        ?.props?.info
     if (!info || typeof info !== 'object') {
         return undefined
     }
     return {
         title: typeof info.title === 'string' ? info.title : '',
-        description: typeof info.description === 'string' ? info.description : '',
+        description:
+            typeof info.description === 'string' ? info.description : '',
         author: typeof info.author?.name === 'string' ? info.author.name : '',
         tag: '',
         hit_columns: [],
@@ -160,16 +196,24 @@ const getCardVideoItem = (video: HTMLElement): RelativityItem | undefined => {
 // 视频列表信息提取
 const selectorFns = {
     duration: (video: HTMLElement): SelectorResult => {
-        const duration = video.querySelector('.bili-video-card__stats__duration')?.textContent?.trim()
+        const duration = video
+            .querySelector('.bili-video-card__stats__duration')
+            ?.textContent?.trim()
         return (duration && convertTimeToSec(duration)) ?? undefined
     },
     title: (video: HTMLElement): SelectorResult => {
-        return video.querySelector('.bili-video-card__info--tit')?.textContent?.trim()
+        return video
+            .querySelector('.bili-video-card__info--tit')
+            ?.textContent?.trim()
     },
     bvid: (video: HTMLElement): SelectorResult => {
         const href =
-            video.querySelector('.bili-video-card__wrap > a')?.getAttribute('href') ||
-            video.querySelector('.bili-video-card__info--right > a')?.getAttribute('href')
+            video
+                .querySelector('.bili-video-card__wrap > a')
+                ?.getAttribute('href') ||
+            video
+                .querySelector('.bili-video-card__info--right > a')
+                ?.getAttribute('href')
         return (href && matchBvid(href)) ?? undefined
     },
     // 相关度百分数
@@ -179,13 +223,18 @@ const selectorFns = {
         if (video.closest('.user-list')) {
             return undefined
         }
-        const keyword = new URLSearchParams(location.search).get('keyword')?.trim()
+        const keyword = new URLSearchParams(location.search)
+            .get('keyword')
+            ?.trim()
         const bvid = selectorFns.bvid(video)
         if (!keyword || typeof bvid !== 'string') {
             return undefined
         }
         // 依次取缓存的各页API数据, pinia首屏数据, 卡片自身vue数据
-        const data = relativityMap.get(bvid) ?? toRelativityItem(getFirstPageVideoItem(bvid)) ?? getCardVideoItem(video)
+        const data =
+            relativityMap.get(bvid) ??
+            toRelativityItem(getFirstPageVideoItem(bvid)) ??
+            getCardVideoItem(video)
         if (!data) {
             return undefined
         }
@@ -201,8 +250,13 @@ const selectorFns = {
     },
     uploader: (video: HTMLElement): SelectorResult => {
         return (
-            video.querySelector('.bili-video-card__info--author')?.textContent?.trim() ||
-            video.closest('.user-list')?.querySelector('.user-name')?.textContent?.trim()
+            video
+                .querySelector('.bili-video-card__info--author')
+                ?.textContent?.trim() ||
+            video
+                .closest('.user-list')
+                ?.querySelector('.user-name')
+                ?.textContent?.trim()
         )
     },
     uploaderCard: (userCard: HTMLElement): SelectorResult => {
@@ -227,15 +281,31 @@ class VideoFilterSearch implements IMainFilter {
 
     init() {
         // 黑名单
-        this.videoBvidFilter.setParam(GM_getValue(GM_KEYS.black.bvid.valueKey, []))
-        this.videoDurationFilter.setParam(GM_getValue(GM_KEYS.black.duration.valueKey, 0))
-        this.videoTitleFilter.setParam(GM_getValue(GM_KEYS.black.title.valueKey, []))
-        this.videoUploaderFilter.setParam(GM_getValue(GM_KEYS.black.uploader.valueKey, []))
-        this.videoUploaderKeywordFilter.setParam(GM_getValue(GM_KEYS.black.uploaderKeyword.valueKey, []))
-        this.videoRelativityFilter.setParam(GM_getValue(GM_KEYS.black.relativity.valueKey, 15))
+        this.videoBvidFilter.setParam(
+            GM_getValue(GM_KEYS.black.bvid.valueKey, []),
+        )
+        this.videoDurationFilter.setParam(
+            GM_getValue(GM_KEYS.black.duration.valueKey, 0),
+        )
+        this.videoTitleFilter.setParam(
+            GM_getValue(GM_KEYS.black.title.valueKey, []),
+        )
+        this.videoUploaderFilter.setParam(
+            GM_getValue(GM_KEYS.black.uploader.valueKey, []),
+        )
+        this.videoUploaderKeywordFilter.setParam(
+            GM_getValue(GM_KEYS.black.uploaderKeyword.valueKey, []),
+        )
+        this.videoRelativityFilter.setParam(
+            GM_getValue(GM_KEYS.black.relativity.valueKey, 15),
+        )
         // 白名单
-        this.videoUploaderWhiteFilter.setParam(GM_getValue(GM_KEYS.white.uploader.valueKey, []))
-        this.videoTitleWhiteFilter.setParam(GM_getValue(GM_KEYS.white.title.valueKey, []))
+        this.videoUploaderWhiteFilter.setParam(
+            GM_getValue(GM_KEYS.white.uploader.valueKey, []),
+        )
+        this.videoTitleWhiteFilter.setParam(
+            GM_getValue(GM_KEYS.white.title.valueKey, []),
+        )
     }
 
     async check(mode?: 'full' | 'incr') {
@@ -256,7 +326,9 @@ class VideoFilterSearch implements IMainFilter {
         const timer = performance.now()
 
         // 提取元素
-        const selector = `:where(.video.search-all-list, .search-page-video) .video-list > div`
+        const selector =
+            ':where(.video.search-all-list, .search-page-video) ' +
+            '.video-list > div'
         const cardSelector = `.user-list .video-list-item`
         const videos = [
             ...this.target.querySelectorAll<HTMLElement>(selector),
@@ -288,25 +360,50 @@ class VideoFilterSearch implements IMainFilter {
 
         // 构建黑白检测任务
         const blackPairs: SubFilterPair[] = []
-        this.videoDurationFilter.isEnable && blackPairs.push([this.videoDurationFilter, selectorFns.duration])
-        this.videoTitleFilter.isEnable && blackPairs.push([this.videoTitleFilter, selectorFns.title])
-        this.videoUploaderFilter.isEnable && blackPairs.push([this.videoUploaderFilter, selectorFns.uploader])
+        this.videoDurationFilter.isEnable &&
+            blackPairs.push([this.videoDurationFilter, selectorFns.duration])
+        this.videoTitleFilter.isEnable &&
+            blackPairs.push([this.videoTitleFilter, selectorFns.title])
+        this.videoUploaderFilter.isEnable &&
+            blackPairs.push([this.videoUploaderFilter, selectorFns.uploader])
         this.videoUploaderKeywordFilter.isEnable &&
-            blackPairs.push([this.videoUploaderKeywordFilter, selectorFns.uploader])
-        this.videoRelativityFilter.isEnable && blackPairs.push([this.videoRelativityFilter, selectorFns.relativity])
+            blackPairs.push([
+                this.videoUploaderKeywordFilter,
+                selectorFns.uploader,
+            ])
+        this.videoRelativityFilter.isEnable &&
+            blackPairs.push([
+                this.videoRelativityFilter,
+                selectorFns.relativity,
+            ])
 
         const whitePairs: SubFilterPair[] = []
-        this.videoUploaderWhiteFilter.isEnable && whitePairs.push([this.videoUploaderWhiteFilter, selectorFns.uploader])
-        this.videoTitleWhiteFilter.isEnable && whitePairs.push([this.videoTitleWhiteFilter, selectorFns.title])
+        this.videoUploaderWhiteFilter.isEnable &&
+            whitePairs.push([
+                this.videoUploaderWhiteFilter,
+                selectorFns.uploader,
+            ])
+        this.videoTitleWhiteFilter.isEnable &&
+            whitePairs.push([this.videoTitleWhiteFilter, selectorFns.title])
 
         const forceBlackPairs: SubFilterPair[] = []
-        this.videoBvidFilter.isEnable && forceBlackPairs.push([this.videoBvidFilter, selectorFns.bvid])
+        this.videoBvidFilter.isEnable &&
+            forceBlackPairs.push([this.videoBvidFilter, selectorFns.bvid])
 
         // 检测
-        const blackIdxSet = await coreCheck(videos, true, 'sign', blackPairs, whitePairs, forceBlackPairs)
+        const blackIdxSet = await coreCheck(
+            videos,
+            true,
+            'sign',
+            blackPairs,
+            whitePairs,
+            forceBlackPairs,
+        )
         const time = (performance.now() - timer).toFixed(1)
         logger.debug(
-            `VideoFilterSearch hide ${blackIdxSet.size} in ${videos.length} videos, mode=${mode}, time=${time}`,
+            `VideoFilterSearch hide ${blackIdxSet.size} ` +
+                `in ${videos.length} videos, ` +
+                `mode=${mode}, time=${time}`,
         )
     }
 
@@ -318,11 +415,14 @@ class VideoFilterSearch implements IMainFilter {
 
         const timer = performance.now()
         // 此元素应该至多一个，命名看上去是多个
-        const userList = this.target.querySelector<HTMLDivElement>('.user-list')
+        const userList =
+            this.target.querySelector<HTMLDivElement>('.user-list')
         if (!userList) {
             return
         }
-        const userName = userList.querySelector<HTMLAnchorElement>('a.user-name')?.textContent?.trim()
+        const userName = userList
+            .querySelector<HTMLAnchorElement>('a.user-name')
+            ?.textContent?.trim()
         if (!userName) {
             return
         }
@@ -336,21 +436,44 @@ class VideoFilterSearch implements IMainFilter {
         }
 
         if (config.isDebugMode) {
-            logger.debug([`VideoFilterSearchUserCard`, `uploader: ${userName}`].join('\n'))
+            logger.debug(
+                [`VideoFilterSearchUserCard`, `uploader: ${userName}`].join(
+                    '\n',
+                ),
+            )
         }
 
         const blackPairs: SubFilterPair[] = []
-        this.videoUploaderFilter.isEnable && blackPairs.push([this.videoUploaderFilter, selectorFns.uploaderCard])
+        this.videoUploaderFilter.isEnable &&
+            blackPairs.push([
+                this.videoUploaderFilter,
+                selectorFns.uploaderCard,
+            ])
         this.videoUploaderKeywordFilter.isEnable &&
-            blackPairs.push([this.videoUploaderKeywordFilter, selectorFns.uploaderCard])
+            blackPairs.push([
+                this.videoUploaderKeywordFilter,
+                selectorFns.uploaderCard,
+            ])
 
         const whitePairs: SubFilterPair[] = []
         this.videoUploaderWhiteFilter.isEnable &&
-            whitePairs.push([this.videoUploaderWhiteFilter, selectorFns.uploaderCard])
+            whitePairs.push([
+                this.videoUploaderWhiteFilter,
+                selectorFns.uploaderCard,
+            ])
 
-        const blackIdxSet = await coreCheck([userList], true, 'sign', blackPairs, whitePairs)
+        const blackIdxSet = await coreCheck(
+            [userList],
+            true,
+            'sign',
+            blackPairs,
+            whitePairs,
+        )
         const time = (performance.now() - timer).toFixed(1)
-        logger.debug(`VideoFilterSearchUserCard hide ${blackIdxSet.size} in user-list, mode=${mode}, time=${time}`)
+        logger.debug(
+            `VideoFilterSearchUserCard hide ${blackIdxSet.size} in user-list, ` +
+                `mode=${mode}, time=${time}`,
+        )
     }
 
     checkFull() {
@@ -372,9 +495,13 @@ class VideoFilterSearch implements IMainFilter {
     // }
 
     observe() {
-        waitForEle(document, '.search-layout', (node: HTMLElement): boolean => {
-            return node.className.includes('search-layout')
-        }).then((ele) => {
+        waitForEle(
+            document,
+            '.search-layout',
+            (node: HTMLElement): boolean => {
+                return node.className.includes('search-layout')
+            },
+        ).then((ele) => {
             if (!ele) {
                 return
             }
@@ -508,7 +635,9 @@ export const videoFilterSearchGroups: Group[] = [
                 editorTitle: 'UP主 黑名单',
                 editorDescription: ['每行一个UP主昵称，保存时自动去重'],
                 saveFn: async () => {
-                    mainFilter.videoUploaderFilter.setParam(GM_getValue(GM_KEYS.black.uploader.valueKey, []))
+                    mainFilter.videoUploaderFilter.setParam(
+                        GM_getValue(GM_KEYS.black.uploader.valueKey, []),
+                    )
                     mainFilter.checkFull()
                 },
             },
@@ -538,7 +667,10 @@ export const videoFilterSearchGroups: Group[] = [
                 ],
                 saveFn: async () => {
                     mainFilter.videoUploaderKeywordFilter.setParam(
-                        GM_getValue(GM_KEYS.black.uploaderKeyword.valueKey, []),
+                        GM_getValue(
+                            GM_KEYS.black.uploaderKeyword.valueKey,
+                            [],
+                        ),
                     )
                     mainFilter.checkFull()
                 },
@@ -573,7 +705,9 @@ export const videoFilterSearchGroups: Group[] = [
                     '正则默认 ius 模式，无需 flag，语法：/abc|\\d+/',
                 ],
                 saveFn: async () => {
-                    mainFilter.videoTitleFilter.setParam(GM_getValue(GM_KEYS.black.title.valueKey, []))
+                    mainFilter.videoTitleFilter.setParam(
+                        GM_getValue(GM_KEYS.black.title.valueKey, []),
+                    )
                     mainFilter.checkFull()
                 },
             },
@@ -604,7 +738,9 @@ export const videoFilterSearchGroups: Group[] = [
                 editorTitle: 'BV号 黑名单',
                 editorDescription: ['每行一个BV号，保存时自动去重'],
                 saveFn: async () => {
-                    mainFilter.videoBvidFilter.setParam(GM_getValue(GM_KEYS.black.bvid.valueKey, []))
+                    mainFilter.videoBvidFilter.setParam(
+                        GM_getValue(GM_KEYS.black.bvid.valueKey, []),
+                    )
                     mainFilter.checkFull()
                 },
             },
@@ -635,7 +771,9 @@ export const videoFilterSearchGroups: Group[] = [
                 editorTitle: 'UP主 白名单',
                 editorDescription: ['每行一个UP主昵称，保存时自动去重'],
                 saveFn: async () => {
-                    mainFilter.videoUploaderWhiteFilter.setParam(GM_getValue(GM_KEYS.white.uploader.valueKey, []))
+                    mainFilter.videoUploaderWhiteFilter.setParam(
+                        GM_getValue(GM_KEYS.white.uploader.valueKey, []),
+                    )
                     mainFilter.checkFull()
                 },
             },
@@ -664,7 +802,9 @@ export const videoFilterSearchGroups: Group[] = [
                     '正则默认 ius 模式，无需 flag，语法：/abc|\\d+/',
                 ],
                 saveFn: async () => {
-                    mainFilter.videoTitleWhiteFilter.setParam(GM_getValue(GM_KEYS.white.title.valueKey, []))
+                    mainFilter.videoTitleWhiteFilter.setParam(
+                        GM_getValue(GM_KEYS.white.title.valueKey, []),
+                    )
                     mainFilter.checkFull()
                 },
             },
@@ -673,7 +813,9 @@ export const videoFilterSearchGroups: Group[] = [
 ]
 
 // 右键菜单handler
-export const videoFilterSearchHandler: ContextMenuTargetHandler = (target: HTMLElement): FilterContextMenu[] => {
+export const videoFilterSearchHandler: ContextMenuTargetHandler = (
+    target: HTMLElement,
+): FilterContextMenu[] => {
     if (!isPageSearch()) {
         return []
     }
@@ -685,7 +827,9 @@ export const videoFilterSearchHandler: ContextMenuTargetHandler = (target: HTMLE
             .closest('.bili-video-card__info--owner')
             ?.querySelector('.bili-video-card__info--author')
             ?.textContent?.trim()
-        const url = target.closest<HTMLAnchorElement>('.bili-video-card__info--owner')?.href.trim()
+        const url = target
+            .closest<HTMLAnchorElement>('.bili-video-card__info--owner')
+            ?.href.trim()
         const spaceUrl = url?.match(/space\.bilibili\.com\/\d+/)?.[0]
 
         if (uploader) {
@@ -696,11 +840,21 @@ export const videoFilterSearchHandler: ContextMenuTargetHandler = (target: HTMLE
                         try {
                             mainFilter.videoUploaderFilter.addParam(uploader)
                             mainFilter.checkFull()
-                            const arr: string[] = GM_getValue(GM_KEYS.black.uploader.valueKey, [])
+                            const arr: string[] = GM_getValue(
+                                GM_KEYS.black.uploader.valueKey,
+                                [],
+                            )
                             arr.unshift(uploader)
-                            GM_setValue(GM_KEYS.black.uploader.valueKey, uniq(arr))
+                            GM_setValue(
+                                GM_KEYS.black.uploader.valueKey,
+                                uniq(arr),
+                            )
                         } catch (err) {
-                            logger.error(`videoFilterSearchHandler add uploader ${uploader} failed`, err)
+                            logger.error(
+                                'videoFilterSearchHandler add uploader ' +
+                                    `${uploader} failed`,
+                                err,
+                            )
                         }
                     },
                 })
@@ -710,19 +864,35 @@ export const videoFilterSearchHandler: ContextMenuTargetHandler = (target: HTMLE
                     name: `将UP主加入白名单`,
                     fn: async () => {
                         try {
-                            mainFilter.videoUploaderWhiteFilter.addParam(uploader)
+                            mainFilter.videoUploaderWhiteFilter.addParam(
+                                uploader,
+                            )
                             mainFilter.checkFull()
-                            const arr: string[] = GM_getValue(GM_KEYS.white.uploader.valueKey, [])
+                            const arr: string[] = GM_getValue(
+                                GM_KEYS.white.uploader.valueKey,
+                                [],
+                            )
                             arr.unshift(uploader)
-                            GM_setValue(GM_KEYS.white.uploader.valueKey, uniq(arr))
+                            GM_setValue(
+                                GM_KEYS.white.uploader.valueKey,
+                                uniq(arr),
+                            )
                         } catch (err) {
-                            logger.error(`videoFilterSearchHandler add white uploader ${uploader} failed`, err)
+                            logger.error(
+                                'videoFilterSearchHandler add white uploader ' +
+                                    `${uploader} failed`,
+                                err,
+                            )
                         }
                     },
                 })
             }
         }
-        if (spaceUrl && (mainFilter.videoUploaderFilter.isEnable || mainFilter.videoUploaderWhiteFilter.isEnable)) {
+        if (
+            spaceUrl &&
+            (mainFilter.videoUploaderFilter.isEnable ||
+                mainFilter.videoUploaderWhiteFilter.isEnable)
+        ) {
             menus.push({
                 name: `复制主页链接`,
                 fn: () => navigator.clipboard.writeText(`https://${spaceUrl}`),
@@ -733,7 +903,8 @@ export const videoFilterSearchHandler: ContextMenuTargetHandler = (target: HTMLE
     // 搜索页同名用户卡片
     if (target.closest('div.user-list .info-card')) {
         const userList = target.closest('div.user-list')
-        const userAnchor = userList?.querySelector<HTMLAnchorElement>('a.user-name')
+        const userAnchor =
+            userList?.querySelector<HTMLAnchorElement>('a.user-name')
         const uploader = userAnchor?.textContent?.trim()
         const url = userAnchor?.href.trim()
         const spaceUrl = url?.match(/space\.bilibili\.com\/\d+/)?.[0]
@@ -746,11 +917,21 @@ export const videoFilterSearchHandler: ContextMenuTargetHandler = (target: HTMLE
                         try {
                             mainFilter.videoUploaderFilter.addParam(uploader)
                             mainFilter.checkFull()
-                            const arr: string[] = GM_getValue(GM_KEYS.black.uploader.valueKey, [])
+                            const arr: string[] = GM_getValue(
+                                GM_KEYS.black.uploader.valueKey,
+                                [],
+                            )
                             arr.unshift(uploader)
-                            GM_setValue(GM_KEYS.black.uploader.valueKey, uniq(arr))
+                            GM_setValue(
+                                GM_KEYS.black.uploader.valueKey,
+                                uniq(arr),
+                            )
                         } catch (err) {
-                            logger.error(`videoFilterSearchHandler add uploader ${uploader} failed`, err)
+                            logger.error(
+                                'videoFilterSearchHandler add uploader ' +
+                                    `${uploader} failed`,
+                                err,
+                            )
                         }
                     },
                 })
@@ -760,19 +941,35 @@ export const videoFilterSearchHandler: ContextMenuTargetHandler = (target: HTMLE
                     name: `将UP主加入白名单`,
                     fn: async () => {
                         try {
-                            mainFilter.videoUploaderWhiteFilter.addParam(uploader)
+                            mainFilter.videoUploaderWhiteFilter.addParam(
+                                uploader,
+                            )
                             mainFilter.checkFull()
-                            const arr: string[] = GM_getValue(GM_KEYS.white.uploader.valueKey, [])
+                            const arr: string[] = GM_getValue(
+                                GM_KEYS.white.uploader.valueKey,
+                                [],
+                            )
                             arr.unshift(uploader)
-                            GM_setValue(GM_KEYS.white.uploader.valueKey, uniq(arr))
+                            GM_setValue(
+                                GM_KEYS.white.uploader.valueKey,
+                                uniq(arr),
+                            )
                         } catch (err) {
-                            logger.error(`videoFilterSearchHandler add white uploader ${uploader} failed`, err)
+                            logger.error(
+                                'videoFilterSearchHandler add white uploader ' +
+                                    `${uploader} failed`,
+                                err,
+                            )
                         }
                     },
                 })
             }
         }
-        if (spaceUrl && (mainFilter.videoUploaderFilter.isEnable || mainFilter.videoUploaderWhiteFilter.isEnable)) {
+        if (
+            spaceUrl &&
+            (mainFilter.videoUploaderFilter.isEnable ||
+                mainFilter.videoUploaderWhiteFilter.isEnable)
+        ) {
             menus.push({
                 name: `复制主页链接`,
                 fn: () => navigator.clipboard.writeText(`https://${spaceUrl}`),
@@ -781,7 +978,10 @@ export const videoFilterSearchHandler: ContextMenuTargetHandler = (target: HTMLE
     }
 
     // BVID
-    if (target.classList.contains('bili-video-card__info--tit') || target.closest('.bili-video-card__info--tit')) {
+    if (
+        target.classList.contains('bili-video-card__info--tit') ||
+        target.closest('.bili-video-card__info--tit')
+    ) {
         const url = (target.closest('a') as HTMLAnchorElement)?.href
         if (url && mainFilter.videoBvidFilter.isEnable) {
             const bvid = matchBvid(url)
@@ -792,20 +992,34 @@ export const videoFilterSearchHandler: ContextMenuTargetHandler = (target: HTMLE
                         try {
                             mainFilter.videoBvidFilter.addParam(bvid)
                             mainFilter.checkFull()
-                            const arr: string[] = GM_getValue(GM_KEYS.black.bvid.valueKey, [])
+                            const arr: string[] = GM_getValue(
+                                GM_KEYS.black.bvid.valueKey,
+                                [],
+                            )
                             arr.unshift(bvid)
                             GM_setValue(GM_KEYS.black.bvid.valueKey, uniq(arr))
                         } catch (err) {
-                            logger.error(`videoFilterSearchHandler add bvid ${bvid} failed`, err)
+                            logger.error(
+                                'videoFilterSearchHandler add bvid ' +
+                                    `${bvid} failed`,
+                                err,
+                            )
                         }
                     },
                 })
                 menus.push({
                     name: '复制视频链接',
-                    fn: () => navigator.clipboard.writeText(`https://www.bilibili.com/video/${bvid}`).catch(() => {}),
+                    fn: () =>
+                        navigator.clipboard
+                            .writeText(
+                                `https://www.bilibili.com/video/${bvid}`,
+                            )
+                            .catch(() => {}),
                 })
             }
         }
     }
     return menus
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

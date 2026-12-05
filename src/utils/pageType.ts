@@ -3,7 +3,10 @@ const host = location.host
 const pathname = location.pathname
 
 const currPage = (): string => {
-    if (href.startsWith('https://www.bilibili.com') && ['/index.html', '/'].includes(pathname)) {
+    if (
+        href.startsWith('https://www.bilibili.com') &&
+        ['/index.html', '/'].includes(pathname)
+    ) {
         return 'homepage'
     }
     if (href.includes('bilibili.com/video/')) {
@@ -66,3 +69,5 @@ export const isPageChannel = () => ans === 'channel'
 export const isPageSpace = () => ans === 'space'
 export const isPageWatchlater = () => ans === 'watchlater'
 export const isPageMessage = () => ans === 'message'
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

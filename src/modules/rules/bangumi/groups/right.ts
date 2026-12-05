@@ -1,4 +1,4 @@
-import { Item } from '@/types/item'
+import { Item } from '@src/types/item'
 
 export const bangumiRightItems: Item[] = [
     {
@@ -15,7 +15,8 @@ export const bangumiRightItems: Item[] = [
             let cnt = 0
             const id = setInterval(() => {
                 const collapseHeader = document.querySelector(
-                    '#danmukuBox .bui-collapse-wrap-folded .bui-collapse-header',
+                    '#danmukuBox .bui-collapse-wrap-folded ' +
+                        '.bui-collapse-header',
                 ) as HTMLElement
                 if (collapseHeader) {
                     collapseHeader.click()
@@ -42,3 +43,5 @@ export const bangumiRightItems: Item[] = [
         name: '隐藏 相关作品推荐 ★',
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

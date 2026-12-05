@@ -1,4 +1,4 @@
-import { Item } from '@/types/item'
+import { Item } from '@src/types/item'
 
 export const dynamicCenterDynItems: Item[] = [
     {
@@ -85,7 +85,9 @@ export const dynamicCenterDynItems: Item[] = [
         enableFn: async () => {
             // 大量动态下，单次耗时10ms内
             const unfold = () => {
-                const dynFoldNodes = document.querySelectorAll('main .bili-dyn-list__item .bili-dyn-item-fold')
+                const dynFoldNodes = document.querySelectorAll(
+                    'main .bili-dyn-list__item .bili-dyn-item-fold',
+                )
                 if (dynFoldNodes.length) {
                     dynFoldNodes.forEach((e) => {
                         e instanceof HTMLDivElement && e.click()
@@ -102,3 +104,5 @@ export const dynamicCenterDynItems: Item[] = [
         description: ['自动隐藏 展开 按钮', '对专栏文章不生效'],
     },
 ]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

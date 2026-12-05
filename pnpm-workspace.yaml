@@ -14,3 +14,5 @@ minimumReleaseAgeExclude:
   - p-limit@7.3.1
   - prettier@3.9.6
   - typescript-eslint@8.65.0
+
+# vi: set shiftwidth=4 tabstop=4 expandtab:

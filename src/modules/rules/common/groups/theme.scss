@@ -484,7 +484,10 @@ html[common-theme-dark-page='dynamic'] {
         > .bg,
         > .bgc {
             background-color: var(--Wh0) !important;
-            background-image: url('https://i2.hdslb.com/bfs/static/stone-free/dyn-home/assets/bg_dark.png@1c.webp') !important;
+
+            $wallpaper-dir: 'https://i2.hdslb.com/bfs/static/stone-free';
+
+            background-image: url('#{$wallpaper-dir}/dyn-home/assets/bg_dark.png@1c.webp') !important;
         }
     }
 
@@ -537,7 +540,9 @@ html[common-theme-dark-page='message'] {
     }
 
     .message-bg {
-        background-image: url('https://s1.hdslb.com/bfs/seed/jinkela/short/message/img/dark_bg.png@1c.webp') !important;
+        $wallpaper-dir: 'https://s1.hdslb.com/bfs/seed/jinkela/short';
+
+        background-image: url('#{$wallpaper-dir}/message/img/dark_bg.png@1c.webp') !important;
     }
 
     // 去除阴影
@@ -563,3 +568,5 @@ html[common-theme-dark-page='space'] {
         }
     }
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

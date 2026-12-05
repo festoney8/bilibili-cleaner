@@ -1,11 +1,18 @@
-import { BooleanFilter } from '@/modules/filters/core/subFilters/booleanFilter'
-import { KeywordFilter } from '@/modules/filters/core/subFilters/keywordFilter'
-import { NumberMaxFilter } from '@/modules/filters/core/subFilters/numberMaxFilter'
-import { NumberMinFilter } from '@/modules/filters/core/subFilters/numberMinFilter'
-import { StringFilter } from '@/modules/filters/core/subFilters/stringFilter'
+import type {
+    BooleanFilter,
+    KeywordFilter,
+    NumberMaxFilter,
+    NumberMinFilter,
+    StringFilter,
+} from '@src/modules/filters/core/subFilters'
 
 export type SelectorResult = string | boolean | number | undefined
-export type SubFilterType = BooleanFilter | StringFilter | KeywordFilter | NumberMinFilter | NumberMaxFilter
+export type SubFilterType =
+    | BooleanFilter
+    | StringFilter
+    | KeywordFilter
+    | NumberMinFilter
+    | NumberMaxFilter
 export type SelectorFn = (el: HTMLElement) => SelectorResult
 export type SubFilterPair = [SubFilterType, SelectorFn]
 
@@ -69,4 +76,8 @@ export type FilterContextMenu = {
  * 右键单击target检测函数
  * target: 右键命中的target
  */
-export type ContextMenuTargetHandler = (target: HTMLElement) => FilterContextMenu[]
+export type ContextMenuTargetHandler = (
+    target: HTMLElement,
+) => FilterContextMenu[]
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

@@ -31,3 +31,5 @@ export const waitForBody = () => {
         observer.observe(document, { childList: true, subtree: true })
     })
 }
+
+// vi: set shiftwidth=4 tabstop=4 expandtab:

@@ -28,6 +28,7 @@ import {
     CommentEmojiOnlyFilter,
     CommentLevelFilter,
     CommentNoFaceFilter,
+    CommentNoteFilter,
     CommentChainFilter,
     CommentUsernameFilter,
     CommentUsernameKeywordFilter,
@@ -81,6 +82,9 @@ const GM_KEYS = {
         },
         emojiOnly: {
             statusKey: 'video-comment-emoji-only-filter-status',
+        },
+        note: {
+            statusKey: 'video-comment-note-filter-status',
         },
         chain: {
             statusKey: 'video-comment-chain-filter-status',
@@ -331,6 +335,7 @@ class CommentFilterCommon implements IMainFilter {
     commentCallUserFilter = new CommentCallUserFilter()
     commentCallUserOnlyFilter = new CommentCallUserOnlyFilter()
     commentEmojiOnlyFilter = new CommentEmojiOnlyFilter()
+    commentNoteFilter = new CommentNoteFilter()
     commentChainFilter = new CommentChainFilter()
     commentChainLevel = 1
     // 白名单
@@ -384,7 +389,8 @@ class CommentFilterCommon implements IMainFilter {
             this.commentCallBotFilter.isEnable ||
             this.commentCallUserFilter.isEnable ||
             this.commentCallUserOnlyFilter.isEnable ||
-            this.commentEmojiOnlyFilter.isEnable
+            this.commentEmojiOnlyFilter.isEnable ||
+            this.commentNoteFilter.isEnable
         )) {
             revertAll = true
         }
@@ -443,6 +449,7 @@ class CommentFilterCommon implements IMainFilter {
         this.commentCallUserOnlyFilter.isEnable &&
             blackPairs.push([this.commentCallUserOnlyFilter, selectorFns.callUserOnly])
         this.commentEmojiOnlyFilter.isEnable && blackPairs.push([this.commentEmojiOnlyFilter, selectorFns.emojiOnly])
+        this.commentNoteFilter.isEnable && blackPairs.push([this.commentNoteFilter, selectorFns.isNote])
 
         const whitePairs: SubFilterPair[] = []
         this.commentIsUpFilter.isEnable && whitePairs.push([this.commentIsUpFilter, selectorFns.isUp])
@@ -802,6 +809,20 @@ export const commentFilterCommonGroups: Group[] = [
                 },
                 disableFn: () => {
                     mainFilter.commentEmojiOnlyFilter.disable()
+                    mainFilter.check('full')
+                },
+            },
+            {
+                type: 'switch',
+                id: GM_KEYS.black.note.statusKey,
+                name: '过滤 笔记评论',
+                noStyle: true,
+                enableFn: () => {
+                    mainFilter.commentNoteFilter.enable()
+                    mainFilter.check('full')
+                },
+                disableFn: () => {
+                    mainFilter.commentNoteFilter.disable()
                     mainFilter.check('full')
                 },
             },

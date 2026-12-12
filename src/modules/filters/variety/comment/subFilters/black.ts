@@ -26,3 +26,5 @@ export class CommentCallUserOnlyFilter extends BooleanFilter {}
 export class CommentEmojiOnlyFilter extends BooleanFilter {}
 
 export class CommentChainFilter extends BooleanFilter {}
+
+export class CommentNoteFilter extends BooleanFilter {}

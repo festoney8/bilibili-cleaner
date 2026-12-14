@@ -107,24 +107,42 @@ html[video-page-hide-right-container-reco-list-next-play] {
 
 // 恢复 分P视频 编号
 html[video-page-hide-right-container-multi-page-add-counter] {
-    .video-pod__list.multip.list {
-        counter-reset: section-counter;
+    .video-pod__list {
+        &.multip.list {
+            counter-reset: section-counter;
 
-        .video-pod__item {
-            &::before {
-                counter-increment: section-counter;
-                content: 'P' counter(section-counter);
-                font-size: 15px;
-                margin-right: 10px;
-                transition: color 0.2s;
+            .video-pod__item {
+                &::before {
+                    counter-increment: section-counter;
+                    content: 'P' counter(section-counter);
+                    font-size: 15px;
+                    margin-right: 10px;
+                    transition: color 0.2s;
+                }
+                &.active::before,
+                &:hover::before {
+                    color: var(--brand_blue);
+                }
             }
-            &.active::before,
-            &:hover::before {
-                color: var(--brand_blue);
+            &:has(.video-pod__item:nth-child(10)) .video-pod__item:nth-child(-n + 9)::before {
+                content: 'P0' counter(section-counter) !important;
             }
         }
-        &:has(.video-pod__item:nth-child(10)) .video-pod__item:nth-child(-n + 9)::before {
-            content: 'P0' counter(section-counter) !important;
+        &.section .multi-p .page-list {
+            counter-reset: section-counter;
+            .simple-base-item {
+                &::before {
+                    counter-increment: section-counter;
+                    content: 'P' counter(section-counter);
+                    font-size: 15px;
+                    margin-right: 8px;
+                    transition: color 0.2s;
+                }
+                &.active::before,
+                &:hover::before {
+                    color: var(--brand_blue);
+                }
+            }
         }
     }
 }

@@ -4,7 +4,7 @@ import { Group } from '@/types/collection'
 import { ContextMenuTargetHandler, FilterContextMenu, IMainFilter, SelectorResult, SubFilterPair } from '@/types/filter'
 import { logger } from '@/utils/logger'
 import { isPageBangumi, isPagePlaylist, isPageVideo } from '@/utils/pageType'
-import { GM_getValue, GM_setValue } from '$'
+import { GM_getValue, GM_setValue, unsafeWindow } from '$'
 import { uniq } from 'es-toolkit/array'
 import { convertTimeToSec, matchBvid, showEle, waitForEle } from '@/utils/tool'
 import {
@@ -176,19 +176,27 @@ class VideoFilterVideo implements IMainFilter {
                     }
                 })
                 if (blackBvids.size) {
-                    const app = document.querySelector('#app') as
-                        | (Element & {
-                              __vue__?: {
-                                  $store?: {
-                                      state?: {
-                                          related?: { bvid?: string }[]
+                    const apps = [unsafeWindow.document.querySelector('#app'), document.querySelector('#app')]
+                    let related: { bvid?: string }[] | undefined
+                    for (const app of apps) {
+                        const vueRelated = (
+                            app as
+                                | (Element & {
+                                      __vue__?: {
+                                          $store?: {
+                                              state?: {
+                                                  related?: { bvid?: string }[]
+                                              }
+                                          }
                                       }
-                                  }
-                              }
-                          })
-                        | null
-
-                    const related = app?.__vue__?.$store?.state?.related
+                                  })
+                                | null
+                        )?.__vue__?.$store?.state?.related
+                        if (Array.isArray(vueRelated)) {
+                            related = vueRelated
+                            break
+                        }
+                    }
                     if (Array.isArray(related)) {
                         for (let i = related.length - 1; i >= 0; i--) {
                             const bvid = related[i]?.bvid

@@ -20,6 +20,11 @@ export const videoRightItems: Item[] = [
     },
     {
         type: 'switch',
+        id: 'video-page-hide-right-container-operator-card-small',
+        name: '隐藏 特殊推荐',
+    },
+    {
+        type: 'switch',
         id: 'video-page-hide-right-container-video-page-game-card-small',
         name: '隐藏 游戏推荐',
         defaultEnable: true,

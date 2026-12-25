@@ -1,10 +1,8 @@
 // 展开 多行视频标题
 html[video-page-unfold-video-info-title] {
-    .video-info-container:has(.show-more) {
-        height: fit-content !important;
-        margin-bottom: 12px;
-    }
     .video-info-container {
+        height: fit-content !important;
+        margin-bottom: 15px;
         .video-title,
         .video-title-href {
             margin-right: unset !important;

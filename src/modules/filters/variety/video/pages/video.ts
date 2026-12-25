@@ -1,13 +1,12 @@
-import { unsafeWindow } from '$'
 import { coreCheck } from '@/modules/filters/core/core'
 import config from '@/config'
 import { Group } from '@/types/collection'
 import { ContextMenuTargetHandler, FilterContextMenu, IMainFilter, SelectorResult, SubFilterPair } from '@/types/filter'
 import { logger } from '@/utils/logger'
 import { isPageBangumi, isPagePlaylist, isPageVideo } from '@/utils/pageType'
-import { GM_getValue, GM_setValue } from '$'
+import { GM_getValue, GM_setValue, unsafeWindow } from '$'
 import { uniq } from 'es-toolkit/array'
-import { convertTimeToSec, isEleHide, matchBvid, showEle, waitForEle } from '@/utils/tool'
+import { convertTimeToSec, matchBvid, showEle, waitForEle } from '@/utils/tool'
 import {
     VideoBvidFilter,
     VideoDurationFilter,
@@ -75,7 +74,7 @@ const selectorFns = {
     },
 }
 
-// 是否检测相关视频缓存数据
+// 是否过滤相关视频缓存数据
 let enableRelatedCheck = false
 
 class VideoFilterVideo implements IMainFilter {
@@ -164,22 +163,51 @@ class VideoFilterVideo implements IMainFilter {
         // 检测
         const blackIdxSet = await coreCheck(videos, true, 'sign', blackPairs, whitePairs, forceBlackPairs)
 
-        // 缓存数据检测，更新__INITIAL_STATE__.related
-        // __INITIAL_STATE__.related 与右侧视频列表绑定
+        // 同时过滤视频右侧推荐列表 + 视频结束的接下来播放
+        // 过滤缓存数据，更新__vue__.$store.state.related
+        // __vue__.$store.state.related 与右侧视频列表绑定
         if (enableRelatedCheck && blackIdxSet.size) {
-            const blackBvids = new Set<string>()
-            for (const video of videos) {
-                if (isEleHide(video, 'sign')) {
-                    const url = video.querySelector('.info > a')?.getAttribute('href')
-                    if (url) {
-                        const bvid = matchBvid(url)
-                        bvid && blackBvids.add(bvid)
+            try {
+                const blackBvids = new Set<string>()
+                blackIdxSet.forEach((idx) => {
+                    const bvid = selectorFns.bvid(videos[idx])
+                    if (typeof bvid === 'string' && bvid) {
+                        blackBvids.add(bvid)
+                    }
+                })
+                if (blackBvids.size) {
+                    const apps = [unsafeWindow.document.querySelector('#app'), document.querySelector('#app')]
+                    let related: { bvid?: string }[] | undefined
+                    for (const app of apps) {
+                        const vueRelated = (
+                            app as
+                                | (Element & {
+                                      __vue__?: {
+                                          $store?: {
+                                              state?: {
+                                                  related?: { bvid?: string }[]
+                                              }
+                                          }
+                                      }
+                                  })
+                                | null
+                        )?.__vue__?.$store?.state?.related
+                        if (Array.isArray(vueRelated)) {
+                            related = vueRelated
+                            break
+                        }
+                    }
+                    if (Array.isArray(related)) {
+                        for (let i = related.length - 1; i >= 0; i--) {
+                            const bvid = related[i]?.bvid
+                            if (bvid && blackBvids.has(bvid)) {
+                                related.splice(i, 1)
+                            }
+                        }
                     }
                 }
-            }
-            const rel = unsafeWindow.__INITIAL_STATE__?.related
-            if (rel?.length && blackBvids.size) {
-                unsafeWindow.__INITIAL_STATE__!.related = rel.filter((v) => !(v.bvid && blackBvids.has(v.bvid)))
+            } catch (err) {
+                logger.error('VideoFilterVideo filter vue state related error', err)
             }
         }
         const time = (performance.now() - timer).toFixed(1)
@@ -404,12 +432,8 @@ export const videoFilterVideoGroups: Group[] = [
             {
                 type: 'switch',
                 id: GM_KEYS.black.related.statusKey,
-                name: '启用 相关视频数据过滤 (实验功能)',
-                description: [
-                    '过滤当前视频的"相关视频"缓存数据',
-                    '自动替换接下来播放、播放结束相关视频',
-                    '启用后，变动其他过滤功能需刷新页面',
-                ],
+                name: '启用 接下来播放过滤',
+                description: ['过滤接下来播放、视频结束推荐', '非实时过滤，不支持右键', '实验功能，刷新生效，可能崩溃'],
                 noStyle: true,
                 enableFn: () => {
                     enableRelatedCheck = true

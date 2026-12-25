@@ -49,6 +49,13 @@ html[video-page-hide-right-container-ad] {
     }
 }
 
+// 隐藏 特殊推荐
+html[video-page-hide-right-container-operator-card-small] {
+    .right-container .video-page-operator-card-small {
+        display: none !important;
+    }
+}
+
 // 隐藏 游戏推荐
 html[video-page-hide-right-container-video-page-game-card-small] {
     .right-container .video-page-game-card-small {

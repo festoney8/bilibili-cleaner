@@ -3,7 +3,7 @@ import config from '@/config'
 import { Group } from '@/types/collection'
 import { ContextMenuTargetHandler, FilterContextMenu, IMainFilter, SelectorResult, SubFilterPair } from '@/types/filter'
 import { logger } from '@/utils/logger'
-import { getPathname, isPageHomepage, withLang } from '@/utils/pageType'
+import { isPageHomepage } from '@/utils/pageType'
 import { GM_getValue, GM_setValue } from '$'
 import { uniq } from 'es-toolkit/array'
 import { convertDateToDays, convertTimeToSec, matchBvid, matchSpaceUrl, showEle, waitForEle } from '@/utils/tool'
@@ -247,29 +247,6 @@ const mainFilter = new VideoFilterHomepage()
 export const videoFilterHomepageEntry = async () => {
     mainFilter.init()
     mainFilter.observe()
-
-    // 首页后缀问题提示
-    const checkHomepageSuffix = () => {
-        if (
-            getPathname() === '/index.html' &&
-            (mainFilter.videoBvidFilter.isEnable ||
-                mainFilter.videoDurationFilter.isEnable ||
-                mainFilter.videoViewsFilter.isEnable ||
-                mainFilter.videoTitleFilter.isEnable ||
-                mainFilter.videoUploaderFilter.isEnable ||
-                mainFilter.videoUploaderKeywordFilter.isEnable ||
-                mainFilter.videoPubdateFilter.isEnable)
-        ) {
-            alert(
-                `[bilibili-cleaner] 视频过滤在当前首页不生效\n当前网址包含 index.html 后缀\n请使用无后缀首页 ${location.origin}${withLang('/')}`,
-            )
-        }
-    }
-    if (document.readyState === 'complete') {
-        checkHomepageSuffix()
-    } else {
-        window.addEventListener('load', checkHomepageSuffix)
-    }
 }
 
 export const videoFilterHomepageGroups: Group[] = [

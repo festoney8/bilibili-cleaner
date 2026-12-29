@@ -6,7 +6,7 @@ import { logger } from '@/utils/logger'
 import { isPageBangumi, isPagePlaylist, isPageVideo } from '@/utils/pageType'
 import { GM_getValue, GM_setValue, unsafeWindow } from '$'
 import { uniq } from 'es-toolkit/array'
-import { convertTimeToSec, matchBvid, showEle, waitForEle } from '@/utils/tool'
+import { convertTimeToSec, matchBvid, matchSpaceUrl, showEle, waitForEle } from '@/utils/tool'
 import {
     VideoBvidFilter,
     VideoDurationFilter,
@@ -528,7 +528,7 @@ export const videoFilterVideoHandler: ContextMenuTargetHandler = (target: HTMLEl
             target.textContent?.trim() ||
             target.parentElement?.textContent?.trim()
         const url = target.closest('.upname')?.querySelector(':scope a')?.getAttribute('href')
-        const spaceUrl = url?.match(/space\.bilibili\.com\/\d+/)?.[0]
+        const spaceUrl = matchSpaceUrl(url)
 
         if (uploader) {
             if (mainFilter.videoUploaderFilter.isEnable) {

@@ -5,7 +5,7 @@ import { ContextMenuTargetHandler, FilterContextMenu, IMainFilter, SelectorResul
 import { logger } from '@/utils/logger'
 import { GM_getValue, GM_setValue } from '$'
 import { uniq } from 'es-toolkit/array'
-import { showEle, waitForEle } from '@/utils/tool'
+import { matchSpaceUrl, showEle, waitForEle } from '@/utils/tool'
 import { ArticleAuthorFilter, ArticleAuthorKeywordFilter, ArticleTitleKeywordFilter } from '../subFilters/black'
 import { ArticleAuthorWhiteFilter, ArticleTitleKeywordWhiteFilter } from '../subFilters/white'
 
@@ -329,7 +329,7 @@ export const articleFilterHandler: ContextMenuTargetHandler = (target: HTMLEleme
     if (authorEl) {
         const author = authorEl.querySelector('.lh_xs')?.textContent?.trim()
         const url = authorEl.querySelector<HTMLAnchorElement>('a')?.href?.trim()
-        const spaceUrl = url?.match(/space\.bilibili\.com\/\d+/)?.[0]
+        const spaceUrl = matchSpaceUrl(url)
 
         if (author) {
             if (mainFilter.articleAuthorFilter.isEnable) {

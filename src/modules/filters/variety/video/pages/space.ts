@@ -3,7 +3,7 @@ import config from '@/config'
 import { Group } from '@/types/collection'
 import { ContextMenuTargetHandler, FilterContextMenu, IMainFilter, SelectorResult, SubFilterPair } from '@/types/filter'
 import { logger } from '@/utils/logger'
-import { isPageSpace } from '@/utils/pageType'
+import { getPathname, isPageSpace } from '@/utils/pageType'
 import { GM_getValue, GM_setValue } from '$'
 import { uniq } from 'es-toolkit/array'
 import { convertTimeToSec, matchBvid, showEle, waitForEle } from '@/utils/tool'
@@ -86,21 +86,22 @@ class VideoFilterSpace implements IMainFilter {
         const timer = performance.now()
 
         // 提取元素
+        const pathname = getPathname()
         let selector
         // 主页视频
-        if (/^\/\d+$/.test(location.pathname)) {
+        if (/^\/\d+$/.test(pathname)) {
             selector = `#page-index .small-item, .section-wrap.video-section .items__item, .section-wrap.lists-section .video-list__item`
         }
         // 投稿视频
-        if (/^\/\d+\/(?:upload\/)?video$/.test(location.pathname)) {
+        if (/^\/\d+\/(?:upload\/)?video$/.test(pathname)) {
             selector = `#submit-video :is(.small-item,.list-item), .video-list .upload-video-card`
         }
         // 旧版空间页 视频合集、视频系列
-        if (/^\/\d+\/channel\/(collectiondetail|seriesdetail)/.test(location.pathname)) {
+        if (/^\/\d+\/channel\/(collectiondetail|seriesdetail)/.test(pathname)) {
             selector = `:is(#page-collection-detail,#page-series-detail) li.small-item`
         }
         // 新版空间页 视频合集内视频
-        if (/^\/\d+\/lists/.test(location.pathname)) {
+        if (/^\/\d+\/lists/.test(pathname)) {
             selector = `.space-lists .video-list .video-list__item, .space-list-details .list-video-item`
         }
         if (!selector) {

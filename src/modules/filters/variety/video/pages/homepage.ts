@@ -3,10 +3,10 @@ import config from '@/config'
 import { Group } from '@/types/collection'
 import { ContextMenuTargetHandler, FilterContextMenu, IMainFilter, SelectorResult, SubFilterPair } from '@/types/filter'
 import { logger } from '@/utils/logger'
-import { isPageHomepage } from '@/utils/pageType'
+import { getPathname, isPageHomepage, withLang } from '@/utils/pageType'
 import { GM_getValue, GM_setValue } from '$'
 import { uniq } from 'es-toolkit/array'
-import { convertDateToDays, convertTimeToSec, matchBvid, showEle, waitForEle } from '@/utils/tool'
+import { convertDateToDays, convertTimeToSec, matchBvid, matchSpaceUrl, showEle, waitForEle } from '@/utils/tool'
 import {
     VideoBvidFilter,
     VideoDurationFilter,
@@ -251,7 +251,7 @@ export const videoFilterHomepageEntry = async () => {
     // 首页后缀问题提示
     const checkHomepageSuffix = () => {
         if (
-            location.pathname.startsWith('/index.html') &&
+            getPathname() === '/index.html' &&
             (mainFilter.videoBvidFilter.isEnable ||
                 mainFilter.videoDurationFilter.isEnable ||
                 mainFilter.videoViewsFilter.isEnable ||
@@ -261,7 +261,7 @@ export const videoFilterHomepageEntry = async () => {
                 mainFilter.videoPubdateFilter.isEnable)
         ) {
             alert(
-                `[bilibili-cleaner] 视频过滤在当前首页不生效\n当前网址包含 index.html 后缀\n请使用无后缀首页 https://www.bilibili.com/`,
+                `[bilibili-cleaner] 视频过滤在当前首页不生效\n当前网址包含 index.html 后缀\n请使用无后缀首页 ${location.origin}${withLang('/')}`,
             )
         }
     }
@@ -600,7 +600,7 @@ export const videoFilterHomepageHandler: ContextMenuTargetHandler = (target: HTM
             ?.querySelector('.bili-video-card__info--author')
             ?.textContent?.trim()
         const url = target.closest<HTMLAnchorElement>('.bili-video-card__info--owner')?.href.trim()
-        const spaceUrl = url?.match(/space\.bilibili\.com\/\d+/)?.[0]
+        const spaceUrl = matchSpaceUrl(url)
 
         if (uploader) {
             if (mainFilter.videoUploaderFilter.isEnable) {

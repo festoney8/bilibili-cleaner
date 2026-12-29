@@ -7,7 +7,7 @@ import { logger } from '@/utils/logger'
 import { isPageSearch } from '@/utils/pageType'
 import { GM_getValue, GM_setValue, unsafeWindow } from '$'
 import { uniq } from 'es-toolkit/array'
-import { calcVideoRelativity, convertTimeToSec, matchBvid, showEle, waitForEle } from '@/utils/tool'
+import { calcVideoRelativity, convertTimeToSec, matchBvid, matchSpaceUrl, showEle, waitForEle } from '@/utils/tool'
 import {
     VideoBvidFilter,
     VideoDurationFilter,
@@ -686,7 +686,7 @@ export const videoFilterSearchHandler: ContextMenuTargetHandler = (target: HTMLE
             ?.querySelector('.bili-video-card__info--author')
             ?.textContent?.trim()
         const url = target.closest<HTMLAnchorElement>('.bili-video-card__info--owner')?.href.trim()
-        const spaceUrl = url?.match(/space\.bilibili\.com\/\d+/)?.[0]
+        const spaceUrl = matchSpaceUrl(url)
 
         if (uploader) {
             if (mainFilter.videoUploaderFilter.isEnable) {
@@ -736,7 +736,7 @@ export const videoFilterSearchHandler: ContextMenuTargetHandler = (target: HTMLE
         const userAnchor = userList?.querySelector<HTMLAnchorElement>('a.user-name')
         const uploader = userAnchor?.textContent?.trim()
         const url = userAnchor?.href.trim()
-        const spaceUrl = url?.match(/space\.bilibili\.com\/\d+/)?.[0]
+        const spaceUrl = matchSpaceUrl(url)
 
         if (uploader) {
             if (mainFilter.videoUploaderFilter.isEnable) {

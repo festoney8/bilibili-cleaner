@@ -3,6 +3,7 @@ import config from '@/config'
 import { Group } from '@/types/collection'
 import { IMainFilter, SelectorResult, SubFilterPair } from '@/types/filter'
 import { logger } from '@/utils/logger'
+import { getPathname } from '@/utils/pageType'
 import { GM_getValue } from '$'
 import { convertTimeToSec, showEle, waitForEle } from '@/utils/tool'
 import {
@@ -107,7 +108,7 @@ class DynamicFilterSpace implements IMainFilter {
         if (!this.target) {
             return
         }
-        if (!/https:\/\/space.bilibili.com\/\d+\/dynamic/.test(location.href)) {
+        if (!/^\/\d+\/dynamic(?:\/|$)/.test(getPathname())) {
             return
         }
         let revertAll = false

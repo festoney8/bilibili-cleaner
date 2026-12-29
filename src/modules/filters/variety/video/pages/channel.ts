@@ -6,7 +6,7 @@ import { logger } from '@/utils/logger'
 import { isPageChannel } from '@/utils/pageType'
 import { GM_getValue, GM_setValue } from '$'
 import { uniq } from 'es-toolkit/array'
-import { convertDateToDays, convertTimeToSec, matchBvid, showEle, waitForEle } from '@/utils/tool'
+import { convertDateToDays, convertTimeToSec, matchBvid, matchSpaceUrl, showEle, waitForEle } from '@/utils/tool'
 import {
     VideoBvidFilter,
     VideoDurationFilter,
@@ -511,7 +511,7 @@ export const videoFilterChannelHandler: ContextMenuTargetHandler = (target: HTML
             ?.textContent?.split(' · ')[0]
             .trim()
         const url = target.closest<HTMLAnchorElement>('.bili-video-card__author')?.href.trim()
-        const spaceUrl = url?.match(/space\.bilibili\.com\/\d+/)?.[0]
+        const spaceUrl = matchSpaceUrl(url)
 
         if (uploader) {
             if (mainFilter.videoUploaderFilter.isEnable) {

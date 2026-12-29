@@ -2,7 +2,7 @@ import { unsafeWindow } from '$'
 import { Item } from '@/types/item'
 import { waitForHead } from '@/utils/init'
 import { logger } from '@/utils/logger'
-import { isPageLive } from '@/utils/pageType'
+import { getLangCode, getPathname, isPageLive, withLang } from '@/utils/pageType'
 import { once } from 'es-toolkit/function'
 
 let observer: MutationObserver | undefined
@@ -62,20 +62,27 @@ export const liveBasicItems: Item[] = [
         name: '活动直播自动跳转普通直播',
         noStyle: true,
         enableFn: async () => {
-            if (!/\/\d+/.test(location.pathname)) {
+            if (!/^\/\d+\/?$/.test(getPathname())) {
                 return
             }
             if (self !== top) {
                 return
             }
+            const localizedPlayer = getLangCode() && location.origin + withLang('/blanc/')
             let cnt = 0
             const id = setInterval(() => {
                 if (
                     document.querySelector(
                         '.rendererRoot, #main.live-activity-full-main, #internationalHeader, iframe[src*="live.bilibili.com/blanc/"]',
-                    )
+                    ) ||
+                    (localizedPlayer &&
+                        Array.from(document.getElementsByTagName('iframe')).some((frame) =>
+                            frame.src.startsWith(localizedPlayer),
+                        ))
                 ) {
-                    location.href = location.href.replace('live.bilibili.com/', 'live.bilibili.com/blanc/')
+                    const url = new URL(location.href)
+                    url.pathname = withLang(`/blanc${getPathname()}`)
+                    location.href = url.href
                     clearInterval(id)
                 }
                 ++cnt > 50 && clearInterval(id)
@@ -89,7 +96,7 @@ export const liveBasicItems: Item[] = [
         description: ['自动画质时也会切换，但仍显示[自动]'],
         noStyle: true,
         enableFn: async () => {
-            if (!/\/\d+|\/blanc\/\d+/.test(location.pathname)) {
+            if (!/^\/(?:blanc\/)?\d+\/?$/.test(getPathname())) {
                 return
             }
             if (self !== top) {
@@ -128,7 +135,7 @@ export const liveBasicItems: Item[] = [
         defaultEnable: true,
         noStyle: true,
         enableFn: once(() => {
-            if (!(isPageLive() && location.pathname === '/')) {
+            if (!(isPageLive() && getPathname() === '/')) {
                 return
             }
             const proto = unsafeWindow.HTMLMediaElement.prototype

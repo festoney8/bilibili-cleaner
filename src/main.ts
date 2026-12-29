@@ -15,13 +15,13 @@ import {
 import css from './style.css?style'
 import { waitForBody } from './utils/init'
 import { logger } from '@/utils/logger'
-import { isPageLive } from './utils/pageType'
+import { getPathname, isPageLive, withLang } from './utils/pageType'
 import { migrate } from './utils/storage'
 
 // 首页重定向，避免过滤视频失效
 const redirect = () => {
-    if (location.host === 'www.bilibili.com' && location.pathname === '/index.html') {
-        window.location.replace('https://www.bilibili.com/')
+    if (location.host === 'www.bilibili.com' && getPathname() === '/index.html') {
+        window.location.replace(withLang('/'))
     }
 }
 

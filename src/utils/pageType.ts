@@ -99,3 +99,6 @@ export const isPageChannel = () => ans === 'channel'
 export const isPageSpace = () => ans === 'space'
 export const isPageWatchlater = () => ans === 'watchlater'
 export const isPageMessage = () => ans === 'message'
+
+export const isCommentPage = () =>
+    isPageVideo() || isPageBangumi() || isPagePlaylist() || isPageDynamic() || isPageSpace() || isPageFestival()

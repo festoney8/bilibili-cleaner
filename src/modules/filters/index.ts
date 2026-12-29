@@ -1,10 +1,9 @@
 import config from '@/config'
 import { Filter } from '@/types/collection'
 import {
-    isPageBangumi,
+    isCommentPage,
     isPageChannel,
     isPageDynamic,
-    isPageFestival,
     isPageHomepage,
     isPageLive,
     isPagePlaylist,
@@ -17,33 +16,25 @@ import {
     commentFilterCommonEntry,
     commentFilterCommonGroups,
     commentFilterCommonHandler,
-} from './variety/comment/pages/common'
+} from './comment/adapters/common'
 import {
     dynamicFilterDynamicEntry,
     dynamicFilterDynamicGroups,
     dynamicFilterDynamicHandler,
-} from './variety/dynamic/pages/dynamic'
-import { dynamicFilterHeaderEntry } from './variety/dynamic/pages/header'
-import { dynamicFilterSpaceEntry, dynamicFilterSpaceGroups } from './variety/dynamic/pages/space'
-import {
-    videoFilterChannelEntry,
-    videoFilterChannelGroups,
-    videoFilterChannelHandler,
-} from './variety/video/pages/channel'
+} from './dynamic/adapters/dynamic'
+import { dynamicFilterHeaderEntry } from './dynamic/adapters/header'
+import { dynamicFilterSpaceEntry, dynamicFilterSpaceGroups } from './dynamic/adapters/space'
+import { videoFilterChannelEntry, videoFilterChannelGroups, videoFilterChannelHandler } from './video/adapters/channel'
 import {
     videoFilterHomepageEntry,
     videoFilterHomepageGroups,
     videoFilterHomepageHandler,
-} from './variety/video/pages/homepage'
-import {
-    videoFilterPopularEntry,
-    videoFilterPopularGroups,
-    videoFilterPopularHandler,
-} from './variety/video/pages/popular'
-import { videoFilterSearchEntry, videoFilterSearchGroups, videoFilterSearchHandler } from './variety/video/pages/search'
-import { videoFilterSpaceEntry, videoFilterSpaceGroups, videoFilterSpaceHandler } from './variety/video/pages/space'
-import { videoFilterVideoEntry, videoFilterVideoGroups, videoFilterVideoHandler } from './variety/video/pages/video'
-import { articleFilterEntry, articleFilterGroups, articleFilterHandler } from './variety/article'
+} from './video/adapters/homepage'
+import { videoFilterPopularEntry, videoFilterPopularGroups, videoFilterPopularHandler } from './video/adapters/popular'
+import { videoFilterSearchEntry, videoFilterSearchGroups, videoFilterSearchHandler } from './video/adapters/search'
+import { videoFilterSpaceEntry, videoFilterSpaceGroups, videoFilterSpaceHandler } from './video/adapters/space'
+import { videoFilterVideoEntry, videoFilterVideoGroups, videoFilterVideoHandler } from './video/adapters/video'
+import { articleFilterEntry, articleFilterGroups, articleFilterHandler } from './article/adapters/search'
 
 /** 视频过滤器 */
 export const videoFilters: Filter[] = [
@@ -91,13 +82,7 @@ export const commentFilters: Filter[] = [
         name: '视频页/番剧页/动态页/空间页 视频评论过滤',
         groups: commentFilterCommonGroups,
         entry: commentFilterCommonEntry,
-        checkFn: () =>
-            isPageVideo() ||
-            isPageBangumi() ||
-            isPagePlaylist() ||
-            isPageDynamic() ||
-            isPageSpace() ||
-            isPageFestival(),
+        checkFn: isCommentPage,
     },
 ]
 

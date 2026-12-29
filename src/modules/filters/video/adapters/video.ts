@@ -6,7 +6,7 @@ import { bvidMenus, uploaderMenus } from '../contextMenu'
 import { createVideoRules } from '../rules'
 import { createVideoPanel } from '../settings'
 import { Video } from '../types'
-import { isPageBangumi, isPagePlaylist, isPageVideo } from '@/utils/pageType'
+import { isPagePlaylist, isPageVideo } from '@/utils/pageType'
 import { convertTimeToSec, matchBvid } from '@/utils/tool'
 import { filterRelated } from '../related'
 
@@ -80,7 +80,7 @@ export const videoFilterVideoEntry = async () => {
 }
 
 export const videoFilterVideoHandler: ContextMenuTargetHandler = (target: HTMLElement): FilterContextMenu[] => {
-    if (!(isPageVideo() || isPagePlaylist() || isPageBangumi())) {
+    if (!isPageVideo() && !isPagePlaylist()) {
         return []
     }
 

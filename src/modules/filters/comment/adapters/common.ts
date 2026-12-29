@@ -30,7 +30,7 @@ const keys = {
     sub: { statusKey: 'video-comment-sub-whitelist-status' },
     isUp: { statusKey: 'video-comment-uploader-whitelist-status' },
     isPin: { statusKey: 'video-comment-pinned-whitelist-status' },
-    isNote: { statusKey: 'video-comment-note-whitelist-status' },
+    noteWhite: { statusKey: 'video-comment-note-whitelist-status' },
     isLink: { statusKey: 'video-comment-link-whitelist-status' },
     like: { valueKey: 'video-comment-like-whitelist-value' },
     rcount: { valueKey: 'video-comment-rcount-whitelist-value' },

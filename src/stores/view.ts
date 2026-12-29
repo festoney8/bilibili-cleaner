@@ -1,8 +1,7 @@
 import {
-    isPageBangumi,
+    isCommentPage,
     isPageChannel,
     isPageDynamic,
-    isPageFestival,
     isPageHomepage,
     isPagePlaylist,
     isPagePopular,
@@ -69,12 +68,7 @@ export const useCommentFilterPanelStore = defineStore('CommentFilterPanel', () =
     const toggle = () => {
         isShow.value = !isShow.value
     }
-    const isPageValid = () => {
-        return (
-            isPageVideo() || isPageBangumi() || isPageDynamic() || isPageSpace() || isPagePlaylist() || isPageFestival()
-        )
-    }
-    return { isShow, show, hide, toggle, isPageValid }
+    return { isShow, show, hide, toggle, isPageValid: isCommentPage }
 })
 
 export const useDynamicFilterPanelStore = defineStore('DynamicFilterPanel', () => {

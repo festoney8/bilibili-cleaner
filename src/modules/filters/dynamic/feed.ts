@@ -27,9 +27,11 @@ export const feedSelectors: Selectors<Dynamic> = {
     playback: (dyn) => !!dyn.querySelector('.bili-dyn-time')?.textContent?.includes('直播回放'),
 }
 
+export function feedCards(target: HTMLElement, mode: Mode) {
+    return cards(target, '.bili-dyn-list__item', mode)
+}
+
 // #318 未渲染的占位节点不打访问标记，下次 DOM 更新时重新检查。
-export function renderedCards(target: HTMLElement, mode: Mode) {
-    return cards(target, '.bili-dyn-list__item', mode).filter((el) =>
-        el.querySelector('.bili-dyn-item__body, .bili-dyn-item__header'),
-    )
+export function isRenderedCard(element: HTMLElement) {
+    return !!element.querySelector('.bili-dyn-item__body, .bili-dyn-item__header')
 }

@@ -137,7 +137,7 @@ export function createCommentPanel(rules: CommentRules, refresh: () => void) {
             }
         },
         whitelist(
-            keys: Record<'root' | 'sub' | 'isUp' | 'isPin' | 'isNote' | 'isLink', SwitchKey> &
+            keys: Record<'root' | 'sub' | 'isUp' | 'isPin' | 'noteWhite' | 'isLink', SwitchKey> &
                 Record<'like' | 'rcount', ValueKey>,
         ): Group {
             return {
@@ -155,7 +155,7 @@ export function createCommentPanel(rules: CommentRules, refresh: () => void) {
                     panel.toggle(keys.isPin, rules.isPin, {
                         name: '置顶评论 免过滤',
                     }),
-                    panel.toggle(keys.isNote, rules.isNote, {
+                    panel.toggle(keys.noteWhite, rules.noteWhite, {
                         name: '笔记/图片评论 免过滤',
                     }),
                     panel.toggle(keys.isLink, rules.isLink, {

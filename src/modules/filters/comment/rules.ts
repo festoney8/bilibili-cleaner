@@ -25,7 +25,7 @@ export function createCommentRules() {
         note: rule('isNote', new BooleanMatcher()),
         isUp: rule('isUp', new BooleanMatcher()),
         isPin: rule('isPin', new BooleanMatcher()),
-        isNote: rule('isNote', new BooleanMatcher()),
+        noteWhite: rule('isNote', new BooleanMatcher()),
         isLink: rule('isLink', new BooleanMatcher()),
         isMe: rule('isMe', new BooleanMatcher()),
         like: rule('like', new NumberMaxMatcher()),
@@ -55,7 +55,7 @@ export function commentRuleSets(r: CommentRules) {
     return {
         root: {
             black: [...black, r.note],
-            white: [...white, r.isPin, r.isNote, r.rcount],
+            white: [...white, r.isPin, r.noteWhite, r.rcount],
             forceBlack: [r.isAD, r.bot],
         },
         reply: { black: [...black, r.bot], white, forceBlack: [r.isAD] },

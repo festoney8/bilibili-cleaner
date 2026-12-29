@@ -1,7 +1,7 @@
 import { convertTimeToSec } from '@/utils/tool'
 import { createFilter } from '../../core/filter'
 import { createDynamicPanel } from '../settings'
-import { feedSelectors, renderedCards } from '../feed'
+import { feedCards, feedSelectors, isRenderedCard } from '../feed'
 import { observeList, waitForList } from '../../shared/dom'
 import { globalKeys } from '../../shared/gmKeys'
 import { createDynamicRules } from '../rules'
@@ -41,8 +41,9 @@ const refresh = createFilter<Dynamic>({
     collect(mode) {
         if (!target) return []
         isAllDyn = !!target.querySelector('.bili-dyn-list-tabs')
-        return renderedCards(target, mode)
+        return feedCards(target, mode)
     },
+    isReady: isRenderedCard,
 })
 
 const panel = createDynamicPanel(rules, refresh)

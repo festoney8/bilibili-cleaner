@@ -2,14 +2,7 @@ import { ContextMenuTargetHandler, FilterContextMenu } from '@/types/filter'
 import { addItem } from '../shared/contextMenu'
 import { ValueKey } from '../shared/settings'
 import { CommentRules } from './rules'
-import {
-    isPageBangumi,
-    isPageDynamic,
-    isPageFestival,
-    isPagePlaylist,
-    isPageSpace,
-    isPageVideo,
-} from '@/utils/pageType'
+import { isCommentPage } from '@/utils/pageType'
 
 export function createMenu(
     rules: CommentRules,
@@ -17,14 +10,7 @@ export function createMenu(
     refresh: () => void,
 ): ContextMenuTargetHandler {
     return (target: HTMLElement): FilterContextMenu[] => {
-        if (!(
-            isPageVideo() ||
-            isPagePlaylist() ||
-            isPageBangumi() ||
-            isPageDynamic() ||
-            isPageSpace() ||
-            isPageFestival()
-        )) {
+        if (!isCommentPage()) {
             return []
         }
 

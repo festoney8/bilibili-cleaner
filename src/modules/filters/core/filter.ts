@@ -18,6 +18,8 @@ interface Adapter<T> {
     selectors: Selectors<T>
     rules: RuleSet<T>
     collect: (mode: Mode) => HTMLElement[]
+    // 只在匹配时跳过未就绪的节点，恢复显示时仍处理整批。
+    isReady?: (element: HTMLElement) => boolean
     hideMode?: 'sign' | 'style'
     markVisited?: boolean
     bypass?: () => boolean
@@ -60,11 +62,12 @@ export function createFilter<T>(adapter: Adapter<T>) {
 
     function run(mode: Mode) {
         const start = config.isDebugMode ? performance.now() : 0
-        const elements = adapter.collect(mode)
-        if (!elements.length) return
+        const candidates = adapter.collect(mode)
+        if (!candidates.length) return
 
         const active = activeRules(adapter.rules)
         const bypass = adapter.bypass?.() || (!active.hasBlack && !adapter.runWithoutBlack?.(active.hasWhite))
+        const elements = !bypass && adapter.isReady ? candidates.filter(adapter.isReady) : candidates
         const rows: Row<T>[] = []
         if (!bypass || config.isDebugMode) {
             for (const element of elements) {

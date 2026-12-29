@@ -209,7 +209,11 @@ const selectorFns = {
         return getAtUserNames(comment).some((v) => botsSet.has(v))
     },
     callUser: (comment: HTMLElement): SelectorResult => {
-        return getAtUserNames(comment).length > 0
+        return (
+            getAtUserNames(comment).length > 0 ||
+            ((comment as any).__data?.root === 0 &&
+                atUserNameRegExp.test((comment as any).__data?.content?.message?.trim()))
+        )
     },
     callUserOnly: (comment: HTMLElement): SelectorResult => {
         return getAtUserNames(comment).length > 0 && getPureCommentMessage(comment) === ''

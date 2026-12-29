@@ -6,7 +6,7 @@ import {
     GM_removeValueChangeListener,
     GM_setValue,
     type GmValueListenerId,
-} from 'vite-plugin-monkey/dist/client'
+} from '$'
 
 /**
  * 一个 GM Value 的响应式状态，支持双向同步和防抖写入

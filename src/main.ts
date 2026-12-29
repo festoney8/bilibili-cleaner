@@ -12,7 +12,7 @@ import {
     useSideBtnStore,
     useVideoFilterPanelStore,
 } from './stores/view'
-import css from './style.css?style'
+import createStyle from './style.css?style'
 import { waitForBody } from './utils/init'
 import { logger } from '@/utils/logger'
 import { getPathname, isPageLive, withLang } from './utils/pageType'
@@ -30,7 +30,7 @@ const main = () => {
     const wrap = document.createElement('div')
     wrap.id = 'bili-cleaner'
     const root = wrap.attachShadow({ mode: 'open' })
-    root.append(css)
+    root.append(createStyle())
     waitForBody().then(() => document.body.appendChild(wrap))
 
     // 创建插件面板

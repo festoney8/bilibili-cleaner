@@ -12,16 +12,16 @@ import {
     useSideBtnStore,
     useVideoFilterPanelStore,
 } from './stores/view'
-import css from './style.css?style'
+import createStyle from './style.css?style'
 import { waitForBody } from './utils/init'
 import { logger } from '@/utils/logger'
-import { isPageLive } from './utils/pageType'
+import { getPathname, isPageLive, withLang } from './utils/pageType'
 import { migrate } from './utils/storage'
 
 // 首页重定向，避免过滤视频失效
 const redirect = () => {
-    if (location.host === 'www.bilibili.com' && location.pathname === '/index.html') {
-        window.location.replace('https://www.bilibili.com/')
+    if (location.host === 'www.bilibili.com' && getPathname() === '/index.html') {
+        window.location.replace(withLang('/'))
     }
 }
 
@@ -30,7 +30,7 @@ const main = () => {
     const wrap = document.createElement('div')
     wrap.id = 'bili-cleaner'
     const root = wrap.attachShadow({ mode: 'open' })
-    root.append(css)
+    root.append(createStyle())
     waitForBody().then(() => document.body.appendChild(wrap))
 
     // 创建插件面板

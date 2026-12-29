@@ -4,6 +4,24 @@ import { uniq } from 'es-toolkit/array'
 import { clamp } from 'es-toolkit/math'
 import { bigram } from 'n-gram'
 import { logger } from './logger'
+import { getPathname } from './pageType'
+
+// 提取不带语言前缀的用户主页链接
+export const matchSpaceUrl = (url?: string | null): string | undefined => {
+    if (!url) {
+        return
+    }
+    try {
+        const { hostname, pathname } = new URL(url, location.origin)
+        if (hostname !== 'space.bilibili.com') {
+            return
+        }
+        const uid = getPathname(pathname).match(/^\/(\d+)(?:\/|$)/)?.[1]
+        return uid ? `space.bilibili.com/${uid}` : undefined
+    } catch {
+        return
+    }
+}
 
 // 匹配BV号
 const bvidPattern = /(BV[1-9A-HJ-NP-Za-km-z]+)/

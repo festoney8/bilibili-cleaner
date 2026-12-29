@@ -1,5 +1,6 @@
 import { Item } from '@/types/item'
 import {
+    getPathname,
     isPageBangumi,
     isPageChannel,
     isPageDynamic,
@@ -77,12 +78,14 @@ export const commonBasicItems: Item[] = [
         enableFn: async () => {
             const cleanParams = (url: string): string => {
                 try {
+                    const urlObj = new URL(url)
+                    const pathname = getPathname(urlObj.pathname)
                     // 直播域名各种iframe页面（天选、抽奖）和活动页特殊处理
-                    if (url.match(/live\.bilibili\.com\/(p\/html|activity|blackboard)/)) {
+                    if (urlObj.hostname === 'live.bilibili.com' && /^\/(p\/html|activity|blackboard)/.test(pathname)) {
                         return url
                     }
                     // https://www.bilibili.com/pc/community/copyright 页面过滤
-                    if (url.match(/bilibili\.com\/pc\/community\/copyright/)) {
+                    if (urlObj.hostname === 'www.bilibili.com' && pathname.startsWith('/pc/community/copyright')) {
                         return url
                     }
                     const keysToRemove = new Set([
@@ -150,7 +153,6 @@ export const commonBasicItems: Item[] = [
                         keysToRemove.add('hotRank')
                         keysToRemove.add('popular_rank')
                     }
-                    const urlObj = new URL(url)
                     const params = new URLSearchParams(urlObj.search)
 
                     const temp = []

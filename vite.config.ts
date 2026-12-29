@@ -1,7 +1,7 @@
 import vue from '@vitejs/plugin-vue'
 import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vite'
-import monkey, { cdn } from 'vite-plugin-monkey'
+import monkey, { npmCdn } from 'vite-plugin-monkey'
 import tailwindcss from '@tailwindcss/vite'
 import tailwindShadowDOM from 'vite-plugin-tailwind-shadowdom'
 
@@ -16,7 +16,7 @@ export default defineConfig({
             userscript: {
                 name: 'bilibili 页面净化大师',
                 namespace: 'http://tampermonkey.net/',
-                version: '4.5.19',
+                version: '4.6.0',
                 description:
                     '净化 B站/哔哩哔哩 页面，支持「精简功能、播放器净化、过滤视频、过滤评论、全站黑白名单」，提供 300+ 功能，定制自己的 B 站',
                 author: 'festoney8',
@@ -26,7 +26,9 @@ export default defineConfig({
                 match: ['*://*.bilibili.com/*'],
                 exclude: [
                     '*://message.bilibili.com/pages/nav/header_sync',
+                    '*://message.bilibili.com/*/pages/nav/header_sync',
                     '*://message.bilibili.com/pages/nav/index_new_pc_sync',
+                    '*://message.bilibili.com/*/pages/nav/index_new_pc_sync',
                     '*://data.bilibili.com/*',
                     '*://cm.bilibili.com/*',
                     '*://shop.bilibili.com/*',
@@ -37,14 +39,23 @@ export default defineConfig({
                     '*://*.chat.bilibili.com/*',
                     '*://member.bilibili.com/*',
                     '*://www.bilibili.com/tensou/*',
+                    '*://www.bilibili.com/*/tensou/*',
                     '*://www.bilibili.com/correspond/*',
+                    '*://www.bilibili.com/*/correspond/*',
                     '*://live.bilibili.com/p/html/*',
+                    '*://live.bilibili.com/*/p/html/*',
                     '*://live.bilibili.com/live-room-play-game-together',
+                    '*://live.bilibili.com/*/live-room-play-game-together',
                     '*://www.bilibili.com/blackboard/comment-detail.html*',
+                    '*://www.bilibili.com/*/blackboard/comment-detail.html*',
                     '*://www.bilibili.com/blackboard/newplayer.html*',
+                    '*://www.bilibili.com/*/blackboard/newplayer.html*',
                     '*://www.bilibili.com/appeal/*',
+                    '*://www.bilibili.com/*/appeal/*',
                     '*://www.bilibili.com/toy/*',
+                    '*://www.bilibili.com/*/toy/*',
                     '*://www.bilibili.com/btoy/*',
+                    '*://www.bilibili.com/*/btoy/*',
                 ],
                 icon: 'https://www.bilibili.com/favicon.ico',
                 'run-at': 'document-start',
@@ -53,10 +64,8 @@ export default defineConfig({
                 updateURL:
                     'https://update.greasyfork.org/scripts/479861/bilibili%20%E9%A1%B5%E9%9D%A2%E5%87%80%E5%8C%96%E5%A4%A7%E5%B8%88.meta.js',
             },
-            build: {
-                externalGlobals: {
-                    vue: cdn.npmmirror('Vue', 'dist/vue.global.prod.js'),
-                },
+            externalGlobals: {
+                vue: npmCdn.npmmirror({ name: 'Vue', path: 'dist/vue.global.prod.js' }),
             },
         }),
     ],

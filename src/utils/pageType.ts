@@ -1,6 +1,39 @@
-const href = location.href
+export const LANG_CODES = [
+    'en',
+    'th',
+    'vi',
+    'id',
+    'ja',
+    'zh-Hant',
+    'zh-Hans',
+    'ar',
+    'pt',
+    'es',
+    'tr',
+    'ru',
+    'ms',
+] as const
+export type LangCode = (typeof LANG_CODES)[number]
+
+const langRE = new RegExp(`^/(${LANG_CODES.join('|')})(?=/|$)`)
+
+// 只识别路径开头的完整语言代码，原版网址返回 undefined
+export const getLangCode = (pathname = location.pathname): LangCode | undefined => {
+    return langRE.exec(pathname)?.[1] as LangCode | undefined
+}
+
+export const getPathname = (pathname = location.pathname): string => {
+    return pathname.replace(langRE, '') || '/'
+}
+
+// 为无语言前缀的绝对路径添加来源网址的语言前缀
+export const withLang = (pathname: string, source = location.pathname): string => {
+    return (langRE.exec(source)?.[0] ?? '') + pathname
+}
+
 const host = location.host
-const pathname = location.pathname
+const pathname = getPathname()
+const href = location.origin + pathname
 
 const currPage = (): string => {
     if (href.startsWith('https://www.bilibili.com') && ['/index.html', '/'].includes(pathname)) {
@@ -66,3 +99,6 @@ export const isPageChannel = () => ans === 'channel'
 export const isPageSpace = () => ans === 'space'
 export const isPageWatchlater = () => ans === 'watchlater'
 export const isPageMessage = () => ans === 'message'
+
+export const isCommentPage = () =>
+    isPageVideo() || isPageBangumi() || isPagePlaylist() || isPageDynamic() || isPageSpace() || isPageFestival()

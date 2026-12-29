@@ -1,5 +1,6 @@
 import { Item } from '@/types/item'
 import { GM_getValue } from '$'
+import { getPathname, withLang } from '@/utils/pageType'
 import { matchAvidBvid, matchBvid } from '@/utils/tool'
 import URLHandlerInstance from '@/utils/urlHandler'
 
@@ -38,21 +39,21 @@ export const videoBasicItems: Item[] = [
                 }
 
                 try {
-                    if (url.includes('bilibili.com/video/BV')) {
-                        const bvid = matchBvid(url)
+                    const urlObj = new URL(url)
+                    const pathname = getPathname(urlObj.pathname)
+                    if (pathname.startsWith('/video/BV')) {
+                        const bvid = matchBvid(pathname)
                         if (bvid) {
                             // 保留query string中分P参数, anchor中reply定位
-                            const urlObj = new URL(url)
                             const params = new URLSearchParams(urlObj.search)
                             let partNum = ''
                             if (params.has('p')) {
                                 partNum += `?p=${params.get('p')}`
                             }
                             const aid = dec(bvid)
-                            if (partNum || urlObj.hash) {
-                                return `https://www.bilibili.com/video/av${aid}/${partNum}${urlObj.hash}`
-                            }
-                            return `https://www.bilibili.com/video/av${aid}`
+                            const avPath = withLang(`/video/av${aid}`, urlObj.pathname)
+                            const suffix = partNum || urlObj.hash ? `/${partNum}${urlObj.hash}` : ''
+                            return `${urlObj.origin}${avPath}${suffix}`
                         }
                     }
                     return url

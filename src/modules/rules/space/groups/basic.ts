@@ -1,4 +1,5 @@
 import { Item } from '@/types/item'
+import { getPathname, withLang } from '@/utils/pageType'
 
 export const spaceBasicItems: Item[] = [
     {
@@ -7,11 +8,9 @@ export const spaceBasicItems: Item[] = [
         name: '打开用户主页 自动跳转到投稿',
         noStyle: true,
         enableFn: () => {
-            if (/\/\d+\/?($|\?)/.test(location.pathname)) {
-                const userid = location.pathname.match(/\d+/)?.[0]
-                if (userid) {
-                    location.href = `https://space.bilibili.com/${userid}/upload/video`
-                }
+            const userid = getPathname().match(/^\/(\d+)\/?$/)?.[1]
+            if (userid) {
+                location.href = withLang(`/${userid}/upload/video`)
             }
         },
     },

@@ -1,5 +1,5 @@
 import { Item } from '@/types/item'
-import { isPageLive } from '@/utils/pageType'
+import { isPageLive, withLang } from '@/utils/pageType'
 
 let isRcmdHide = false
 
@@ -52,7 +52,7 @@ export const liveHeaderCenterItems: Item[] = [
                                 e.preventDefault()
                                 e.stopPropagation()
                                 e.stopImmediatePropagation()
-                                window.open('https://search.bilibili.com/live', '_blank')
+                                window.open(`https://search.bilibili.com${withLang('/live')}`, '_blank')
                             }
                         },
                         true,

@@ -51,8 +51,13 @@ html[video-page-hide-up-bili-avatar-icon] {
 
 // 隐藏 创作团队header
 html[video-page-hide-up-membersinfo-normal-header] {
-    .membersinfo-normal .header {
-        display: none !important;
+    .membersinfo-normal {
+        .header {
+            display: none !important;
+        }
+        .container {
+            max-height: unset !important;
+        }
     }
 }
 
